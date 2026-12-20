@@ -19,7 +19,7 @@ if (!base) {
 }
 const root = fileURLToPath(new URL('..', import.meta.url))
 const { cases } = JSON.parse(readFileSync(root + 'src/content/ai-eval.json', 'utf8')) as {
-  cases: { id: string; itemId: string; label: string; text: string }[]
+  cases: { id: string; itemId: string; label: string; text: string; set?: string }[]
 }
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -49,7 +49,7 @@ for (const c of cases) {
     }
   }
   if (!got) got = 'RESTING'
-  rows.push({ id: c.id, expected: c.label, got, evidence, text: c.text })
+  rows.push({ id: c.id, expected: c.label, got, evidence, text: c.text, set: c.set })
   console.log(`${c.id} expected=${c.label} got=${got}${got === c.label ? '' : '  ✗'}`)
   await sleep(7_000)
 }

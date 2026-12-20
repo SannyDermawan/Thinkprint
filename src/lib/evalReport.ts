@@ -7,6 +7,7 @@ export interface EvalRow {
   got: string
   evidence: string
   text: string
+  set?: string
 }
 
 export interface EvalSummary {
@@ -40,6 +41,17 @@ export function summarizeEval(rows: EvalRow[], runAt = new Date().toISOString())
 
 const SHORT: Record<string, string> = { gamblers: 'GF', representativeness: 'REP', equiprobability: 'EQ', small_numbers: 'SN', base_rate: 'BR', conjunction: 'CJ', correct: 'OK', other: 'OTH', RESTING: 'REST' }
 
+function setLines(s: EvalSummary): string[] {
+  const sets = [...new Set(s.rows.map((r) => r.set).filter(Boolean))] as string[]
+  if (sets.length < 2) return []
+  return sets.map((name) => {
+    const scored = s.rows.filter((r) => r.set === name && r.got !== 'RESTING')
+    const ok = scored.filter((r) => r.got === r.expected).length
+    const pct = scored.length ? ((100 * ok) / scored.length).toFixed(1) : '0'
+    return `- ${name === 'holdout' ? 'Held-out set (not used to tune the prompt)' : 'Original set'}: ${ok}/${scored.length} = ${pct}%`
+  })
+}
+
 export function evalMarkdown(s: EvalSummary, endpoint: string): string {
   const cols = [...EVAL_LABELS, 'RESTING']
   const pct = s.scored ? ((100 * s.correct) / s.scored).toFixed(1) : '0'
@@ -51,6 +63,7 @@ export function evalMarkdown(s: EvalSummary, endpoint: string): string {
     '',
     `- **Label accuracy: ${s.correct}/${s.scored} = ${pct}%**`,
     `- Misconception cases labelled with the right misconception: ${s.misconHit}/${s.misconTotal}`,
+    ...setLines(s),
     '',
     'Labels: GF gambler\'s fallacy, REP representativeness, EQ equiprobability, SN small numbers, BR base-rate neglect, CJ conjunction, OK correct idea, OTH other.',
     '',
@@ -62,7 +75,7 @@ export function evalMarkdown(s: EvalSummary, endpoint: string): string {
     '',
     '## Failures',
     '',
-    ...s.rows.filter((r) => r.got !== r.expected).map((r) => `- ${r.id}: expected **${r.expected}**, got **${r.got}** — "${r.text}"`),
+    ...s.rows.filter((r) => r.got !== r.expected).map((r) => `- ${r.id}${r.set === 'holdout' ? ' (held-out)' : ''}: expected **${r.expected}**, got **${r.got}** — "${r.text}"`),
     '',
   ].join('\n')
 }

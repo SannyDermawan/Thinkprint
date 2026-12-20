@@ -14,7 +14,9 @@ export default function EvalRunner() {
   const [log, setLog] = useState<string[]>([])
   const [running, setRunning] = useState(false)
   const stop = useRef(false)
-  const cases = evalSet.cases as { id: string; itemId: string; label: string; text: string }[]
+  const all = evalSet.cases as { id: string; itemId: string; label: string; text: string; set?: string }[]
+  const [only, setOnly] = useState<'all' | 'tuning' | 'holdout'>('all')
+  const cases = only === 'all' ? all : all.filter((c) => c.set === only)
 
   const say = (s: string) => setLog((l) => [...l.slice(-30), `${new Date().toLocaleTimeString()} ${s}`])
 
@@ -46,7 +48,7 @@ export default function EvalRunner() {
           await sleep(10_000)
         }
       }
-      out.push({ id: c.id, expected: c.label, got: got || 'RESTING', evidence, text: c.text })
+      out.push({ id: c.id, expected: c.label, got: got || 'RESTING', evidence, text: c.text, set: c.set })
       setRows([...out])
       say(`${c.id}: expected ${c.label}, got ${got || 'RESTING'}`)
       await sleep(7_000)
@@ -60,8 +62,13 @@ export default function EvalRunner() {
       <div className="wrap" style={{ maxWidth: 900 }}>
         <span className="eyebrow">Method / AI evaluation</span>
         <h1 className="h2">Run the AI accuracy test</h1>
-        <p className="muted small">{cases.length} labelled explanations, sent one by one to the live AI reader. Takes about 15 minutes.</p>
+        <p className="muted small">{cases.length} labelled explanations, sent one by one to the live AI reader. Takes about 10 to 30 minutes.</p>
         <div style={{ display: 'flex', gap: 10, margin: '16px 0' }}>
+          <select value={only} disabled={running} onChange={(e) => setOnly(e.target.value as typeof only)} aria-label="Which cases">
+            <option value="all">All cases</option>
+            <option value="tuning">Original 36</option>
+            <option value="holdout">Held-out 18</option>
+          </select>
           <button className="btn btn-primary btn-sm" disabled={running} onClick={run}>Run evaluation</button>
           <button className="btn btn-ghost btn-sm" disabled={!running} onClick={() => (stop.current = true)}>Stop</button>
         </div>
