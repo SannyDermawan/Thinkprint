@@ -32,7 +32,7 @@
 
 <img src="docs/readme/landing.jpg" alt="Thinkprint landing page: three students give the same 50% answer, a quiz marks all three correct, Thinkprint shows one understands, one is guessing and one holds a misconception" width="100%">
 
-<img src="docs/readme/demo.gif" alt="Walkthrough in the real app: the landing board in quiz view and Thinkprint view, a student's gap map, the coin simulation after 1,000 flips, the Explore lab, and the class view for teachers" width="100%">
+<img src="docs/readme/demo.gif" alt="Walkthrough in the real app: the landing hero in Thinkprint view, a student's gap map, the coin simulation after 1,000 flips, the Explore lab, and the class view for teachers" width="100%">
 
 | Live on Vercel | Tested | Measured AI |
 |---|---|---|
