@@ -121,3 +121,6 @@
 .belief-bar { display: flex; align-items: center; gap: 14px; background: var(--hero-mesh); color: #dce8ff; border-radius: 18px; padding: 12px 16px; margin-bottom: 20px; }
 .belief-bar b { color: #fff; }
 .shell .sim-shell { width: 100%; }
+.stack > *, .cols > * { min-width: 0; }
+.panel-title .legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+.panel-title .legend .badge { padding: 5px 10px; font-size: 12.5px; }

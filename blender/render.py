@@ -305,7 +305,7 @@ def scene_hero():
     scn.render.motion_blur_shutter = 0.6
     studio(key=1400, rim=900, fill=400)
     area_light((4.9, -3, 6), (4.9, -0.4, 2.9), 500, '#FFFFFF', 2)
-    camera((0.6, -12.5, 9.0), (0.4, 0.2, 0.9), lens=48)
+    camera((0.6, -12.5, 9.0), (0.4, 0.2, 0.9), lens=41)
 
 
 def scene_gamblers():
