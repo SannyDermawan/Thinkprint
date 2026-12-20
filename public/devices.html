@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Device preview</title>
+<style>body{margin:0;background:#222;display:flex;gap:16px;padding:12px;align-items:flex-start}iframe{border:0;background:#fff}</style></head><body>
+<script>
+const q=new URLSearchParams(location.search);const p=q.get('p')||'/';const sizes=(q.get('s')||'390x844').split(',');
+for(const s of sizes){const [w,h]=s.split('x');const f=document.createElement('iframe');f.width=w;f.height=h;f.src=p;document.body.appendChild(f);}
+</script></body></html>
