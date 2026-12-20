@@ -235,6 +235,7 @@ function MisconceptionCard({ id, i }: { id: FamilyId; i: number }) {
             <span className="flip-truth">✓ {sc.truth}</span>
             <span className="flip-idea">{f.idea}</span>
             <span className="flip-hint dark">Tap to flip back ↻</span>
+            <img className="flip-back-img" src={`/img/${id}.webp`} alt="" loading="lazy" />
           </span>
         </button>
         <button className="flip-link" onClick={() => go(`/explore/${id}`)}>Test it in the simulation →</button>
@@ -545,7 +546,7 @@ export default function Landing() {
                 <div className="cv-map">
                   {(['misconception', 'understands', 'understands', 'fragile', 'misconception', 'understands'] as Status[]).map((st, k) => (
                     <span key={k} className={`cv-dot ${st}`} title={`${FAMILIES[k].name}: ${STATUS_LABEL[st]}`}>
-                      <i />{FAMILIES[k].name.split(' ')[0].replace("'s", '')}
+                      <i />{['Gambler’s', 'Patterns', 'Equal odds', 'Small samples', 'Base rates', 'Conjunction'][k]}
                     </span>
                   ))}
                 </div>
