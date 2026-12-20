@@ -46,7 +46,15 @@ function HeroBoard() {
   return (
     <motion.div className="hero-board" {...fadeUp(0.35)}>
       <div className="hb-q">
-        <span className="hb-tag">Same question</span>
+        <div className="hb-q-top">
+          <span className="hb-tag">Same question</span>
+          <span className="hb-streak" aria-hidden>
+            {['H', 'H', 'H', 'H', 'H'].map((c, i) => (
+              <motion.span key={i} className="hb-coin" initial={{ opacity: 0, y: -10, rotateY: 90 }} animate={{ opacity: 1, y: 0, rotateY: 0 }} transition={{ delay: 0.5 + i * 0.08, duration: 0.35 }}>{c}</motion.span>
+            ))}
+            <span className="hb-coin next">?</span>
+          </span>
+        </div>
         5 heads in a row. Chance the next flip is tails?
       </div>
       <div className="hb-rows">
@@ -355,14 +363,6 @@ export default function Landing() {
             </motion.div>
           </div>
           <div className="hero-visual">
-            <motion.img
-              className="hero-render"
-              src="/img/hero.webp"
-              alt="Five coins showing heads in a row and a sixth coin mid-flip"
-              initial={{ opacity: 0, y: 30, scale: 0.97 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-            />
             <HeroBoard />
           </div>
         </div>
