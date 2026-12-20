@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 /** Interactive Venn: "teacher AND runs the club" can never be bigger than "teacher". */
 export default function Venn() {
-  const [teachers, setTeachers] = useState(60) // out of 1,000 people like Rafi
+  const [teachers, setTeachers] = useState(60) // out of 1,000 people like Leon
   const [clubShare, setClubShare] = useState(30) // % of those teachers who run a robotics club
   const both = Math.round((teachers * clubShare) / 100)
   const rA = 30 + Math.sqrt(teachers) * 9
@@ -12,7 +12,7 @@ export default function Venn() {
     <div>
       <svg viewBox="0 0 520 260" width="100%" role="img" aria-label={`${teachers} teachers, of whom ${both} run the club`}>
         <rect x="4" y="4" width="512" height="252" rx="18" fill="#F5F8FF" stroke="#D6E0F2" />
-        <text x="18" y="26" fontSize="12" fill="#5B6B8C">1,000 people who match Rafi's description</text>
+        <text x="18" y="26" fontSize="12" fill="#5B6B8C">1,000 people who match Leon's description</text>
         <circle cx="240" cy="140" r={rA} fill="rgba(31,123,234,.85)" />
         <text x="240" y={140 - rA + 20} fontSize="13" fill="#fff" textAnchor="middle" fontWeight="700">Teacher: {teachers}</text>
         <circle cx="240" cy={140 + rA - rB - 8} r={rB} fill="#E11D48" stroke="#fff" strokeWidth="2" />

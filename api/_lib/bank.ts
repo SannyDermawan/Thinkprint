@@ -142,9 +142,9 @@ export const API_BANK: ApiBank = {
       ]
     },
     "cj1": {
-      "prompt": "Rafi is 24, studied computer science, and spends weekends building robots. Which is more likely?",
+      "prompt": "Leon is 24, studied computer science, and spends weekends building robots. Which is more likely?",
       "family": "conjunction",
-      "correctAnswer": "Rafi is a teacher",
+      "correctAnswer": "Leon is a teacher",
       "correctReason": "Every teacher who runs the club is also a teacher, so the second can't be more likely",
       "reasons": [
         {
@@ -222,7 +222,7 @@ export const API_BANK: ApiBank = {
       ]
     },
     "sn2": {
-      "prompt": "Sari makes 70% of her free throws over her career. Which is more likely to show her hitting 90% or more: a single game with 10 shots, or a full season with 200 shots?",
+      "prompt": "Clara makes 70% of her free throws over her career. Which is more likely to show her hitting 90% or more: a single game with 10 shots, or a full season with 200 shots?",
       "family": "small_numbers",
       "correctAnswer": "A single 10-shot game",
       "correctReason": "A small number of shots can swing far from 70% by luck",

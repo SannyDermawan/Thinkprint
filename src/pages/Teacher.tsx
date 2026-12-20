@@ -160,7 +160,7 @@ export default function Teacher() {
                 id="codes"
                 value={text}
                 onChange={(e) => { setText(e.target.value); setIsSample(false) }}
-                placeholder={'Aisha: TP1-hhhhhhhhhhhh\nBudi: TP1-...'}
+                placeholder={'Emma: TP1-hhhhhhhhhhhh\nLukas: TP1-...'}
                 style={{ width: '100%', minHeight: 220, border: '1.5px solid var(--chip-line)', borderRadius: 14, padding: 12, fontFamily: 'var(--mono)', fontSize: 13 }}
               />
               <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>

@@ -25,9 +25,9 @@ const fadeUp = (d: number) => ({
 /* ---------------- Hero: same answer, different understanding ---------------- */
 
 const HERO_STUDENTS: { who: string; answer: string; reason: string; conf: string; status: Status }[] = [
-  { who: 'Aisha', answer: '50%', reason: 'Each flip is independent', conf: 'Very sure', status: 'understands' },
-  { who: 'Budi', answer: '50%', reason: 'Each flip is independent', conf: 'Guessing', status: 'fragile' },
-  { who: 'Citra', answer: '50%', reason: 'Heads is on a streak', conf: 'Very sure', status: 'misconception' },
+  { who: 'Emma', answer: '50%', reason: 'Each flip is independent', conf: 'Very sure', status: 'understands' },
+  { who: 'Lukas', answer: '50%', reason: 'Each flip is independent', conf: 'Guessing', status: 'fragile' },
+  { who: 'Sofia', answer: '50%', reason: 'Heads is on a streak', conf: 'Very sure', status: 'misconception' },
 ]
 
 function HeroBoard() {
@@ -215,7 +215,7 @@ const SCENARIOS: Record<FamilyId, { q: string; trap: string; truth: string }> = 
   equiprobability: { q: 'Two dice: is a total of 7 or 12 more likely?', trap: '“Both are equally likely”', truth: '7 is six times more likely' },
   small_numbers: { q: 'Which has more days with 70%+ girls born: a small clinic or a big hospital?', trap: '“Size doesn’t matter”', truth: 'The small clinic, by far' },
   base_rate: { q: 'Rare disease, 95%-accurate test, positive result. Chance she’s sick?', trap: '“About 95%”', truth: 'Only about 16%' },
-  conjunction: { q: 'Rafi builds robots. Is he a teacher, or a teacher who runs the robot club?', trap: '“The detailed one”', truth: 'Just “teacher”, always' },
+  conjunction: { q: 'Leon builds robots. Is he a teacher, or a teacher who runs the robot club?', trap: '“The detailed one”', truth: 'Just “teacher”, always' },
 }
 
 function MisconceptionCard({ id, i }: { id: FamilyId; i: number }) {

@@ -155,10 +155,10 @@
       "id": "cj1",
       "family": "conjunction",
       "role": "check",
-      "prompt": "Rafi is 24, studied computer science, and spends weekends building robots. Which is more likely?",
+      "prompt": "Leon is 24, studied computer science, and spends weekends building robots. Which is more likely?",
       "options": [
-        { "id": "a", "text": "Rafi is a teacher", "correct": true },
-        { "id": "b", "text": "Rafi is a teacher who runs the school robotics club", "correct": false },
+        { "id": "a", "text": "Leon is a teacher", "correct": true },
+        { "id": "b", "text": "Leon is a teacher who runs the school robotics club", "correct": false },
         { "id": "c", "text": "Equally likely", "correct": false }
       ],
       "reasons": [
@@ -223,7 +223,7 @@
       "id": "sn2",
       "family": "small_numbers",
       "role": "check",
-      "prompt": "Sari makes 70% of her free throws over her career. Which is more likely to show her hitting 90% or more: a single game with 10 shots, or a full season with 200 shots?",
+      "prompt": "Clara makes 70% of her free throws over her career. Which is more likely to show her hitting 90% or more: a single game with 10 shots, or a full season with 200 shots?",
       "options": [
         { "id": "a", "text": "A single 10-shot game", "correct": true },
         { "id": "b", "text": "The 200-shot season", "correct": false },
