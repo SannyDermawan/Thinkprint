@@ -1,5 +1,7 @@
 import { useState, type ComponentType } from 'react'
-import { Mascot, StatusBadge } from '../../components/ui'
+import { motion } from 'framer-motion'
+import { AppShell } from '../../components/AppShell'
+import { FamilyThumb, Mascot, StatusBadge } from '../../components/ui'
 import { ThreeTier } from '../../components/ThreeTier'
 import { askTutor, RESTING_TEXT, type TutorMessage } from '../../lib/ai'
 import { FAMILIES, familyById, recheckFor } from '../../lib/bank'
@@ -112,27 +114,37 @@ export function ExploreIndex() {
   const saved = useStore()
   const s = checkSummary(saved)
   const hasCheck = s.results.length > 0
+  const done = FAMILIES.filter((f) => saved.rechecks[f.id]).length
   return (
-    <main>
-      <section className="page-head">
-        <div className="wrap">
-          <span className="eyebrow light">04 / Explore</span>
-          <h1>Six simulations, one idea each</h1>
-          <p style={{ color: '#dce8ff', marginTop: 10, maxWidth: 640 }}>Run the experiment, ask the tutor, then answer a fresh re-check question.</p>
-        </div>
-      </section>
-      <section className="section" style={{ paddingTop: 48 }}>
-        <div className="wrap grid-3">
-          {FAMILIES.map((f) => (
-            <button key={f.id} className="card hover" style={{ textAlign: 'left' }} onClick={() => go(`/explore/${f.id}`)}>
-              {hasCheck && <StatusBadge status={s.families[f.id]} />}
-              <h3>{f.name}</h3>
-              <p className="small muted">{SIMS[f.id].title}</p>
-            </button>
-          ))}
-        </div>
-      </section>
-    </main>
+    <AppShell active="explore" crumb="Explore · 6 simulations" title="Fix one idea at a time" actions={<span className="q-pill">{done}/6 re-checked</span>}>
+      <div className="explore-grid">
+        {FAMILIES.map((f, i) => {
+          const re = saved.rechecks[f.id]
+          const after = re ? classifyItem(recheckFor(f.id), re).status : null
+          return (
+            <motion.button
+              key={f.id}
+              className="ex-card"
+              onClick={() => go(`/explore/${f.id}`)}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.05 }}
+            >
+              <span className="ex-img"><img src={`/img/${f.id}-sm.webp`} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} /></span>
+              <span className="ex-body">
+                <span className="tiny muted">{f.name}</span>
+                <b>{SIMS[f.id].title}</b>
+                <span className="ex-status">
+                  {hasCheck && <><span className="tiny muted">Check</span> <StatusBadge status={s.families[f.id]} /></>}
+                  {after && <><span className="tiny muted">Re-check</span> <StatusBadge status={after} /></>}
+                  {!hasCheck && !after && <span className="tiny muted">2 min · simulation + tutor + re-check</span>}
+                </span>
+              </span>
+            </motion.button>
+          )
+        })}
+      </div>
+    </AppShell>
   )
 }
 
@@ -148,24 +160,23 @@ export default function Explore({ family }: { family: FamilyId }) {
   const nextFamily = FAMILIES[(idx + 1) % FAMILIES.length]
 
   return (
-    <main>
-      <section className="page-head">
-        <div className="wrap">
-          <span className="eyebrow light">Explore / {f.name}</span>
-          <h1>{sim.title}</h1>
-          <p style={{ color: '#dce8ff', marginTop: 10, maxWidth: 700 }}>
-            <b style={{ color: '#fff' }}>The belief:</b> {f.belief}
-          </p>
+    <AppShell
+      active="explore"
+      crumb={`Explore / ${f.name}`}
+      title={sim.title}
+      actions={<button className="btn btn-ghost btn-sm hide-sm" onClick={() => go('/explore')}>All simulations</button>}
+    >
+        <div className="belief-bar">
+          <FamilyThumb id={family} size={52} />
+          <p><b>The belief:</b> {f.belief}</p>
         </div>
-      </section>
-      <section className="section" style={{ paddingTop: 36 }}>
-        <div className="wrap sim-shell">
+        <div className="sim-shell">
           <div>
-            <div className="sim">
+            <div className="sim panel">
               <p className="small muted" style={{ marginBottom: 14 }}>{sim.how}</p>
               <sim.Sim />
             </div>
-            <div className="card" style={{ marginTop: 18 }}>
+            <div className="panel" style={{ marginTop: 18 }}>
               <span className="eyebrow">The idea</span>
               <p style={{ marginTop: 6, fontWeight: 600 }}>{f.idea}</p>
             </div>
@@ -203,7 +214,6 @@ export default function Explore({ family }: { family: FamilyId }) {
             </div>
           </div>
         </div>
-      </section>
-    </main>
+    </AppShell>
   )
 }

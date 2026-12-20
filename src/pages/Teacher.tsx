@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { STATUS_LABEL, StatusBadge } from '../components/ui'
+import { AppShell } from '../components/AppShell'
+import { FamilyThumb, STATUS_LABEL, StatusBadge } from '../components/ui'
 import { CHECK_ITEMS, FAMILIES } from '../lib/bank'
 import { FAMILY_IDS, summarize } from '../lib/classify'
 import { makePersonas } from '../lib/personas'
@@ -46,47 +47,80 @@ export default function Teacher() {
   })
   const top = [...counts].sort((a, b) => b.c.misconception - a.c.misconception)[0]
 
-  return (
-    <main>
-      <section className="page-head">
-        <div className="wrap">
-          <span className="eyebrow light">05 / For teachers</span>
-          <h1>Your class's misconception map</h1>
-          <p style={{ color: '#dce8ff', marginTop: 10, maxWidth: 680 }}>
-            Students copy their result code from the results page. Paste the codes here, one per line, optionally with a name. Everything is computed in this browser; nothing is uploaded.
-          </p>
-        </div>
-      </section>
-      <section className="section" style={{ paddingTop: 40 }}>
-        <div className="wrap">
-          <div className="card">
-            <label htmlFor="codes" className="lbl" style={{ display: 'block', marginTop: 0 }}>Result codes</label>
-            <textarea
-              id="codes"
-              value={text}
-              onChange={(e) => { setText(e.target.value); setIsSample(false) }}
-              placeholder={'Aisha: TP1-hhhhhhhhhhhh\nBudi: TP1-...'}
-              style={{ width: '100%', minHeight: 140, border: '1.5px solid var(--chip-line)', borderRadius: 14, padding: 12, fontFamily: 'var(--mono)', fontSize: 14 }}
-            />
-            <div style={{ display: 'flex', gap: 10, marginTop: 10, flexWrap: 'wrap' }}>
-              <button className="btn btn-ghost btn-sm" onClick={() => { setText(sampleClass()); setIsSample(true) }}>Load sample class (virtual students)</button>
-              <button className="btn btn-ghost btn-sm" onClick={() => setText('')}>Clear</button>
-            </div>
-            {isSample && <p className="tiny muted" style={{ marginTop: 8 }}>Sample data: these are the virtual students from our Method section, not real students.</p>}
-          </div>
+  const avgRight = valid.length ? valid.reduce((n, r) => n + (r.ok ? r.s.rightAnswers : 0), 0) / valid.length : 0
+  const avgReal = valid.length ? valid.reduce((n, r) => n + (r.ok ? r.s.realUnderstanding : 0), 0) / valid.length : 0
+  const hidden = valid.reduce((n, r) => n + (r.ok ? r.s.rightAnswerWrongReason.length : 0), 0)
+  const ORDER: Status[] = ['misconception', 'fragile', 'unknown', 'understands']
+  const FILL: Record<Status, string> = { misconception: 'var(--miscon-solid)', fragile: 'var(--fragile-solid)', unknown: 'var(--unknown-solid)', understands: 'var(--ok-solid)' }
 
-          {rows.length > 0 && (
-            <>
-              {valid.length > 0 && top.c.misconception > 0 && (
-                <div className="highlight" style={{ marginTop: 24 }}>
-                  <StatusBadge status="misconception" />
-                  <div>
-                    <b>{FAMILIES.find((x) => x.id === top.f)!.name}</b> is the most common misconception: {top.c.misconception} of {valid.length} students.
-                    <div className="small muted">Suggested next lesson: run its simulation together, then have everyone answer the re-check question.</div>
-                  </div>
+  const exportCsv = () => {
+    const head = ['Student', 'Right answers', 'Real understanding', ...FAMILIES.map((f) => f.name)]
+    const lines = valid.map((r) => (r.ok ? [r.name, r.s.rightAnswers, r.s.realUnderstanding, ...FAMILY_IDS.map((f) => (r.s.families[f] ? STATUS_LABEL[r.s.families[f]!] : ''))] : []))
+    const csv = [head, ...lines].map((row) => row.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n')
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = 'thinkprint-class.csv'
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  return (
+    <AppShell
+      active="teacher"
+      crumb="For teachers"
+      title="Class misconception map"
+      actions={
+        <>
+          <button className="btn btn-ghost btn-sm hide-sm" onClick={() => { setText(sampleClass()); setIsSample(true) }}>Load sample class</button>
+          <button className="btn btn-primary btn-sm" disabled={!valid.length} onClick={exportCsv}>Export CSV</button>
+        </>
+      }
+    >
+      <div className="stack">
+        <div className="kpis">
+          <div className="kpi"><div className="k">Students</div><div className="v">{valid.length}</div><div className="d">valid result codes</div></div>
+          <div className="kpi"><div className="k">Avg quiz score</div><div className="v">{avgRight.toFixed(1)}<small>/12</small></div><div className="d">right answers</div></div>
+          <div className="kpi hero-kpi"><div className="k">Avg real understanding</div><div className="v">{avgReal.toFixed(1)}<small>/12</small></div><div className="d">right answer + reason + sure</div></div>
+          <div className="kpi"><div className="k">Hidden by a quiz</div><div className="v">{hidden}</div><div className="d">right answers from a misconception</div></div>
+        </div>
+
+        <div className="cols">
+          <div className="stack">
+            {valid.length > 0 && top.c.misconception > 0 && (
+              <div className="panel next-panel" style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
+                <FamilyThumb id={top.f} size={64} />
+                <div>
+                  <div className="tiny" style={{ color: '#7dd3fc', fontFamily: 'var(--mono)', letterSpacing: '.1em' }}>TEACH THIS NEXT</div>
+                  <b style={{ fontSize: 18 }}>{FAMILIES.find((x) => x.id === top.f)!.name}</b>: {top.c.misconception} of {valid.length} students hold this misconception.
+                  <div className="small" style={{ color: '#dce8ff' }}>Run its simulation together on the projector, then everyone answers the re-check question.</div>
                 </div>
+              </div>
+            )}
+
+            <div className="panel">
+              <div className="panel-title">By misconception family <span className="panel-sub">share of students</span></div>
+              {valid.length === 0 ? (
+                <p className="small muted">Paste result codes or load the sample class to see the chart.</p>
+              ) : (
+                counts.map(({ f, c }) => (
+                  <div key={f} className="hbar" style={{ gridTemplateColumns: '170px 1fr 70px' }}>
+                    <span>{FAMILIES.find((x) => x.id === f)!.name}</span>
+                    <span className="track" style={{ display: 'flex', height: 16 }}>
+                      {ORDER.map((st) => (
+                        <span key={st} title={`${STATUS_LABEL[st]}: ${c[st]}`} style={{ width: `${(c[st] / valid.length) * 100}%`, background: FILL[st], transition: 'width 500ms' }} />
+                      ))}
+                    </span>
+                    <b className="small">{c.misconception} miscon.</b>
+                  </div>
+                ))
               )}
-              <div className="card table-wrap" style={{ marginTop: 20 }}>
+              <div className="legend">{ORDER.map((st) => <span key={st}><StatusBadge status={st} /></span>)}</div>
+            </div>
+
+            {rows.length > 0 && (
+              <div className="panel table-wrap">
+                <div className="panel-title">Heatmap <span className="panel-sub">one row per student</span></div>
                 <table className="heat">
                   <thead>
                     <tr>
@@ -113,27 +147,37 @@ export default function Teacher() {
                         </tr>
                       ),
                     )}
-                    {valid.length > 1 && (
-                      <tr>
-                        <td className="name"><b>Class ({valid.length})</b></td>
-                        <td className="name">misconceptions</td>
-                        {counts.map(({ f, c }) => (
-                          <td key={f} className={c.misconception ? 'misconception' : 'understands'}>{c.misconception}</td>
-                        ))}
-                      </tr>
-                    )}
                   </tbody>
                 </table>
-                <div className="legend">
-                  {(['understands', 'fragile', 'misconception', 'unknown'] as const).map((s) => (
-                    <span key={s}><StatusBadge status={s} /></span>
-                  ))}
-                </div>
               </div>
-            </>
-          )}
+            )}
+          </div>
+
+          <aside className="stack">
+            <div className="panel">
+              <label htmlFor="codes" className="panel-title" style={{ display: 'flex' }}>Result codes <span className="panel-sub">{rows.length} lines</span></label>
+              <textarea
+                id="codes"
+                value={text}
+                onChange={(e) => { setText(e.target.value); setIsSample(false) }}
+                placeholder={'Aisha: TP1-hhhhhhhhhhhh\nBudi: TP1-...'}
+                style={{ width: '100%', minHeight: 220, border: '1.5px solid var(--chip-line)', borderRadius: 14, padding: 12, fontFamily: 'var(--mono)', fontSize: 13 }}
+              />
+              <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+                <button className="btn btn-ghost btn-sm" onClick={() => { setText(sampleClass()); setIsSample(true) }}>Sample class</button>
+                <button className="btn btn-ghost btn-sm" onClick={() => setText('')}>Clear</button>
+              </div>
+              {isSample && <p className="tiny muted" style={{ marginTop: 8 }}>Sample data: virtual students from our Method section, not real students.</p>}
+            </div>
+            <div className="panel">
+              <div className="panel-title">How it works</div>
+              <div className="tip"><b>1</b><span>Students take the check and copy their result code.</span></div>
+              <div className="tip"><b>2</b><span>Paste the codes here, one per line, optionally with a name.</span></div>
+              <div className="tip"><b>3</b><span>Everything is computed in this browser. Nothing is uploaded.</span></div>
+            </div>
+          </aside>
         </div>
-      </section>
-    </main>
+      </div>
+    </AppShell>
   )
 }

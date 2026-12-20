@@ -123,3 +123,12 @@ export function Mascot({ mood = 'happy', size = 64 }: { mood?: 'happy' | 'curiou
     </svg>
   )
 }
+
+/** 3D-rendered illustration for a misconception family (Blender renders in /public/img). */
+export function FamilyThumb({ id, size = 64 }: { id: string; size?: number }) {
+  return (
+    <span className="thumb" style={{ width: size, height: size }}>
+      <img src={`/img/${id}-sm.webp`} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} />
+    </span>
+  )
+}

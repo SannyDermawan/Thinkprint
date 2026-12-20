@@ -48,11 +48,12 @@ export default function App() {
     page = FAMILIES.some((f) => f.id === id) ? <Explore key={id} family={id} /> : <ExploreIndex />
   }
 
+  const inApp = path !== '/' && path !== '' && path !== '/eval'
   return (
     <MotionConfig reducedMotion="user">
-      <Navbar dark={path === '/' || path === ''} />
+      {!inApp && <Navbar dark={path === '/' || path === ''} />}
       {page}
-      <Footer />
+      {!inApp && <Footer />}
     </MotionConfig>
   )
 }

@@ -15,6 +15,8 @@ export interface SavedState {
   confirmed: Record<string, string>
   rechecks: Partial<Record<FamilyId, Response>>
   heroDone?: boolean
+  /** Finished attempts in this browser, newest last. */
+  history?: { at: string; right: number; real: number; code: string }[]
   finishedAt?: string
 }
 
@@ -49,7 +51,7 @@ export function setState(update: (s: SavedState) => SavedState) {
 }
 
 export function resetCheck() {
-  setState((s) => ({ ...empty(), heroDone: s.heroDone }))
+  setState((s) => ({ ...empty(), heroDone: s.heroDone, history: s.history }))
 }
 
 export function useStore(): SavedState {
