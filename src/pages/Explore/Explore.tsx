@@ -1,6 +1,7 @@
 import { useState, type ComponentType } from 'react'
 import { motion } from 'framer-motion'
 import { AppShell } from '../../components/AppShell'
+import { Decor } from '../../components/Decor'
 import { FamilyThumb, Mascot, StatusBadge } from '../../components/ui'
 import { ThreeTier } from '../../components/ThreeTier'
 import { askTutor, RESTING_TEXT, type TutorMessage } from '../../lib/ai'
@@ -115,34 +116,80 @@ export function ExploreIndex() {
   const s = checkSummary(saved)
   const hasCheck = s.results.length > 0
   const done = FAMILIES.filter((f) => saved.rechecks[f.id]).length
+  const next = FAMILIES.find((f) => !saved.rechecks[f.id] && s.families[f.id] === 'misconception') ?? FAMILIES.find((f) => !saved.rechecks[f.id]) ?? FAMILIES[0]
+  const R = 34
+  const C = 2 * Math.PI * R
   return (
-    <AppShell active="explore" crumb="Explore · 6 simulations" title="Fix one idea at a time" actions={<span className="q-pill">{done}/6 re-checked</span>}>
-      <div className="explore-grid">
-        {FAMILIES.map((f, i) => {
-          const re = saved.rechecks[f.id]
-          const after = re ? classifyItem(recheckFor(f.id), re).status : null
-          return (
-            <motion.button
-              key={f.id}
-              className="ex-card"
-              onClick={() => go(`/explore/${f.id}`)}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-            >
-              <span className="ex-img"><img src={`/img/${f.id}-sm.webp`} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} /></span>
-              <span className="ex-body">
-                <span className="tiny muted">{f.name}</span>
-                <b>{SIMS[f.id].title}</b>
-                <span className="ex-status">
-                  {hasCheck && <><span className="tiny muted">Check</span> <StatusBadge status={s.families[f.id]} /></>}
-                  {after && <><span className="tiny muted">Re-check</span> <StatusBadge status={after} /></>}
-                  {!hasCheck && !after && <span className="tiny muted">2 min · simulation + tutor + re-check</span>}
+    <AppShell active="explore" crumb="Explore · 6 simulations" title="Break the myths, one experiment at a time" actions={<span className="q-pill">{done}/6 re-checked</span>}>
+      <div className="stack">
+        <div className="ex-hero">
+          <Decor variant="band" />
+          <div className="ex-hero-body">
+            <span className="eyebrow light">Your lab</span>
+            <h2>6 experiments. 6 myths to break.</h2>
+            <div className="ex-hero-meta">
+              <span>~2 min each</span><span>Live simulation</span><span>AI tutor</span><span>Fresh re-check</span>
+            </div>
+            <div className="ex-hero-row">
+              <svg width="84" height="84" viewBox="0 0 84 84" className="ring" aria-label={`${done} of 6 re-checked`}>
+                <circle cx="42" cy="42" r={R} fill="none" stroke="rgba(255,255,255,.18)" strokeWidth="8" />
+                <motion.circle cx="42" cy="42" r={R} fill="none" stroke="#fff" strokeWidth="8" strokeLinecap="round" strokeDasharray={C} initial={{ strokeDashoffset: C }} animate={{ strokeDashoffset: C * (1 - done / 6) }} transition={{ duration: 1, ease: [0.2, 0.8, 0.2, 1] }} transform="rotate(-90 42 42)" />
+                <text x="42" y="48" textAnchor="middle" fontSize="18" fontWeight="800" fill="#fff">{done}/6</text>
+              </svg>
+              <div>
+                <div className="tiny" style={{ color: '#7dd3fc', fontFamily: 'var(--mono)', letterSpacing: '.1em' }}>{hasCheck && s.families[next.id] === 'misconception' ? 'START HERE · YOUR MISCONCEPTION' : 'UP NEXT'}</div>
+                <b style={{ fontSize: 18 }}>{SIMS[next.id].title}</b>
+                <div><button className="btn btn-white btn-sm" style={{ marginTop: 8 }} onClick={() => go(`/explore/${next.id}`)}>Start experiment →</button></div>
+              </div>
+            </div>
+          </div>
+          <div className="ex-hero-art" aria-hidden>
+            <img src="/img/gamblers.webp" alt="" />
+            <img src="/img/equiprobability.webp" alt="" />
+            <img src="/img/base_rate.webp" alt="" />
+          </div>
+        </div>
+
+        <div className="explore-grid">
+          {FAMILIES.map((f, i) => {
+            const re = saved.rechecks[f.id]
+            const after = re ? classifyItem(recheckFor(f.id), re).status : null
+            const before = s.families[f.id]
+            return (
+              <motion.button
+                key={f.id}
+                className={`ex-card${after ? ' done' : ''}`}
+                onClick={() => go(`/explore/${f.id}`)}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.05 }}
+              >
+                <span className="ex-img">
+                  <img src={`/img/${f.id}.webp`} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} />
+                  <span className="ex-num">0{i + 1}</span>
+                  {after && <span className="ex-done">✓ Re-checked</span>}
                 </span>
-              </span>
-            </motion.button>
-          )
-        })}
+                <span className="ex-body">
+                  <span className="ex-myth"><span>Myth</span>“{f.short}”</span>
+                  <b>{SIMS[f.id].title}</b>
+                  <span className="small muted">{f.name}</span>
+                  <span className="ex-status">
+                    {hasCheck || after ? (
+                      <>
+                        <span className="tiny muted">Before</span> <StatusBadge status={before} />
+                        <span className="ex-arrow">→</span>
+                        <span className="tiny muted">After</span> <StatusBadge status={after} />
+                      </>
+                    ) : (
+                      <span className="tiny muted">Not started</span>
+                    )}
+                  </span>
+                  <span className="ex-cta">{after ? 'Open again' : 'Start experiment'} →</span>
+                </span>
+              </motion.button>
+            )
+          })}
+        </div>
       </div>
     </AppShell>
   )

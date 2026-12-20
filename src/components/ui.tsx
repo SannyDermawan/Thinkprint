@@ -132,3 +132,21 @@ export function FamilyThumb({ id, size = 64 }: { id: string; size?: number }) {
     </span>
   )
 }
+
+/** Smoothly tweens a number whenever `value` changes (respects reduced motion). */
+export function Tween({ value, decimals = 0, suffix = '', duration = 0.8 }: { value: number; decimals?: number; suffix?: string; duration?: number }) {
+  const reduce = useReducedMotion()
+  const [v, setV] = useState(value)
+  const from = useRef(value)
+  useEffect(() => {
+    if (reduce) {
+      setV(value)
+      from.current = value
+      return
+    }
+    const c = animate(from.current, value, { duration, ease: [0.2, 0.8, 0.2, 1], onUpdate: (x) => setV(x) })
+    from.current = value
+    return () => c.stop()
+  }, [value, duration, reduce])
+  return <>{v.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}{suffix}</>
+}

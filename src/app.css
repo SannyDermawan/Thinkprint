@@ -107,17 +107,38 @@
 .next-panel { background: var(--hero-mesh); color: #fff; border: 0; }
 
 /* explore hub */
+.ex-hero { position: relative; overflow: hidden; border-radius: 26px; background: var(--hero-mesh); color: #fff; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; min-height: 260px; box-shadow: var(--shadow-card); }
+.ex-hero-body { position: relative; z-index: 1; padding: 28px 32px; }
+.ex-hero h2 { font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; letter-spacing: -0.02em; margin: 8px 0 12px; }
+.ex-hero-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.ex-hero-meta span { font-size: 12.5px; font-weight: 700; color: #dce8ff; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.07); border-radius: 99px; padding: 5px 11px; }
+.ex-hero-row { display: flex; gap: 18px; align-items: center; margin-top: 20px; }
+.ex-hero-art { position: relative; z-index: 1; height: 100%; min-height: 240px; }
+.ex-hero-art img { position: absolute; width: 46%; filter: drop-shadow(0 24px 28px rgba(3, 10, 40, 0.6)); animation: drift 8s ease-in-out infinite; }
+.ex-hero-art img:nth-child(1) { left: 2%; top: 14%; }
+.ex-hero-art img:nth-child(2) { left: 36%; top: 34%; animation-delay: 1.2s; }
+.ex-hero-art img:nth-child(3) { right: 2%; top: 2%; width: 40%; animation-delay: 2.4s; }
+@media (max-width: 900px) { .ex-hero { grid-template-columns: 1fr; } .ex-hero-art { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ex-hero-art img { animation: none; } }
 .explore-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 @media (max-width: 1100px) { .explore-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .explore-grid { grid-template-columns: 1fr; } }
-.ex-card { display: grid; text-align: left; border: 1px solid #e3e9f6; border-radius: 22px; background: #fff; overflow: hidden; padding: 0; color: var(--ink); transition: transform 180ms var(--ease), box-shadow 180ms; }
+.ex-card { display: flex; flex-direction: column; text-align: left; border: 1px solid #e3e9f6; border-radius: 22px; background: #fff; overflow: hidden; padding: 0; color: var(--ink); transition: transform 180ms var(--ease), box-shadow 180ms; }
 .ex-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -24px rgba(15, 71, 175, 0.6); }
-.ex-img { display: block; aspect-ratio: 16 / 10; background: radial-gradient(80% 90% at 50% 30%, #1f5fd0 0%, #0e2282 60%, #0b1b3f 100%); overflow: hidden; }
-.ex-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
-.ex-card:hover .ex-img img { transform: scale(1.05); }
-.ex-body { display: grid; gap: 6px; padding: 16px 18px 18px; }
+.ex-card.done { border-color: #a7f3d0; }
+.ex-img { position: relative; display: block; aspect-ratio: 16 / 9; background: radial-gradient(80% 90% at 50% 30%, #1f5fd0 0%, #0e2282 60%, #0b1b3f 100%); overflow: hidden; }
+.ex-img img { width: 100%; height: 100%; object-fit: contain; padding: 8px; transition: transform 400ms var(--ease); }
+.ex-card:hover .ex-img img { transform: scale(1.07); }
+.ex-num { position: absolute; top: 10px; left: 10px; font-family: var(--mono); font-size: 12px; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; padding: 3px 8px; }
+.ex-done { position: absolute; top: 10px; right: 10px; background: var(--ok); color: #fff; font-weight: 800; font-size: 12.5px; border-radius: 99px; padding: 4px 10px; }
+.ex-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; flex: 1; }
 .ex-body b { font-size: 17px; }
+.ex-myth { display: flex; gap: 8px; align-items: center; font-weight: 700; font-size: 13.5px; color: #be123c; }
+.ex-myth span { background: var(--miscon); color: #fff; border-radius: 6px; padding: 2px 7px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; }
 .ex-status { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+.ex-status .badge { padding: 4px 10px; font-size: 12px; }
+.ex-arrow { color: var(--muted); font-weight: 800; }
+.ex-cta { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 800; font-size: 14px; }
 .belief-bar { display: flex; align-items: center; gap: 14px; background: var(--hero-mesh); color: #dce8ff; border-radius: 18px; padding: 12px 16px; margin-bottom: 20px; }
 .belief-bar b { color: #fff; }
 .shell .sim-shell { width: 100%; }

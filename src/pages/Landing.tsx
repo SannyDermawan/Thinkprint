@@ -9,6 +9,7 @@ import { go, goSection } from '../lib/router'
 import { setState } from '../lib/store'
 import type { Confidence, FamilyId, ItemResult, Status } from '../lib/types'
 import CoinStreaks from './Explore/sims/CoinStreaks'
+import { Decor } from '../components/Decor'
 
 const evalFiles = import.meta.glob('../content/ai-eval-result.json', { eager: true }) as Record<string, { default: { total: number; scored: number; correct: number; misconHit: number; misconTotal: number; runAt: string } }>
 const AI_EVAL = Object.values(evalFiles)[0]?.default ?? null
@@ -200,27 +201,43 @@ function RuleExplorer() {
 
 /* ---------------- Six misconceptions: flip cards with 3D renders ---------------- */
 
+const SCENARIOS: Record<FamilyId, { q: string; trap: string; truth: string }> = {
+  gamblers: { q: 'A coin lands heads 5 times in a row. Next flip?', trap: '“Tails is due now”', truth: 'Still exactly 50%' },
+  representativeness: { q: 'Lottery ticket 1-2-3-4-5-6 or 4-15-23-31-38-47?', trap: '“The random-looking one”', truth: 'Exactly the same chance' },
+  equiprobability: { q: 'Two dice: is a total of 7 or 12 more likely?', trap: '“Both are equally likely”', truth: '7 is six times more likely' },
+  small_numbers: { q: 'Which has more days with 70%+ girls born: a small clinic or a big hospital?', trap: '“Size doesn’t matter”', truth: 'The small clinic, by far' },
+  base_rate: { q: 'Rare disease, 95%-accurate test, positive result. Chance she’s sick?', trap: '“About 95%”', truth: 'Only about 16%' },
+  conjunction: { q: 'Rafi builds robots. Is he a teacher, or a teacher who runs the robot club?', trap: '“The detailed one”', truth: 'Just “teacher”, always' },
+}
+
 function MisconceptionCard({ id, i }: { id: FamilyId; i: number }) {
   const f = FAMILIES.find((x) => x.id === id)!
+  const sc = SCENARIOS[id]
   const [flipped, setFlipped] = useState(false)
   return (
     <Reveal delay={(i % 3) * 0.06}>
       <div className={`flip${flipped ? ' on' : ''}`}>
-        <button className="flip-inner" onClick={() => setFlipped(!flipped)} aria-pressed={flipped} aria-label={`${f.name}. ${flipped ? f.idea : f.short}`}>
+        <button className="flip-inner" onClick={() => setFlipped(!flipped)} aria-pressed={flipped} aria-label={`${f.name}. ${sc.q} ${flipped ? sc.truth + '. ' + f.idea : 'Most people say ' + sc.trap}`}>
           <span className="flip-face front">
-            <span className="flip-img"><img src={`/img/${id}.webp`} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} /></span>
+            <span className="flip-top">
+              <span className="flip-img"><img src={`/img/${id}.webp`} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} /></span>
+              <span className="flip-badge">0{i + 1}</span>
+            </span>
             <span className="flip-text">
-              <span className="flip-n">0{i + 1} · tap to flip</span>
               <b>{f.name}</b>
-              <span className="flip-quote">“{f.short}”</span>
+              <span className="flip-q">{sc.q}</span>
+              <span className="flip-trap"><span className="ft-k">Most people say</span>{sc.trap}</span>
+              <span className="flip-hint">Tap to see the truth ↻</span>
             </span>
           </span>
           <span className="flip-face back">
-            <span className="flip-n">The real idea</span>
-            <b>{f.idea}</b>
+            <span className="flip-n">Reality</span>
+            <span className="flip-truth">✓ {sc.truth}</span>
+            <span className="flip-idea">{f.idea}</span>
+            <span className="flip-hint dark">Tap to flip back ↻</span>
           </span>
         </button>
-        <button className="flip-link" onClick={() => go(`/explore/${id}`)}>Open the simulation →</button>
+        <button className="flip-link" onClick={() => go(`/explore/${id}`)}>Test it in the simulation →</button>
       </div>
     </Reveal>
   )
@@ -322,7 +339,7 @@ export default function Landing() {
     <main>
       {/* 1. Hero */}
       <section className="hero on-dark hero-v2">
-        <div className="hero-glow" />
+        <Decor variant="hero" />
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <motion.div className="eyebrow" {...fadeUp(0)}>Probability · misconception check</motion.div>
@@ -392,7 +409,8 @@ export default function Landing() {
       </section>
 
       {/* 5. Explore teaser */}
-      <section className="section dark on-dark" id="explore">
+      <section className="section dark on-dark explore-sec" id="explore">
+        <Decor variant="band" />
         <div className="wrap explore-teaser">
           <Reveal>
             <span className="eyebrow">Then: fix it</span>
@@ -425,40 +443,9 @@ export default function Landing() {
             <Reveal delay={0.1}><div className="bignum"><b>{aiPct ? `${aiPct}%` : '–'}</b><span>AI label accuracy{AI_EVAL ? ` (${AI_EVAL.correct}/${AI_EVAL.scored})` : ''}</span></div></Reveal>
             <Reveal delay={0.15}><div className="bignum"><b>{Object.keys(SOURCES).length}</b><span>verified research sources</span></div></Reveal>
           </div>
-          <div className="accs">
-            <Accordion title="Why three tiers?">
-              <p className="small muted">Three-tier diagnostic tests come from science-education research (Treagust, 1988; Peşman & Eryılmaz, 2010). A confident wrong idea signals a misconception; an unsure one signals a gap (Hasan, Bagayoko & Kelley, 1999). 18 original questions; every reason maps to the correct idea or one misconception, each with a source.</p>
-            </Accordion>
-            <Accordion title={`Virtual students: ${matched}/${deterministic} match`}>
-              <p className="small muted" style={{ marginBottom: 10 }}>Computed live in your browser by the same classifier the check uses.</p>
-              <PersonaTable rows={rows} />
-            </Accordion>
-            <Accordion title={AI_EVAL ? `AI reader: ${AI_EVAL.correct}/${AI_EVAL.scored} labels right` : 'AI reader evaluation'}>
-              {AI_EVAL ? (
-                <ul className="small muted acc-list">
-                  <li>36 student-style explanations written by us (typos, some Indonesian), run against the live AI on {new Date(AI_EVAL.runAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. One was unscored because the AI was resting.</li>
-                  <li>Right misconception named in {AI_EVAL.misconHit}/{AI_EVAL.misconTotal} misconception cases.</li>
-                  <li>Weak spot: all 3 conjunction cases were read as representativeness; small numbers was the hardest family.</li>
-                  <li>So the AI only suggests. It changes nothing unless the student confirms it.</li>
-                </ul>
-              ) : (
-                <p className="small muted">Evaluation pending.</p>
-              )}
-            </Accordion>
-            <Accordion title="Honest limits">
-              <ul className="small muted acc-list">
-                <li>Not yet tested with real students.</li>
-                <li>18 questions, one topic (probability). Two per misconception is enough to flag, not to grade.</li>
-                <li>The AI test set was written by the team. The free AI tier allows about 100 requests a day; after that the AI rests and the diagnosis keeps working.</li>
-                <li>Next: classroom pilot with a pre/post re-check, teacher interviews, item analysis.</li>
-              </ul>
-            </Accordion>
-            <Accordion title={`Research sources (${Object.keys(SOURCES).length})`}>
-              <ol className="small muted acc-list">
-                {Object.entries(SOURCES).map(([k, v]) => <li key={k}>{v}</li>)}
-              </ol>
-            </Accordion>
-          </div>
+          <p className="small muted" style={{ marginTop: 16 }}>
+            How we measured each number, and the limits, are in the <button className="linkish" onClick={() => goSection('faq')}>FAQ below</button>.
+          </p>
         </div>
       </section>
 
@@ -527,14 +514,95 @@ export default function Landing() {
       </section>
 
       {/* 9. CTA */}
-      <section className="section dark on-dark cta-sec">
-        <div className="wrap" style={{ textAlign: 'center' }}>
-          <img src="/img/gamblers.webp" alt="" className="cta-img" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} />
-          <h2 className="h2" style={{ color: '#fff' }}>Look beyond the right answer</h2>
-          <p className="lead" style={{ margin: '0 auto 24px', color: '#dce8ff' }}>12 questions. About 4 minutes. No account.</p>
-          <div className="ctas" style={{ justifyContent: 'center' }}>
-            <button className="btn btn-white" onClick={() => go('/check')}>Start the check</button>
-            <button className="btn btn-glass" onClick={() => go('/teacher')}>I'm a teacher</button>
+      <section className="section dark on-dark cta-v2">
+        <Decor variant="cta" />
+        <div className="wrap cta-grid">
+          <Reveal>
+            <span className="eyebrow">Your turn</span>
+            <h2 className="cta-title">Find out what you <em>really</em> believe about chance.</h2>
+            <div className="cta-steps">
+              <span><b>1</b>Answer 12 questions</span>
+              <span><b>2</b>Say why, and how sure</span>
+              <span><b>3</b>Get your Thinkprint</span>
+            </div>
+            <div className="ctas">
+              <button className="btn btn-white btn-lg" onClick={() => go('/check')}>Start the check →</button>
+              <button className="btn btn-glass btn-lg" onClick={() => go('/teacher')}>I'm a teacher</button>
+            </div>
+            <p className="cta-meta">About 4 minutes · No account · Free for students</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="cta-visual">
+              <img className="cv-obj cv-a" src="/img/gamblers.webp" alt="" loading="lazy" />
+              <img className="cv-obj cv-b" src="/img/equiprobability.webp" alt="" loading="lazy" />
+              <img className="cv-obj cv-c" src="/img/representativeness.webp" alt="" loading="lazy" />
+              <div className="cv-card">
+                <span className="cv-tag">Example Thinkprint</span>
+                <div className="cv-scores">
+                  <div><span>A quiz says</span><b>9<small>/12</small></b></div>
+                  <div className="hi"><span>Thinkprint says</span><b>7<small>/12</small></b></div>
+                </div>
+                <div className="cv-map">
+                  {(['misconception', 'understands', 'understands', 'fragile', 'misconception', 'understands'] as Status[]).map((st, k) => (
+                    <span key={k} className={`cv-dot ${st}`} title={`${FAMILIES[k].name}: ${STATUS_LABEL[st]}`}>
+                      <i />{FAMILIES[k].name.split(' ')[0].replace("'s", '')}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 10. FAQ */}
+      <section className="section faq-sec" id="faq">
+        <div className="wrap faq-grid">
+          <Reveal>
+            <span className="eyebrow">FAQ</span>
+            <h2 className="h2">Questions judges and teachers ask</h2>
+            <p className="muted">Short answers, with the evidence behind them.</p>
+          </Reveal>
+          <div className="accs">
+            <Accordion title="Why ask for a reason and a confidence level?">
+              <p className="small muted">Three-tier diagnostic tests come from science-education research (Treagust, 1988; Peşman & Eryılmaz, 2010). A confident wrong idea signals a misconception; an unsure one signals a gap (Hasan, Bagayoko & Kelley, 1999). 18 original questions; every reason maps to the correct idea or one misconception, each with a source.</p>
+            </Accordion>
+            <Accordion title={`How do you know the diagnosis is right? (${matched}/${deterministic} virtual students match)`}>
+              <p className="small muted" style={{ marginBottom: 10 }}>{TEST_COUNT} automated tests cover every rule. The table below is computed live in your browser by the same classifier the check uses.</p>
+              <PersonaTable rows={rows} />
+            </Accordion>
+            <Accordion title={AI_EVAL ? `How accurate is the AI? (${AI_EVAL.correct}/${AI_EVAL.scored} labels right)` : 'How accurate is the AI?'}>
+              {AI_EVAL ? (
+                <ul className="small muted acc-list">
+                  <li>36 student-style explanations written by us (typos, some Indonesian), run against the live AI on {new Date(AI_EVAL.runAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. One was unscored because the AI was resting.</li>
+                  <li>Right misconception named in {AI_EVAL.misconHit}/{AI_EVAL.misconTotal} misconception cases.</li>
+                  <li>Weak spot: all 3 conjunction cases were read as representativeness; small numbers was the hardest family.</li>
+                  <li>So the AI only suggests. It changes nothing unless the student confirms it.</li>
+                </ul>
+              ) : (
+                <p className="small muted">Evaluation pending.</p>
+              )}
+            </Accordion>
+            <Accordion title="Is it free? Is my data stored?">
+              <ul className="small muted acc-list">
+                <li>Free for students, no account. Answers stay in your browser.</li>
+                <li>Optional explanations go to the AI to get feedback and are not stored on our server.</li>
+                <li>Result codes hold only answers, no name.</li>
+              </ul>
+            </Accordion>
+            <Accordion title="What are the limits?">
+              <ul className="small muted acc-list">
+                <li>Not yet tested with real students.</li>
+                <li>18 questions, one topic (probability). Two per misconception is enough to flag, not to grade.</li>
+                <li>The AI test set was written by the team. The free AI tier allows about 100 requests a day; after that the AI rests and the diagnosis keeps working.</li>
+                <li>Next: classroom pilot with a pre/post re-check, teacher interviews, item analysis.</li>
+              </ul>
+            </Accordion>
+            <Accordion title={`Where does the research come from? (${Object.keys(SOURCES).length} sources)`}>
+              <ol className="small muted acc-list">
+                {Object.entries(SOURCES).map(([k, v]) => <li key={k}>{v}</li>)}
+              </ol>
+            </Accordion>
           </div>
         </div>
       </section>

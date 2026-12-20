@@ -70,7 +70,7 @@ export function Footer() {
             <h4>Hackathon</h4>
             <ul>
               <li><a href="https://constructed-2026.devpost.com/" target="_blank" rel="noreferrer">Built for ConstructEd 2026</a></li>
-              <li><button className="link" onClick={() => goSection('method')}>Research sources</button></li>
+              <li><button className="link" onClick={() => goSection('faq')}>Research sources</button></li>
             </ul>
           </div>
         </div>
