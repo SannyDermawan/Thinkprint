@@ -1,0 +1,352 @@
+{
+  "runAt": "2026-12-20T15:50:00.690Z",
+  "total": 36,
+  "scored": 35,
+  "correct": 29,
+  "misconHit": 12,
+  "misconTotal": 17,
+  "matrix": {
+    "gamblers": {
+      "gamblers": 3,
+      "representativeness": 0,
+      "equiprobability": 0,
+      "small_numbers": 0,
+      "base_rate": 0,
+      "conjunction": 0,
+      "correct": 0,
+      "other": 0,
+      "RESTING": 0
+    },
+    "representativeness": {
+      "gamblers": 0,
+      "representativeness": 3,
+      "equiprobability": 0,
+      "small_numbers": 0,
+      "base_rate": 0,
+      "conjunction": 0,
+      "correct": 0,
+      "other": 0,
+      "RESTING": 0
+    },
+    "equiprobability": {
+      "gamblers": 0,
+      "representativeness": 0,
+      "equiprobability": 3,
+      "small_numbers": 0,
+      "base_rate": 0,
+      "conjunction": 0,
+      "correct": 0,
+      "other": 0,
+      "RESTING": 0
+    },
+    "small_numbers": {
+      "gamblers": 0,
+      "representativeness": 0,
+      "equiprobability": 2,
+      "small_numbers": 0,
+      "base_rate": 0,
+      "conjunction": 0,
+      "correct": 0,
+      "other": 0,
+      "RESTING": 1
+    },
+    "base_rate": {
+      "gamblers": 0,
+      "representativeness": 0,
+      "equiprobability": 0,
+      "small_numbers": 0,
+      "base_rate": 3,
+      "conjunction": 0,
+      "correct": 0,
+      "other": 0,
+      "RESTING": 0
+    },
+    "conjunction": {
+      "gamblers": 0,
+      "representativeness": 3,
+      "equiprobability": 0,
+      "small_numbers": 0,
+      "base_rate": 0,
+      "conjunction": 0,
+      "correct": 0,
+      "other": 0,
+      "RESTING": 0
+    },
+    "correct": {
+      "gamblers": 0,
+      "representativeness": 0,
+      "equiprobability": 0,
+      "small_numbers": 1,
+      "base_rate": 0,
+      "conjunction": 0,
+      "correct": 11,
+      "other": 0,
+      "RESTING": 0
+    },
+    "other": {
+      "gamblers": 0,
+      "representativeness": 0,
+      "equiprobability": 0,
+      "small_numbers": 0,
+      "base_rate": 0,
+      "conjunction": 0,
+      "correct": 0,
+      "other": 6,
+      "RESTING": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "e01",
+      "expected": "gamblers",
+      "got": "gamblers",
+      "evidence": "tails is kinda due",
+      "text": "after 5 heads tails is kinda due, it has to even out sometime"
+    },
+    {
+      "id": "e02",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "the coin doesnt remember anything",
+      "text": "the coin doesnt remember anything, every flip is 50 50 on its own"
+    },
+    {
+      "id": "e03",
+      "expected": "gamblers",
+      "got": "gamblers",
+      "evidence": "heads is on a roll so its probably gonna keep landing heads",
+      "text": "heads is on a roll so its probably gonna keep landing heads"
+    },
+    {
+      "id": "e04",
+      "expected": "gamblers",
+      "got": "gamblers",
+      "evidence": "7 blacks in a row means red has to show up soon",
+      "text": "7 blacks in a row means red has to show up soon, so Mia's chance went up"
+    },
+    {
+      "id": "e05",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "Spins are independent. What happened before doesn't change the next spin.",
+      "text": "Spins are independent. What happened before doesn't change the next spin."
+    },
+    {
+      "id": "e06",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "idk roulette is rigged anyway lol"
+    },
+    {
+      "id": "e07",
+      "expected": "representativeness",
+      "got": "representativeness",
+      "evidence": "ticket B looks more random",
+      "text": "ticket B looks more random, 1 2 3 4 5 6 never comes out in real draws"
+    },
+    {
+      "id": "e08",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "every combination of six numbers has the same tiny chance",
+      "text": "every combination of six numbers has the same tiny chance, the pattern doesnt matter"
+    },
+    {
+      "id": "e09",
+      "expected": "representativeness",
+      "got": "representativeness",
+      "evidence": "angka berurutan itu gak mungkin keluar",
+      "text": "angka berurutan itu gak mungkin keluar, yang acak lebih mungkin"
+    },
+    {
+      "id": "e10",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "both are one exact order out of 64",
+      "text": "both are one exact order out of 64 so the chance is the same"
+    },
+    {
+      "id": "e11",
+      "expected": "representativeness",
+      "got": "representativeness",
+      "evidence": "six heads in a row would be too weird",
+      "text": "six heads in a row would be too weird, B looks like a normal random result"
+    },
+    {
+      "id": "e12",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "I just picked one because it felt right"
+    },
+    {
+      "id": "e13",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "7 has 6 combinations (1+6, 2+5 ...) but 12 is only 6+6",
+      "text": "7 has 6 combinations (1+6, 2+5 ...) but 12 is only 6+6"
+    },
+    {
+      "id": "e14",
+      "expected": "equiprobability",
+      "got": "equiprobability",
+      "evidence": "every total has the same chance",
+      "text": "its all random so every total has the same chance"
+    },
+    {
+      "id": "e15",
+      "expected": "equiprobability",
+      "got": "equiprobability",
+      "evidence": "each sum is just one outcome",
+      "text": "each sum is just one outcome so 7 and 12 are equaly likely"
+    },
+    {
+      "id": "e16",
+      "expected": "equiprobability",
+      "got": "equiprobability",
+      "evidence": "each is one third",
+      "text": "there are three results HH, HT, TT so each is one third"
+    },
+    {
+      "id": "e17",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "HT and TH both count as one of each",
+      "text": "HT and TH both count as one of each, so its 2 out of 4 vs 1 out of 4"
+    },
+    {
+      "id": "e18",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "coins are fun to flip"
+    },
+    {
+      "id": "e19",
+      "expected": "correct",
+      "got": "small_numbers",
+      "evidence": "only 10 babies a day",
+      "text": "with only 10 babies a day the percentage jumps around way more than with 100"
+    },
+    {
+      "id": "e20",
+      "expected": "small_numbers",
+      "got": "equiprobability",
+      "evidence": "every baby is 50/50",
+      "text": "every baby is 50/50 in both places so the number of days should be the same"
+    },
+    {
+      "id": "e21",
+      "expected": "small_numbers",
+      "got": "RESTING",
+      "evidence": "",
+      "text": "the big hospital has more babies so it has more chances for weird days"
+    },
+    {
+      "id": "e22",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "in only 10 shots luck can push her to 9/10 easily",
+      "text": "in only 10 shots luck can push her to 9/10 easily, over 200 shots it averages out near 70%"
+    },
+    {
+      "id": "e23",
+      "expected": "small_numbers",
+      "got": "equiprobability",
+      "evidence": "her real percentage is 70 no matter how many shots",
+      "text": "her real percentage is 70 no matter how many shots so both are equally likely"
+    },
+    {
+      "id": "e24",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "depends if she is tired or not"
+    },
+    {
+      "id": "e25",
+      "expected": "base_rate",
+      "got": "base_rate",
+      "evidence": "the test is 95% accurate so she most likely has it, like 95%",
+      "text": "the test is 95% accurate so she most likely has it, like 95%"
+    },
+    {
+      "id": "e26",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "out of 1000 people only about 10 are sick but around 50 healthy people also test positive",
+      "text": "the disease is rare, out of 1000 people only about 10 are sick but around 50 healthy people also test positive"
+    },
+    {
+      "id": "e27",
+      "expected": "base_rate",
+      "got": "base_rate",
+      "evidence": "a positive result is positive, it doesnt matter how rare the disease is",
+      "text": "a positive result is positive, it doesnt matter how rare the disease is"
+    },
+    {
+      "id": "e28",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "way more honest students",
+      "text": "theres way more honest students so most of the flagged ones are actually honest"
+    },
+    {
+      "id": "e29",
+      "expected": "base_rate",
+      "got": "base_rate",
+      "evidence": "detektornya 90% benar jadi Leo kemungkinan besar nyontek",
+      "text": "detektornya 90% benar jadi Leo kemungkinan besar nyontek"
+    },
+    {
+      "id": "e30",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "Leo seems like a nice guy"
+    },
+    {
+      "id": "e31",
+      "expected": "conjunction",
+      "got": "representativeness",
+      "evidence": "he builds robots so it makes more sense that he runs the robotics club",
+      "text": "he builds robots so it makes more sense that he runs the robotics club"
+    },
+    {
+      "id": "e32",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "teachers who run the club are part of all teachers",
+      "text": "teachers who run the club are part of all teachers, so it can't be more likely"
+    },
+    {
+      "id": "e33",
+      "expected": "conjunction",
+      "got": "representativeness",
+      "evidence": "the second one has more details that fit him",
+      "text": "the second one has more details that fit him so its more probable"
+    },
+    {
+      "id": "e34",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "just rain needs only one",
+      "text": "rain plus a storm needs two things to happen, just rain needs only one"
+    },
+    {
+      "id": "e35",
+      "expected": "conjunction",
+      "got": "representativeness",
+      "evidence": "storms always come with rain",
+      "text": "storms always come with rain so the storm one is just as likely or more"
+    },
+    {
+      "id": "e36",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "weather forecasts are never right"
+    }
+  ]
+}
