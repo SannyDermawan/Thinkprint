@@ -243,3 +243,4 @@
   .hero-v2 .hero-grid { grid-template-columns: 1fr; padding: 16px 0 48px; }
   .hero-v2 .hero-visual { justify-content: flex-start; }
 }
+@media (min-width: 1600px) and (min-height: 820px) { .hero-v2 .hero-board { zoom: 1.14; } }
