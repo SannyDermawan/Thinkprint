@@ -9,6 +9,7 @@ import Explore, { ExploreIndex } from './pages/Explore/Explore'
 import Landing from './pages/Landing'
 import Result from './pages/Result'
 import Teacher from './pages/Teacher'
+import EvalRunner from './pages/EvalRunner'
 
 const TITLES: Record<string, string> = {
   '/check': 'Check',
@@ -28,6 +29,10 @@ export default function App() {
   }, [anchor, path])
 
   useEffect(() => {
+    if (!anchor) window.scrollTo({ top: 0 })
+  }, [path, anchor])
+
+  useEffect(() => {
     const base = path.startsWith('/explore/') ? 'Explore' : TITLES[path]
     document.title = base ? `${base} · Thinkprint` : 'Thinkprint · Diagnose misconceptions, not just mistakes'
   }, [path])
@@ -36,6 +41,7 @@ export default function App() {
   if (path === '/check') page = <Check />
   else if (path === '/result') page = <Result />
   else if (path === '/teacher') page = <Teacher />
+  else if (path === '/eval') page = <EvalRunner />
   else if (path === '/explore') page = <ExploreIndex />
   else if (path.startsWith('/explore/')) {
     const id = path.split('/')[2] as FamilyId

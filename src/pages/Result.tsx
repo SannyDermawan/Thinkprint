@@ -120,7 +120,7 @@ export default function Result() {
                 >
                   <span className="state">{st ? STATUS_LABEL[st] : 'Not checked'}</span>
                   <h3>{f.name}</h3>
-                  <p>{st === 'misconception' ? `You seem to believe: ${f.belief}` : st ? STATUS_HINT[st] : 'No answers yet.'}</p>
+                  <p>{st === 'misconception' ? `You seem to believe: ${f.belief.charAt(0).toLowerCase()}${f.belief.slice(1)}` : st ? STATUS_HINT[st] : 'No answers yet.'}</p>
                   <button className="btn btn-white btn-sm" onClick={() => go(`/explore/${fid}`)}>
                     {st === 'understands' ? 'Explore anyway' : 'Explore & re-check →'}
                   </button>

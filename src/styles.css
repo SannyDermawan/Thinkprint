@@ -124,7 +124,7 @@ a { color: inherit; }
 .badge.fragile { background: var(--fragile); color: #2b1d00; }
 .badge.misconception { background: var(--miscon); }
 .badge.unknown { background: var(--unknown); }
-.badge.none { background: #e6ecf7; color: var(--muted); }
+.badge.none { background: #fff; color: var(--muted); border: 1.5px dashed #9db8e6; }
 
 /* Sections */
 .section { padding: 96px 0; }

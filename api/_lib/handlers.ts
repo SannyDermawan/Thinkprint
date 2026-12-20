@@ -29,7 +29,7 @@ const EXPLAIN_SCHEMA = {
 }
 
 export function explainSystemPrompt(): string {
-  const defs = API_BANK.families.map((f) => `- ${f.id} (${f.name}): the belief that ${f.belief}`).join('\n')
+  const defs = API_BANK.families.map((f) => `- ${f.id} (${f.name}): the belief that ${f.belief.charAt(0).toLowerCase()}${f.belief.slice(1)}`).join('\n')
   return [
     'You read a short explanation a student wrote for a probability question and decide which idea it shows.',
     'Labels:',
