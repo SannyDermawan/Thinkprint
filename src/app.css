@@ -124,3 +124,4 @@
 .stack > *, .cols > * { min-width: 0; }
 .panel-title .legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
 .panel-title .legend .badge { padding: 5px 10px; font-size: 12.5px; }
+.panel-title { flex-wrap: wrap; }
