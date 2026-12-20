@@ -75,7 +75,7 @@
 .tbl tr:last-child td { border-bottom: 0; }
 .seg { display: inline-flex; background: #edf3ff; border-radius: 999px; padding: 4px; gap: 2px; }
 .seg button { border: 0; background: none; border-radius: 999px; padding: 7px 14px; font-weight: 700; font-size: 13px; color: var(--muted); }
-.seg button.on { background: #fff; color: var(--royal); box-shadow: 0 2px 8px -2px rgba(15, 71, 175, 0.3); }
+.seg button.on { background: var(--chip-on); color: #fff; box-shadow: 0 4px 12px -4px rgba(18, 62, 178, 0.6); }
 
 /* bars chart */
 .hbar { display: grid; grid-template-columns: 170px 1fr 44px; gap: 10px; align-items: center; font-size: 13.5px; padding: 6px 0; }

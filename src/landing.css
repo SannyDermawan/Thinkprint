@@ -86,7 +86,7 @@
 .flip-face { position: absolute; inset: 0; border-radius: 24px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; }
 .flip-face.front { background: radial-gradient(90% 70% at 50% 25%, #1f5fd0 0%, #0e2282 55%, #0b1b3f 100%); color: #fff; box-shadow: var(--shadow-card); }
 .flip-img { flex: 1; display: block; overflow: hidden; }
-.flip-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms var(--ease); }
+.flip-img img { width: 100%; height: 100%; object-fit: contain; padding: 16px 16px 0; transition: transform 500ms var(--ease); }
 .flip-inner:hover .flip-img img { transform: scale(1.06); }
 .flip-text { display: grid; gap: 4px; padding: 0 20px 20px; }
 .flip-text b { font-size: 20px; }
@@ -107,7 +107,7 @@
 @media (max-width: 900px) { .bignums { grid-template-columns: repeat(2, 1fr); } }
 .bignum { border-radius: 22px; padding: 22px; background: var(--hero-mesh); color: #fff; height: 100%; display: grid; gap: 6px; align-content: start; box-shadow: var(--shadow-card); }
 .bignum b { font-size: clamp(34px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-.bignum span { color: #dce8ff; font-size: 14px; font-weight: 600; }
+.bignum > span { color: #dce8ff; font-size: 14px; font-weight: 600; }
 .accs { display: grid; gap: 10px; margin-top: 24px; }
 .acc { background: #fff; border: 1px solid var(--line); border-radius: 18px; }
 .acc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; font-weight: 800; font-size: 16.5px; }
@@ -121,9 +121,9 @@
 .teach-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 48px; align-items: center; }
 @media (max-width: 900px) { .teach-grid { grid-template-columns: 1fr; } }
 .mini-heat { display: grid; gap: 5px; overflow-x: auto; }
-.mh-row { display: grid; grid-template-columns: 82px repeat(6, minmax(40px, 1fr)); gap: 5px; align-items: center; }
+.mh-row { display: grid; grid-template-columns: 150px repeat(6, minmax(36px, 1fr)); gap: 5px; align-items: center; }
 .mh-row.head span { font-size: 11px; font-weight: 700; color: var(--muted); text-align: center; }
-.mh-name { font-size: 13px; font-weight: 700; }
+.mh-name { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mh-cell { height: 34px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 14px; }
 .mh-cell.understands { background: var(--ok-solid); }
 .mh-cell.fragile { background: var(--fragile-solid); color: #2b1d00; }

@@ -287,7 +287,7 @@ function MiniHeatmap({ rows }: { rows: ReturnType<typeof personaRows> }) {
       </div>
       {rows.map(({ p, s }, ri) => (
         <div key={p.id} className="mh-row">
-          <span className="mh-name">{p.name.split(' ')[0]}</span>
+          <span className="mh-name" title={p.name}>{p.name}</span>
           {FAMILY_IDS.map((f, ci) => {
             const st = s.families[f]
             return (
