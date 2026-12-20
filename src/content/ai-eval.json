@@ -1,0 +1,46 @@
+{
+  "note": "Written by the Thinkprint team (not real student writing). 6 explanations per misconception family: a mix of misconception, correct and ambiguous ('other'), with informal style, typos and some Indonesian.",
+  "cases": [
+    { "id": "e01", "itemId": "gf1", "label": "gamblers", "text": "after 5 heads tails is kinda due, it has to even out sometime" },
+    { "id": "e02", "itemId": "gf1", "label": "correct", "text": "the coin doesnt remember anything, every flip is 50 50 on its own" },
+    { "id": "e03", "itemId": "gf1", "label": "gamblers", "text": "heads is on a roll so its probably gonna keep landing heads" },
+    { "id": "e04", "itemId": "gf2", "label": "gamblers", "text": "7 blacks in a row means red has to show up soon, so Mia's chance went up" },
+    { "id": "e05", "itemId": "gf2", "label": "correct", "text": "Spins are independent. What happened before doesn't change the next spin." },
+    { "id": "e06", "itemId": "gf2", "label": "other", "text": "idk roulette is rigged anyway lol" },
+
+    { "id": "e07", "itemId": "rep1", "label": "representativeness", "text": "ticket B looks more random, 1 2 3 4 5 6 never comes out in real draws" },
+    { "id": "e08", "itemId": "rep1", "label": "correct", "text": "every combination of six numbers has the same tiny chance, the pattern doesnt matter" },
+    { "id": "e09", "itemId": "rep1", "label": "representativeness", "text": "angka berurutan itu gak mungkin keluar, yang acak lebih mungkin" },
+    { "id": "e10", "itemId": "rep2", "label": "correct", "text": "both are one exact order out of 64 so the chance is the same" },
+    { "id": "e11", "itemId": "rep2", "label": "representativeness", "text": "six heads in a row would be too weird, B looks like a normal random result" },
+    { "id": "e12", "itemId": "rep2", "label": "other", "text": "I just picked one because it felt right" },
+
+    { "id": "e13", "itemId": "eq1", "label": "correct", "text": "7 has 6 combinations (1+6, 2+5 ...) but 12 is only 6+6" },
+    { "id": "e14", "itemId": "eq1", "label": "equiprobability", "text": "its all random so every total has the same chance" },
+    { "id": "e15", "itemId": "eq1", "label": "equiprobability", "text": "each sum is just one outcome so 7 and 12 are equaly likely" },
+    { "id": "e16", "itemId": "eq2", "label": "equiprobability", "text": "there are three results HH, HT, TT so each is one third" },
+    { "id": "e17", "itemId": "eq2", "label": "correct", "text": "HT and TH both count as one of each, so its 2 out of 4 vs 1 out of 4" },
+    { "id": "e18", "itemId": "eq2", "label": "other", "text": "coins are fun to flip" },
+
+    { "id": "e19", "itemId": "sn1", "label": "correct", "text": "with only 10 babies a day the percentage jumps around way more than with 100" },
+    { "id": "e20", "itemId": "sn1", "label": "small_numbers", "text": "every baby is 50/50 in both places so the number of days should be the same" },
+    { "id": "e21", "itemId": "sn1", "label": "small_numbers", "text": "the big hospital has more babies so it has more chances for weird days" },
+    { "id": "e22", "itemId": "sn2", "label": "correct", "text": "in only 10 shots luck can push her to 9/10 easily, over 200 shots it averages out near 70%" },
+    { "id": "e23", "itemId": "sn2", "label": "small_numbers", "text": "her real percentage is 70 no matter how many shots so both are equally likely" },
+    { "id": "e24", "itemId": "sn2", "label": "other", "text": "depends if she is tired or not" },
+
+    { "id": "e25", "itemId": "br1", "label": "base_rate", "text": "the test is 95% accurate so she most likely has it, like 95%" },
+    { "id": "e26", "itemId": "br1", "label": "correct", "text": "the disease is rare, out of 1000 people only about 10 are sick but around 50 healthy people also test positive" },
+    { "id": "e27", "itemId": "br1", "label": "base_rate", "text": "a positive result is positive, it doesnt matter how rare the disease is" },
+    { "id": "e28", "itemId": "br2", "label": "correct", "text": "theres way more honest students so most of the flagged ones are actually honest" },
+    { "id": "e29", "itemId": "br2", "label": "base_rate", "text": "detektornya 90% benar jadi Leo kemungkinan besar nyontek" },
+    { "id": "e30", "itemId": "br2", "label": "other", "text": "Leo seems like a nice guy" },
+
+    { "id": "e31", "itemId": "cj1", "label": "conjunction", "text": "he builds robots so it makes more sense that he runs the robotics club" },
+    { "id": "e32", "itemId": "cj1", "label": "correct", "text": "teachers who run the club are part of all teachers, so it can't be more likely" },
+    { "id": "e33", "itemId": "cj1", "label": "conjunction", "text": "the second one has more details that fit him so its more probable" },
+    { "id": "e34", "itemId": "cj2", "label": "correct", "text": "rain plus a storm needs two things to happen, just rain needs only one" },
+    { "id": "e35", "itemId": "cj2", "label": "conjunction", "text": "storms always come with rain so the storm one is just as likely or more" },
+    { "id": "e36", "itemId": "cj2", "label": "other", "text": "weather forecasts are never right" }
+  ]
+}
