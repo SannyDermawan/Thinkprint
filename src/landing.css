@@ -250,3 +250,13 @@
   .hero-v2 .hero-visual { justify-content: flex-start; }
 }
 @media (min-width: 1600px) and (min-height: 820px) { .hero-v2 .hero-board { width: min(600px, 100%); } .hero-v2 .hb-q { font-size: 17px; } .hero-v2 .hb-mid b { font-size: 15px; } .hero-v2 .hb-chip { font-size: 12.5px; } .hero-v2 .hb-row { padding: 9px 4px; } }
+
+/* Grids never push past the screen */
+.try-grid > *, .teach-grid > *, .explore-teaser > *, .cta-grid > *, .faq-grid > *, .hero-grid > *, .flip-grid > *, .pricing > *, .road > *, .bignums > * { min-width: 0; }
+@media (max-width: 560px) {
+  .mh-row { grid-template-columns: 92px repeat(6, minmax(0, 1fr)); gap: 4px; }
+  .mh-name { font-size: 11.5px; }
+  .mh-cell { height: 28px; border-radius: 7px; font-size: 12px; }
+  .mh-row.head span { font-size: 9.5px; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+  .mini-heat { overflow-x: visible; }
+}
