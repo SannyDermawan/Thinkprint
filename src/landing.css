@@ -243,4 +243,4 @@
   .hero-v2 .hero-grid { grid-template-columns: 1fr; padding: 16px 0 48px; }
   .hero-v2 .hero-visual { justify-content: flex-start; }
 }
-@media (min-width: 1600px) and (min-height: 820px) { .hero-v2 .hero-board { zoom: 1.14; } }
+@media (min-width: 1600px) and (min-height: 820px) { .hero-v2 .hero-board { width: min(600px, 100%); } .hero-v2 .hb-q { font-size: 17px; } .hero-v2 .hb-mid b { font-size: 15px; } .hero-v2 .hb-chip { font-size: 12.5px; } .hero-v2 .hb-row { padding: 9px 4px; } }
