@@ -358,9 +358,6 @@ export default function Landing() {
               <button className="btn btn-white" onClick={() => go('/check')}>Start the 4-minute check</button>
               <button className="btn btn-glass" onClick={() => goSection('try')}>Try one question</button>
             </motion.div>
-            <motion.div className="hero-facts" {...fadeUp(0.32)}>
-              <span>12 questions</span><span>6 misconceptions</span><span>No login</span>
-            </motion.div>
           </div>
           <div className="hero-visual">
             <HeroBoard />
