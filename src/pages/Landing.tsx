@@ -1,40 +1,109 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { useState } from 'react'
-import { LogoMark, Mascot, Reveal, StatusBadge, STATUS_HINT } from '../components/ui'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useState, type ReactNode } from 'react'
 import { ThreeTier } from '../components/ThreeTier'
+import { CountUp, LogoMark, Mascot, Reveal, STATUS_HINT, STATUS_LABEL, StatusBadge } from '../components/ui'
 import { CHECK_ITEMS, FAMILIES, itemById, SOURCES } from '../lib/bank'
 import { classifyItem, FAMILY_IDS, summarize } from '../lib/classify'
 import { makePersonas } from '../lib/personas'
 import { go, goSection } from '../lib/router'
 import { setState } from '../lib/store'
-import type { ItemResult, Status } from '../lib/types'
+import type { Confidence, FamilyId, ItemResult, Status } from '../lib/types'
+import CoinStreaks from './Explore/sims/CoinStreaks'
 
 const evalFiles = import.meta.glob('../content/ai-eval-result.json', { eager: true }) as Record<string, { default: { total: number; scored: number; correct: number; misconHit: number; misconTotal: number; runAt: string } }>
 const AI_EVAL = Object.values(evalFiles)[0]?.default ?? null
+const TEST_COUNT = 67
 
 const HERO_ITEM = itemById('gf1')
-
 const fadeUp = (d: number) => ({
-  initial: { opacity: 0, y: 16 },
+  initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.5, delay: d, ease: [0.2, 0.8, 0.2, 1] as const },
+  transition: { duration: 0.55, delay: d, ease: [0.2, 0.8, 0.2, 1] as const },
 })
 
-function heroMessage(r: ItemResult) {
-  if (r.status === 'understands') return 'You understand this one: right answer, right reason, and you knew it.'
-  if (r.status === 'fragile') return 'Right answer and reason, but you were guessing. Thinkprint marks that as fragile, not mastered.'
-  if (r.rightAnswerWrongReason) return 'Right answer, but the reason is a classic misconception. A normal quiz would have marked you correct.'
-  if (r.status === 'misconception') return "Interesting — a lot of people think this way. That's the gambler's fallacy. Let's test it."
-  return "You haven't met this idea yet, and you were honest about it. That's very different from a confident misconception."
+/* ---------------- Hero: same answer, different understanding ---------------- */
+
+const HERO_STUDENTS: { who: string; answer: string; reason: string; conf: string; status: Status }[] = [
+  { who: 'Aisha', answer: '50%', reason: 'Each flip is independent', conf: 'Very sure', status: 'understands' },
+  { who: 'Budi', answer: '50%', reason: 'Each flip is independent', conf: 'Guessing', status: 'fragile' },
+  { who: 'Citra', answer: '50%', reason: 'Heads is on a streak', conf: 'Very sure', status: 'misconception' },
+]
+
+function HeroBoard() {
+  const reduce = useReducedMotion()
+  const [view, setView] = useState<'quiz' | 'tp'>('quiz')
+  const [auto, setAuto] = useState(true)
+  useEffect(() => {
+    if (!auto || reduce) return
+    const t = setInterval(() => setView((v) => (v === 'quiz' ? 'tp' : 'quiz')), 2800)
+    return () => clearInterval(t)
+  }, [auto, reduce])
+  const pick = (v: 'quiz' | 'tp') => {
+    setAuto(false)
+    setView(v)
+  }
+  return (
+    <motion.div className="hero-board" {...fadeUp(0.35)}>
+      <div className="hb-q">
+        <span className="hb-tag">Same question</span>
+        5 heads in a row. Chance the next flip is tails?
+      </div>
+      <div className="hb-rows">
+        {HERO_STUDENTS.map((s, i) => (
+          <div key={s.who} className="hb-row">
+            <span className="hb-avatar" aria-hidden>{s.who[0]}</span>
+            <span className="hb-mid">
+              <b>{s.who}</b>
+              <span className="hb-chips">
+                <span className="hb-chip ans">{s.answer}</span>
+                <span className="hb-chip">{s.reason}</span>
+                <span className="hb-chip">{s.conf}</span>
+              </span>
+            </span>
+            <span className="hb-out">
+              <AnimatePresence mode="wait" initial={false}>
+                {view === 'quiz' ? (
+                  <motion.span key="q" className="hb-quiz" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22, delay: i * 0.08 }}>
+                    ✓ Correct
+                  </motion.span>
+                ) : (
+                  <motion.span key="t" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22, delay: i * 0.08 }}>
+                    <StatusBadge status={s.status} />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </span>
+          </div>
+        ))}
+      </div>
+      <div className="hb-foot">
+        <div className="seg" role="tablist" aria-label="Compare views">
+          <button role="tab" aria-selected={view === 'quiz'} className={view === 'quiz' ? 'on' : ''} onClick={() => pick('quiz')}>A quiz sees</button>
+          <button role="tab" aria-selected={view === 'tp'} className={view === 'tp' ? 'on' : ''} onClick={() => pick('tp')}>Thinkprint sees</button>
+        </div>
+        <b className="hb-score">{view === 'quiz' ? '3/3 correct' : '1/3 understands'}</b>
+      </div>
+    </motion.div>
+  )
 }
 
-function HeroTry() {
+/* ---------------- Try it: one real question ---------------- */
+
+function tryMessage(r: ItemResult) {
+  if (r.status === 'understands') return 'Right answer, right reason, and you knew it.'
+  if (r.status === 'fragile') return 'Right, but you were guessing. That is fragile, not mastered.'
+  if (r.rightAnswerWrongReason) return 'Right answer, wrong idea. A quiz would mark you correct.'
+  if (r.status === 'misconception') return "A confident idea that leads somewhere else: the gambler's fallacy."
+  return "You haven't met this idea yet, and you were honest about it."
+}
+
+function TryCard() {
   const [result, setResult] = useState<ItemResult | null>(null)
   return (
-    <motion.div className="app-card" id="try" {...fadeUp(0.2)}>
+    <div className="app-card try-card">
       <div className="app-top">
         <div className="logo"><LogoMark /> Thinkprint</div>
-        <div className="tabs"><span className="on">Check</span><span>Gap map</span><span>Explore</span></div>
+        <span className="q-pill">Question 1 of 12</span>
       </div>
       <AnimatePresence mode="wait">
         {!result ? (
@@ -48,346 +117,421 @@ function HeroTry() {
             />
           </motion.div>
         ) : (
-          <motion.div key="r" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }} style={{ paddingTop: 16 }}>
-            <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-              <Mascot mood={result.status === 'understands' ? 'happy' : 'curious'} size={52} />
-              <StatusBadge status={result.status} large />
+          <motion.div key="r" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }} style={{ paddingTop: 12 }}>
+            <div className="verdicts">
+              <div className="verdict quiz">
+                <span>A quiz says</span>
+                <b>{result.answerCorrect ? '✓ Correct' : '✕ Wrong'}</b>
+              </div>
+              <div className={`verdict tp ${result.status}`}>
+                <span>Thinkprint says</span>
+                <b>{STATUS_LABEL[result.status]}</b>
+              </div>
             </div>
-            <p style={{ fontWeight: 700, fontSize: 17, marginTop: 14 }}>{heroMessage(result)}</p>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginTop: 16 }}>
+              <Mascot mood={result.status === 'understands' ? 'happy' : 'curious'} size={48} />
+              <p style={{ fontWeight: 700, fontSize: 17 }}>{tryMessage(result)}</p>
+            </div>
             <p className="small muted" style={{ marginTop: 8 }}>{HERO_ITEM.explain}</p>
-            <div className="mini-row" style={{ marginTop: 12 }}>
-              <span>A normal quiz says</span>
-              <b>{result.answerCorrect ? '✓ Correct' : '✗ Incorrect'}</b>
-            </div>
-            <div className="mini-row">
-              <span>Thinkprint says</span>
-              <StatusBadge status={result.status} />
-            </div>
-            <button className="btn btn-primary btn-block go" onClick={() => go('/check')}>Run the full check (12 questions, ~4 min)</button>
-            <button className="btn btn-ghost btn-block" style={{ marginTop: 8 }} onClick={() => setResult(null)}>Try this question again</button>
+            <button className="btn btn-primary btn-block go" onClick={() => go('/check')}>Run the full check · 12 questions</button>
+            <button className="btn btn-ghost btn-block" style={{ marginTop: 8 }} onClick={() => setResult(null)}>Try another combination</button>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </div>
   )
 }
 
-function PersonaTable() {
+/* ---------------- How it works: interactive rule explorer ---------------- */
+
+function Toggle({ on, set, yes, no }: { on: boolean; set: (v: boolean) => void; yes: string; no: string }) {
+  return (
+    <div className="seg">
+      <button className={on ? 'on' : ''} aria-pressed={on} onClick={() => set(true)}>{yes}</button>
+      <button className={!on ? 'on' : ''} aria-pressed={!on} onClick={() => set(false)}>{no}</button>
+    </div>
+  )
+}
+
+function RuleExplorer() {
+  const [answerOk, setAnswerOk] = useState(true)
+  const [reasonOk, setReasonOk] = useState(false)
+  const [conf, setConf] = useState<Confidence>('very')
+  const r = classifyItem(HERO_ITEM, { answerId: answerOk ? 'b' : 'a', reasonId: reasonOk ? 'r2' : 'r1', confidence: conf })
+  return (
+    <div className="rules">
+      <div className="rules-inputs">
+        <div className="rule-step">
+          <span className="rule-n">1</span>
+          <div><b>Answer</b><span>What you think</span></div>
+          <Toggle on={answerOk} set={setAnswerOk} yes="Right" no="Wrong" />
+        </div>
+        <div className="rule-step">
+          <span className="rule-n">2</span>
+          <div><b>Why</b><span>The idea behind it</span></div>
+          <Toggle on={reasonOk} set={setReasonOk} yes="Right idea" no="Misconception" />
+        </div>
+        <div className="rule-step">
+          <span className="rule-n">3</span>
+          <div><b>How sure</b><span>Belief or guess?</span></div>
+          <div className="seg">
+            {(['guess', 'fairly', 'very'] as Confidence[]).map((c) => (
+              <button key={c} className={conf === c ? 'on' : ''} aria-pressed={conf === c} onClick={() => setConf(c)}>
+                {c === 'guess' ? 'Guess' : c === 'fairly' ? 'Fairly' : 'Very'}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="rules-arrow" aria-hidden>→</div>
+      <div aria-live="polite">
+        <AnimatePresence mode="wait">
+          <motion.div key={`${r.status}${r.rightAnswerWrongReason}`} className={`rules-out ${r.status}`} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.94 }} transition={{ duration: 0.2 }}>
+            <span className="tiny">Diagnosis</span>
+            <b>{STATUS_LABEL[r.status]}</b>
+            <p>{STATUS_HINT[r.status]}</p>
+            {r.rightAnswerWrongReason && <span className="ro-flag">A quiz marks this ✓</span>}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  )
+}
+
+/* ---------------- Six misconceptions: flip cards with 3D renders ---------------- */
+
+function MisconceptionCard({ id, i }: { id: FamilyId; i: number }) {
+  const f = FAMILIES.find((x) => x.id === id)!
+  const [flipped, setFlipped] = useState(false)
+  return (
+    <Reveal delay={(i % 3) * 0.06}>
+      <div className={`flip${flipped ? ' on' : ''}`}>
+        <button className="flip-inner" onClick={() => setFlipped(!flipped)} aria-pressed={flipped} aria-label={`${f.name}. ${flipped ? f.idea : f.short}`}>
+          <span className="flip-face front">
+            <span className="flip-img"><img src={`/img/${id}.webp`} alt="" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} /></span>
+            <span className="flip-text">
+              <span className="flip-n">0{i + 1} · tap to flip</span>
+              <b>{f.name}</b>
+              <span className="flip-quote">“{f.short}”</span>
+            </span>
+          </span>
+          <span className="flip-face back">
+            <span className="flip-n">The real idea</span>
+            <b>{f.idea}</b>
+          </span>
+        </button>
+        <button className="flip-link" onClick={() => go(`/explore/${id}`)}>Open the simulation →</button>
+      </div>
+    </Reveal>
+  )
+}
+
+/* ---------------- Method ---------------- */
+
+function personaRows() {
   const personas = makePersonas(CHECK_ITEMS.length)
-  let matched = 0
-  const det = personas.filter((p) => p.deterministic).length
-  const rows = personas.map((p) => {
+  return personas.map((p) => {
     const s = summarize(CHECK_ITEMS, Object.fromEntries(CHECK_ITEMS.map((it, i) => [it.id, p.respond(it, i)])))
     const ok = p.expected ? FAMILY_IDS.every((f) => s.families[f] === p.expected!.families[f]) && s.rightAnswers === p.expected.rightAnswers && s.realUnderstanding === p.expected.realUnderstanding : null
-    if (ok) matched++
     return { p, s, ok }
   })
+}
+
+function PersonaTable({ rows }: { rows: ReturnType<typeof personaRows> }) {
   return (
-    <>
-      <div className="table-wrap">
-        <table className="method-table">
-          <thead><tr><th>Virtual student</th><th>Right / Real</th><th>Diagnosis per family</th><th>Expected?</th></tr></thead>
-          <tbody>
-            {rows.map(({ p, s, ok }) => (
-              <tr key={p.id}>
-                <td><b>{p.name}</b><div className="tiny muted">{p.description}</div></td>
-                <td style={{ whiteSpace: 'nowrap' }}>{s.rightAnswers}/12 · {s.realUnderstanding}/12</td>
-                <td>
-                  <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-                    {FAMILY_IDS.map((f) => (
-                      <span key={f} title={FAMILIES.find((x) => x.id === f)!.name} className={`badge ${s.families[f]}`} style={{ padding: '3px 8px', fontSize: 11.5 }}>
-                        {FAMILIES.find((x) => x.id === f)!.name.split(' ')[0]}
-                      </span>
-                    ))}
-                  </div>
-                </td>
-                <td>{ok === null ? <span className="tiny muted">random, sanity check only</span> : ok ? <span className="badge understands">Match</span> : <span className="badge misconception">Mismatch</span>}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="small" style={{ marginTop: 10 }}><b>{matched}/{det}</b> deterministic virtual students get exactly the diagnosis we expected. This table is computed live in your browser by the same classifier the check uses.</p>
-    </>
+    <div className="table-wrap">
+      <table className="method-table">
+        <thead><tr><th>Virtual student</th><th>Right / Real</th><th>Diagnosis per family</th><th>Expected?</th></tr></thead>
+        <tbody>
+          {rows.map(({ p, s, ok }) => (
+            <tr key={p.id}>
+              <td><b>{p.name}</b><div className="tiny muted">{p.description}</div></td>
+              <td style={{ whiteSpace: 'nowrap' }}>{s.rightAnswers}/12 · {s.realUnderstanding}/12</td>
+              <td>
+                <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                  {FAMILY_IDS.map((f) => (
+                    <span key={f} title={FAMILIES.find((x) => x.id === f)!.name} className={`badge ${s.families[f]}`} style={{ padding: '3px 8px', fontSize: 11.5 }}>
+                      {FAMILIES.find((x) => x.id === f)!.name.split(' ')[0]}
+                    </span>
+                  ))}
+                </div>
+              </td>
+              <td>{ok === null ? <span className="tiny muted">random, sanity check</span> : ok ? <span className="badge understands">Match</span> : <span className="badge misconception">Mismatch</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
+function Accordion({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="acc">
+      <summary>{title}<span aria-hidden>+</span></summary>
+      <div className="acc-body">{children}</div>
+    </details>
+  )
+}
+
+/* ---------------- Teachers: animated mini class map ---------------- */
+
+const SHORT: Record<Status, string> = { understands: '✓', fragile: '~', misconception: '!', unknown: '?' }
+
+function MiniHeatmap({ rows }: { rows: ReturnType<typeof personaRows> }) {
+  return (
+    <div className="mini-heat" role="img" aria-label="Sample class misconception map built from virtual students">
+      <div className="mh-row head">
+        <span />
+        {FAMILIES.map((f) => <span key={f.id} title={f.name}>{f.name.split(' ')[0].replace("'s", '').slice(0, 7)}</span>)}
+      </div>
+      {rows.map(({ p, s }, ri) => (
+        <div key={p.id} className="mh-row">
+          <span className="mh-name">{p.name.split(' ')[0]}</span>
+          {FAMILY_IDS.map((f, ci) => {
+            const st = s.families[f]
+            return (
+              <motion.span
+                key={f}
+                className={`mh-cell ${st ?? 'none'}`}
+                title={st ? STATUS_LABEL[st] : 'Not answered'}
+                initial={{ opacity: 0, scale: 0.5 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.025 * (ri * 6 + ci), duration: 0.25 }}
+              >
+                {st ? SHORT[st] : '–'}
+              </motion.span>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* ---------------- Page ---------------- */
+
 export default function Landing() {
-  const quizVsReal: { label: string; quiz: boolean; status: Status }[] = [
-    { label: '"50%, because each flip is independent" · Very sure', quiz: true, status: 'understands' },
-    { label: '"50%, because each flip is independent" · Guessing', quiz: true, status: 'fragile' },
-    { label: '"50%, because heads is on a streak" · Very sure', quiz: true, status: 'misconception' },
-    { label: '"More than 50%, because tails is due" · Very sure', quiz: false, status: 'misconception' },
-    { label: '"Less than 50%" · Guessing', quiz: false, status: 'unknown' },
-  ]
+  const rows = personaRows()
+  const matched = rows.filter((r) => r.ok).length
+  const deterministic = rows.filter((r) => r.ok !== null).length
+  const aiPct = AI_EVAL ? Math.round((1000 * AI_EVAL.correct) / AI_EVAL.scored) / 10 : null
+
   return (
     <main>
-      <section className="hero on-dark">
+      {/* 1. Hero */}
+      <section className="hero on-dark hero-v2">
         <div className="hero-glow" />
         <div className="wrap hero-grid">
-          <div>
-            <motion.div className="eyebrow" {...fadeUp(0)}>01 / Diagnose</motion.div>
-            <motion.h1 {...fadeUp(0.08)}>Find what students believe, not just what they answer</motion.h1>
-            <motion.p className="sub" {...fadeUp(0.16)}>
-              Answer, explain why, rate your confidence. Thinkprint finds the misconception behind an answer, even when the answer is right.
-            </motion.p>
+          <div className="hero-copy">
+            <motion.div className="eyebrow" {...fadeUp(0)}>Probability · misconception check</motion.div>
+            <motion.h1 {...fadeUp(0.08)}>Same answer.<br />Different understanding.</motion.h1>
+            <motion.p className="sub" {...fadeUp(0.16)}>Thinkprint finds the idea behind every answer.</motion.p>
             <motion.div className="ctas" {...fadeUp(0.24)}>
-              <button className="btn btn-white" onClick={() => go('/check')}>Start the check</button>
-              <button className="btn btn-glass" onClick={() => goSection('how')}>How it works</button>
+              <button className="btn btn-white" onClick={() => go('/check')}>Start the 4-minute check</button>
+              <button className="btn btn-glass" onClick={() => goSection('try')}>Try one question</button>
             </motion.div>
-            <motion.div className="glass-row" {...fadeUp(0.32)}>
-              <div className="glass"><div className="ic">?</div><b>3-tier questions</b><span>Answer, reason, confidence</span></div>
-              <div className="glass"><div className="ic">◎</div><b>Gap map</b><span>Misconception vs. not yet known</span></div>
+            <motion.div className="hero-facts" {...fadeUp(0.32)}>
+              <span>12 questions</span><span>6 misconceptions</span><span>No login</span>
             </motion.div>
           </div>
-          <HeroTry />
+          <div className="hero-visual">
+            <motion.img
+              className="hero-render"
+              src="/img/hero.webp"
+              alt="Five coins showing heads in a row and a sixth coin mid-flip"
+              initial={{ opacity: 0, y: 30, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
+            />
+            <HeroBoard />
+          </div>
         </div>
       </section>
 
-      <section className="section" id="how">
+      {/* 2. Try it */}
+      <section className="section try-sec" id="try">
+        <div className="wrap try-grid">
+          <Reveal>
+            <span className="eyebrow">Try it</span>
+            <h2 className="h2">One question.<br />Three layers.</h2>
+            <ul className="ticks">
+              <li><b>Answer</b> what you think</li>
+              <li><b>Why</b> the idea behind it</li>
+              <li><b>How sure</b> belief or guess</li>
+            </ul>
+          </Reveal>
+          <Reveal delay={0.08}><TryCard /></Reveal>
+        </div>
+      </section>
+
+      {/* 3. How it works */}
+      <section className="section alt" id="how">
         <div className="wrap">
           <Reveal>
             <span className="eyebrow">How it works</span>
-            <h2 className="h2">Three layers per question</h2>
-            <p className="lead">A right answer can hide a wrong idea. A wrong answer can come from a confident belief or from honest uncertainty. Three layers tell them apart.</p>
+            <h2 className="h2">Flip the switches. Watch the diagnosis.</h2>
           </Reveal>
-          <div className="grid-3" style={{ marginTop: 32 }}>
-            {[
-              ['01', 'Answer', 'Pick an answer, like any quiz.'],
-              ['02', 'Explain why', 'Pick the reason closest to yours. Each reason maps to the correct idea or one known misconception. Optionally write it in your own words and AI reads it.'],
-              ['03', 'Rate your confidence', 'Guessing, fairly sure, or very sure. A confident wrong idea needs different teaching than a gap.'],
-            ].map(([n, t, d], i) => (
-              <Reveal key={n} delay={i * 0.08}>
-                <div className="card hover" style={{ height: '100%' }}>
-                  <div className="icon-dot">{n}</div>
-                  <h3>{t}</h3>
-                  <p className="muted small">{d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal>
-            <div className="card" style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center' }}>
-              <b>Four outcomes:</b>
-              {(['understands', 'fragile', 'misconception', 'unknown'] as const).map((s) => (
-                <div key={s} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                  <StatusBadge status={s} />
-                  <span className="small muted" style={{ maxWidth: 200 }}>{STATUS_HINT[s]}</span>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          <Reveal delay={0.06}><RuleExplorer /></Reveal>
+          <p className="small muted" style={{ marginTop: 16 }}>Fixed, tested rules decide the diagnosis. AI only reads optional free text, and never overrides it.</p>
         </div>
       </section>
 
-      <section className="section alt" id="compare">
-        <div className="wrap">
-          <Reveal>
-            <span className="eyebrow">Right answers ≠ understanding</span>
-            <h2 className="h2">Same coin question, five students</h2>
-            <p className="lead">A normal quiz sees three right answers. Thinkprint sees one student who truly understands.</p>
-          </Reveal>
-          <div className="compare" style={{ marginTop: 28 }}>
-            <Reveal>
-              <div className="card">
-                <span className="pill-label" style={{ background: '#5B6B8C' }}>Normal quiz</span>
-                <div style={{ marginTop: 12 }}>
-                  {quizVsReal.map((r) => (
-                    <div className="mini-row" key={r.label}>
-                      <span className="small">{r.label}</span>
-                      <b style={{ color: r.quiz ? '#047857' : '#BE123C' }}>{r.quiz ? '✓ Correct' : '✗ Wrong'}</b>
-                    </div>
-                  ))}
-                </div>
-                <p style={{ marginTop: 12, fontWeight: 800, fontSize: 20 }}>Score: 3/5</p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div className="card">
-                <span className="pill-label">Thinkprint</span>
-                <div style={{ marginTop: 12 }}>
-                  {quizVsReal.map((r) => (
-                    <div className="mini-row" key={r.label}>
-                      <span className="small">{r.label}</span>
-                      <StatusBadge status={r.status} />
-                    </div>
-                  ))}
-                </div>
-                <p style={{ marginTop: 12, fontWeight: 800, fontSize: 20 }}>Real understanding: 1/5</p>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
+      {/* 4. Six misconceptions */}
       <section className="section" id="misconceptions">
         <div className="wrap">
           <Reveal>
-            <span className="eyebrow">The 6 misconceptions</span>
-            <h2 className="h2">Each one comes with a simulation that tests it</h2>
-            <p className="lead">These ideas are common in teenagers and adults alike, and some get stronger with age (Fischbein & Schnarch, 1997).</p>
+            <span className="eyebrow">What it detects</span>
+            <h2 className="h2">6 classic misconceptions</h2>
           </Reveal>
-          <div className="grid-3" style={{ marginTop: 28 }}>
-            {FAMILIES.map((f, i) => (
-              <Reveal key={f.id} delay={(i % 3) * 0.06}>
-                <button className="card hover" style={{ textAlign: 'left', width: '100%', height: '100%' }} onClick={() => go(`/explore/${f.id}`)}>
-                  <span className="step-n">0{i + 1}</span>
-                  <h3>{f.name}</h3>
-                  <p className="small" style={{ fontWeight: 700 }}>“{f.short}”</p>
-                  <p className="small muted" style={{ marginTop: 6 }}>{f.idea}</p>
-                  <span className="small" style={{ color: 'var(--accent)', fontWeight: 700, display: 'inline-block', marginTop: 10 }}>Open the simulation →</span>
-                </button>
-              </Reveal>
-            ))}
+          <div className="flip-grid">
+            {FAMILY_IDS.map((id, i) => <MisconceptionCard key={id} id={id} i={i} />)}
           </div>
         </div>
       </section>
 
-      <section className="section alt" id="method">
+      {/* 5. Explore teaser */}
+      <section className="section dark on-dark" id="explore">
+        <div className="wrap explore-teaser">
+          <Reveal>
+            <span className="eyebrow">Then: fix it</span>
+            <h2 className="h2" style={{ color: '#fff' }}>Don't trust us.<br />Flip 10,000 coins.</h2>
+            <ul className="ticks light">
+              <li>6 simulations, one per idea</li>
+              <li>AI tutor for follow-up questions</li>
+              <li>A fresh re-check question after each</li>
+            </ul>
+            <button className="btn btn-white" style={{ marginTop: 20 }} onClick={() => go('/explore')}>See all simulations</button>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="sim panel">
+              <CoinStreaks />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 6. Method */}
+      <section className="section" id="method">
         <div className="wrap">
           <Reveal>
             <span className="eyebrow">Method & evaluation</span>
-            <h2 className="h2">How we know the diagnosis does what it says</h2>
-            <p className="lead">Three-tier diagnostic tests come from science-education research (Treagust, 1988; Peşman & Eryılmaz, 2010). A confident wrong answer signals a misconception; an unsure one signals a gap (Hasan, Bagayoko & Kelley, 1999). The diagnosis uses fixed rules, no AI, so it is predictable and tested.</p>
+            <h2 className="h2">Measured, not assumed</h2>
           </Reveal>
-          <div className="grid-2" style={{ marginTop: 28 }}>
-            <Reveal>
-              <div className="card" style={{ height: '100%' }}>
-                <span className="eyebrow">1 · Content validity</span>
-                <h3>Every option is mapped</h3>
-                <p className="small muted">18 original questions (6 misconceptions × 2 check items + 1 re-check). Every reason maps to the correct idea or to one misconception, with a research source for each. Questions are written from scratch; classic studies only inspired the structure.</p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div className="card" style={{ height: '100%' }}>
-                <span className="eyebrow">3 · AI accuracy</span>
-                <h3>Measured, not assumed</h3>
-                {AI_EVAL ? (
-                  <p className="small muted">
-                    On {AI_EVAL.scored} labelled explanations (written by us in student style, with typos and some Indonesian), the AI reader chose the right label for <b style={{ color: 'var(--ink)' }}>{AI_EVAL.correct}/{AI_EVAL.scored} ({((100 * AI_EVAL.correct) / AI_EVAL.scored).toFixed(0)}%)</b>, and named the right misconception in {AI_EVAL.misconHit}/{AI_EVAL.misconTotal} misconception cases. That's why the AI only adds a signal and never changes the diagnosis unless the student confirms it.
-                  </p>
-                ) : (
-                  <p className="small muted">The AI reader is evaluated on 36 labelled explanations with <code>scripts/eval-ai.ts</code>. Results are published here after the run. Until then, the AI only adds a signal and never changes the diagnosis.</p>
-                )}
-              </div>
-            </Reveal>
+          <div className="bignums">
+            <Reveal><div className="bignum"><b><CountUp to={TEST_COUNT} /></b><span>automated tests pass</span></div></Reveal>
+            <Reveal delay={0.05}><div className="bignum"><b>{matched}/{deterministic}</b><span>virtual students diagnosed exactly as designed</span></div></Reveal>
+            <Reveal delay={0.1}><div className="bignum"><b>{aiPct ? `${aiPct}%` : '–'}</b><span>AI label accuracy{AI_EVAL ? ` (${AI_EVAL.correct}/${AI_EVAL.scored})` : ''}</span></div></Reveal>
+            <Reveal delay={0.15}><div className="bignum"><b>{Object.keys(SOURCES).length}</b><span>verified research sources</span></div></Reveal>
           </div>
-          <Reveal>
-            <div className="card" style={{ marginTop: 20 }}>
-              <span className="eyebrow">2 · Virtual students</span>
-              <h3>Expected diagnosis vs. what the classifier says</h3>
-              <PersonaTable />
-            </div>
-          </Reveal>
-          <div className="grid-2" style={{ marginTop: 20 }}>
-            <Reveal>
-              <div className="card" style={{ height: '100%' }}>
-                <span className="eyebrow">Honest limitations</span>
-                <ul className="small muted" style={{ paddingLeft: 18, marginTop: 8, display: 'grid', gap: 6 }}>
-                  <li>Not yet tested with real students. Evidence so far: literature mapping and virtual students.</li>
-                  <li>Small bank: 18 questions on one topic (probability).</li>
-                  <li>The AI test set was written by the team, not by real students.</li>
-                  <li>Two items per misconception is enough to flag, not to grade.</li>
-                  <li>The free AI tier allows about 100 requests per day; when it runs out, the AI rests and the diagnosis keeps working.</li>
+          <div className="accs">
+            <Accordion title="Why three tiers?">
+              <p className="small muted">Three-tier diagnostic tests come from science-education research (Treagust, 1988; Peşman & Eryılmaz, 2010). A confident wrong idea signals a misconception; an unsure one signals a gap (Hasan, Bagayoko & Kelley, 1999). 18 original questions; every reason maps to the correct idea or one misconception, each with a source.</p>
+            </Accordion>
+            <Accordion title={`Virtual students: ${matched}/${deterministic} match`}>
+              <p className="small muted" style={{ marginBottom: 10 }}>Computed live in your browser by the same classifier the check uses.</p>
+              <PersonaTable rows={rows} />
+            </Accordion>
+            <Accordion title={AI_EVAL ? `AI reader: ${AI_EVAL.correct}/${AI_EVAL.scored} labels right` : 'AI reader evaluation'}>
+              {AI_EVAL ? (
+                <ul className="small muted acc-list">
+                  <li>36 student-style explanations written by us (typos, some Indonesian), run against the live AI on {new Date(AI_EVAL.runAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. One was unscored because the AI was resting.</li>
+                  <li>Right misconception named in {AI_EVAL.misconHit}/{AI_EVAL.misconTotal} misconception cases.</li>
+                  <li>Weak spot: all 3 conjunction cases were read as representativeness; small numbers was the hardest family.</li>
+                  <li>So the AI only suggests. It changes nothing unless the student confirms it.</li>
                 </ul>
-              </div>
-            </Reveal>
-            <Reveal delay={0.08}>
-              <div className="card" style={{ height: '100%' }}>
-                <span className="eyebrow">Next evaluation</span>
-                <ul className="small muted" style={{ paddingLeft: 18, marginTop: 8, display: 'grid', gap: 6 }}>
-                  <li>Classroom pilot with pre/post: does the re-check after Explore improve?</li>
-                  <li>Teacher interviews: does the class map change what they teach next?</li>
-                  <li>Item analysis (difficulty, distractor use) once real data exists.</li>
-                  <li>Metrics we'll track: misconception correction rate, the gap between right answers and real understanding, completion rate.</li>
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-          <Reveal>
-            <details className="card" id="sources" style={{ marginTop: 20 }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 800 }}>Research sources ({Object.keys(SOURCES).length})</summary>
-              <ol className="small muted" style={{ marginTop: 12, display: 'grid', gap: 6 }}>
+              ) : (
+                <p className="small muted">Evaluation pending.</p>
+              )}
+            </Accordion>
+            <Accordion title="Honest limits">
+              <ul className="small muted acc-list">
+                <li>Not yet tested with real students.</li>
+                <li>18 questions, one topic (probability). Two per misconception is enough to flag, not to grade.</li>
+                <li>The AI test set was written by the team. The free AI tier allows about 100 requests a day; after that the AI rests and the diagnosis keeps working.</li>
+                <li>Next: classroom pilot with a pre/post re-check, teacher interviews, item analysis.</li>
+              </ul>
+            </Accordion>
+            <Accordion title={`Research sources (${Object.keys(SOURCES).length})`}>
+              <ol className="small muted acc-list">
                 {Object.entries(SOURCES).map(([k, v]) => <li key={k}>{v}</li>)}
               </ol>
-            </details>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="section" id="teachers">
-        <div className="wrap">
-          <Reveal>
-            <span className="eyebrow">For teachers and schools</span>
-            <h2 className="h2">Free for students. Paid tools save teachers time.</h2>
-            <p className="lead">Prices below are early hypotheses we plan to test, not a live offer.</p>
-          </Reveal>
-          <div className="grid-3" style={{ marginTop: 28 }}>
-            <Reveal>
-              <div className="card" style={{ height: '100%' }}>
-                <span className="pill-label">Students</span>
-                <p className="price" style={{ marginTop: 12 }}>Free</p>
-                <p className="small muted">Forever. No account for the check and Explore. The core diagnosis never needs AI.</p>
-              </div>
-            </Reveal>
-            <Reveal delay={0.06}>
-              <div className="card" style={{ height: '100%' }}>
-                <span className="pill-label">Teacher Pro</span>
-                <p className="price" style={{ marginTop: 12 }}>~$3<span className="small muted">/teacher/month</span></p>
-                <p className="small muted">Free for one class. Pro (about Rp 29,000): many classes, per-student reports, custom question banks, export to Google Classroom.</p>
-                <button className="btn btn-ghost btn-sm" style={{ marginTop: 12 }} onClick={() => go('/teacher')}>Try the class view</button>
-              </div>
-            </Reveal>
-            <Reveal delay={0.12}>
-              <div className="card" style={{ height: '100%' }}>
-                <span className="pill-label">Schools & platforms</span>
-                <p className="price" style={{ marginTop: 12 }}>Annual</p>
-                <p className="small muted">School licence (around Rp 2–5 million a year) with cross-class dashboards and teacher training. Tutoring platforms and publishers can license the three-tier engine and misconception bank by API, per active student.</p>
-              </div>
-            </Reveal>
+            </Accordion>
           </div>
-          <Reveal>
-            <p className="small muted" style={{ marginTop: 16, maxWidth: 820 }}>
-              Why pay? Teachers save the hours spent working out why students got things wrong; tutoring platforms get diagnosis instead of just scores. AI costs stay low: Groq's free tier covers the early stage, and at scale teacher and school plans pay for inference.
-            </p>
-          </Reveal>
         </div>
       </section>
 
-      <section className="section alt" id="roadmap">
+      {/* 7. Teachers & pricing */}
+      <section className="section alt" id="teachers">
+        <div className="wrap teach-grid">
+          <Reveal>
+            <span className="eyebrow">For teachers</span>
+            <h2 className="h2">The whole class in one map</h2>
+            <ul className="ticks">
+              <li>Students share a code, no accounts</li>
+              <li>Most common misconception, flagged</li>
+              <li>Computed in the browser, nothing uploaded</li>
+            </ul>
+            <button className="btn btn-primary" style={{ marginTop: 18 }} onClick={() => go('/teacher')}>Open the class view</button>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div className="panel"><MiniHeatmap rows={rows} /><p className="tiny muted" style={{ marginTop: 10 }}>Sample: virtual students, not real data.</p></div>
+          </Reveal>
+        </div>
+        <div className="wrap">
+          <div className="pricing">
+            {[
+              { name: 'Students', price: 'Free', per: '', note: 'Forever. Check, gap map, simulations.', hi: false },
+              { name: 'Teacher Pro', price: '~$3', per: '/month', note: 'Many classes, reports, custom banks, Classroom export. One class free.', hi: true },
+              { name: 'Schools & platforms', price: 'Annual', per: '', note: 'School licence, or a per-student API for tutoring platforms.', hi: false },
+            ].map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.06}>
+                <div className={`price-card${p.hi ? ' hi' : ''}`}>
+                  <span className="pc-name">{p.name}</span>
+                  <span className="pc-price">{p.price}{p.per && <small>{p.per}</small>}</span>
+                  <span className="pc-note">{p.note}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <p className="tiny muted" style={{ marginTop: 12 }}>Prices are early hypotheses to test, not a live offer.</p>
+        </div>
+      </section>
+
+      {/* 8. Roadmap */}
+      <section className="section" id="roadmap">
         <div className="wrap">
           <Reveal>
             <span className="eyebrow">Go-to-market</span>
             <h2 className="h2">From one classroom to many topics</h2>
           </Reveal>
-          <div className="timeline" style={{ marginTop: 28 }}>
+          <div className="road">
             {[
-              ['Months 1–3', 'Community', 'Share free with maths teacher groups (MGMP), statistics lecturers and students, starting at our own campus. Short videos: "Sure it\'s 50%? Try this."'],
-              ['Months 3–6', 'Teachers', 'Free one-class teacher mode, collect pre/post case studies, open Teacher Pro.'],
-              ['Months 6–12', 'Institutions', 'Paid pilots with schools and one tutoring platform; apply for edtech grants and competitions.'],
+              ['Months 1–3', 'Community', 'Free for maths teacher groups and campuses'],
+              ['Months 3–6', 'Teachers', 'Pre/post case studies, Teacher Pro opens'],
+              ['Months 6–12', 'Institutions', 'School pilots and one tutoring platform'],
+              ['Next', 'More topics', 'Forces, fractions, algebra, exam prep'],
             ].map(([when, t, d], i) => (
               <Reveal key={t} delay={i * 0.06}>
-                <div className="card" style={{ height: '100%' }}>
-                  <span className="step-n">{when}</span>
-                  <h3>{t}</h3>
-                  <p className="small muted">{d}</p>
+                <div className="road-step">
+                  <span className="road-dot" />
+                  <span className="road-when">{when}</span>
+                  <b>{t}</b>
+                  <span className="small muted">{d}</span>
                 </div>
               </Reveal>
             ))}
           </div>
-          <Reveal>
-            <p className="small muted" style={{ marginTop: 16 }}>
-              Next topics: forces and motion, fractions, basic algebra, then UTBK/SAT preparation. Metrics: completed checks, misconception correction rate, weekly active teachers, conversion to Pro.
-            </p>
-          </Reveal>
         </div>
       </section>
 
-      <section className="section dark on-dark">
+      {/* 9. CTA */}
+      <section className="section dark on-dark cta-sec">
         <div className="wrap" style={{ textAlign: 'center' }}>
-          <Mascot size={72} />
-          <h2 className="h2" style={{ color: '#fff' }}>Build beyond the right answer</h2>
-          <p className="lead" style={{ margin: '0 auto 24px' }}>12 questions, about 4 minutes, no account.</p>
+          <img src="/img/gamblers.webp" alt="" className="cta-img" loading="lazy" onError={(e) => ((e.target as HTMLImageElement).style.display = 'none')} />
+          <h2 className="h2" style={{ color: '#fff' }}>Look beyond the right answer</h2>
+          <p className="lead" style={{ margin: '0 auto 24px', color: '#dce8ff' }}>12 questions. About 4 minutes. No account.</p>
           <div className="ctas" style={{ justifyContent: 'center' }}>
             <button className="btn btn-white" onClick={() => go('/check')}>Start the check</button>
             <button className="btn btn-glass" onClick={() => go('/teacher')}>I'm a teacher</button>
