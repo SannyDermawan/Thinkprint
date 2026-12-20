@@ -147,3 +147,10 @@
 .panel-title .legend .badge { padding: 5px 10px; font-size: 12.5px; }
 .panel-title { flex-wrap: wrap; }
 .ex-hero .glyph { display: none; }
+
+/* Phones: keep the top bar on one tidy row */
+@media (max-width: 560px) {
+  .topbar-title { font-size: 16px; }
+  .topbar-actions .q-pill { display: none; }
+  .ex-hero { padding: 22px; }
+}
