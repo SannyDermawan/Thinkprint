@@ -76,8 +76,6 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© 2026 Thinkprint · MIT License</span>
-          <span>Fonts: Plus Jakarta Sans & JetBrains Mono (SIL Open Font License 1.1)</span>
-          <span>Questions are original; research is cited in Method.</span>
         </div>
       </div>
     </footer>
