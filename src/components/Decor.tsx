@@ -15,7 +15,7 @@ export function Decor({ variant = 'hero' }: { variant?: 'hero' | 'band' | 'cta' 
           ['50%', 54, 16, 0.8],
           ['1/64', 90, 13, 2.2],
           ['P(A ∩ B) ≤ P(A)', 4, 12, 3],
-          ['7 → 6/36', 91, 62, 2.6],
+          ['7 → 6/36', 89, 89, 2.6],
         ]
       : variant === 'band'
         ? [

@@ -229,7 +229,7 @@
 .hero-v2 .ctas { margin-top: clamp(16px, 3.4vh, 28px); }
 .hero-v2 .hero-facts { margin-top: clamp(14px, 3vh, 26px); }
 .hero-v2 .hero-visual { align-self: center; justify-content: center; }
-.hero-v2 .hero-board { margin-top: 0; width: min(540px, 100%); padding: clamp(16px, 2.6vh, 24px) 18px 14px; }
+.hero-v2 .hero-board { margin-top: 0; width: min(560px, 100%); padding: clamp(16px, 2.6vh, 24px) 18px 14px; }
 .hb-q-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
 .hb-q-top .hb-tag { margin: 0; }
 .hb-streak { display: inline-flex; gap: 4px; perspective: 300px; }
