@@ -26,9 +26,15 @@
   .hero-v2 .hero-grid { grid-template-columns: 1fr; min-height: 0; }
   .hero-render { width: 100%; margin-right: 0; margin-top: -14%; }
 }
-@media (max-width: 520px) {
-  .hb-row { grid-template-columns: 30px 1fr; }
-  .hb-out { grid-column: 2; justify-content: flex-start; }
+@media (max-width: 560px) {
+  .hb-row { grid-template-columns: 30px 1fr auto; grid-template-areas: "av nm out" "av ch ch"; row-gap: 4px; }
+  .hb-avatar { grid-area: av; width: 30px; height: 30px; align-self: start; }
+  .hb-mid { display: contents; }
+  .hb-mid b { grid-area: nm; align-self: center; }
+  .hb-chips { grid-area: ch; }
+  .hb-out { grid-area: out; }
+  .hb-out .badge, .hb-quiz { padding: 4px 9px; font-size: 12px; }
+  .hb-q-top { flex-wrap: wrap; }
 }
 
 /* try */
