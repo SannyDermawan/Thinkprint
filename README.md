@@ -1,90 +1,261 @@
-# Thinkprint
+<div align="center">
+  <img src="docs/readme/icon.svg" alt="Thinkprint" width="84">
+  <h1>Thinkprint</h1>
+  <p><strong>Same answer. Different understanding.</strong></p>
+  <p>A 4-minute probability check that asks for the answer, the reason and how sure you are. Fixed, tested rules turn those three layers into a map of what a student really believes, and six simulations with an AI tutor help fix each misconception.</p>
+  <p>
+    <a href="https://thinkprint-five.vercel.app"><strong>Live app</strong></a>
+    &nbsp;|&nbsp;
+    <a href="https://thinkprint-five.vercel.app/#/check"><strong>Take the check</strong></a>
+    &nbsp;|&nbsp;
+    <a href="#the-diagnosis-rules"><strong>Diagnosis rules</strong></a>
+    &nbsp;|&nbsp;
+    <a href="docs/AI-EVAL.md"><strong>AI evaluation</strong></a>
+    &nbsp;|&nbsp;
+    <a href="#try-it-in-two-minutes"><strong>Try it</strong></a>
+    &nbsp;|&nbsp;
+    <a href="docs/RESEARCH.md"><strong>Research notes</strong></a>
+  </p>
+  <p>
+    <img alt="React 19" src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
+    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
+    <img alt="Vite 8" src="https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=white">
+    <img alt="Vitest 67 tests" src="https://img.shields.io/badge/Vitest_67_tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white">
+    <img alt="Virtual students 7 of 7" src="https://img.shields.io/badge/Virtual_students-7%2F7-123EB2?style=for-the-badge">
+    <img alt="AI label accuracy 82.9%" src="https://img.shields.io/badge/AI_labels-29%2F35-0375A1?style=for-the-badge">
+    <img alt="Groq" src="https://img.shields.io/badge/AI-Groq_free_tier-1E1E1E?style=for-the-badge">
+    <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
+    <img alt="Blender" src="https://img.shields.io/badge/3D-Blender-E87D0D?style=for-the-badge&logo=blender&logoColor=white">
+    <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge"></a>
+  </p>
+</div>
 
-**Diagnose misconceptions, not just mistakes.**
+<img src="docs/readme/landing.jpg" alt="Thinkprint landing page: three students give the same 50% answer, a quiz marks all three correct, Thinkprint shows one understands, one is guessing and one holds a misconception" width="100%">
 
-Thinkprint is a web app that finds what students *believe* about probability, not just whether their answer is right. Every question has three layers: the answer, the reason, and how sure the student is. A fixed, tested rule set (no AI) separates a confident misconception from an honest "not yet known". AI (Groq, free tier) adds two things multiple choice can't: it reads a student's own explanation, and it tutors inside six interactive simulations that test each misconception.
+<img src="docs/readme/demo.gif" alt="Walkthrough in the real app: the landing board in quiz view and Thinkprint view, a student's gap map, the coin simulation after 1,000 flips, the Explore lab, and the class view for teachers" width="100%">
 
-Live: https://thinkprint-five.vercel.app · Built for [ConstructEd 2026](https://constructed-2026.devpost.com/) (App/Software, theme: Understand and Diagnose).
+| Live on Vercel | Tested | Measured AI |
+|---|---|---|
+| [thinkprint-five.vercel.app](https://thinkprint-five.vercel.app): the check, the result dashboard, six simulations, the AI tutor and the class view. No login, no database | 67 Vitest tests: every row of the diagnosis table, item bank integrity, result codes, API fallbacks, and 7 virtual students who each get exactly the diagnosis they were designed for | The AI reader labelled 29 of 35 scored explanations correctly (82.9%) in a live run. Every miss is listed in [docs/AI-EVAL.md](docs/AI-EVAL.md) |
 
-## What it does
-
-| Step | What happens |
+| Deployment | |
 |---|---|
-| **Try it** | The landing page has one live three-tier question. Answer it and see how a normal quiz and Thinkprint judge the same response. |
-| **Check** | 12 questions, 2 per misconception. Answer → reason → confidence (Guessing / Fairly sure / Very sure). Optional: explain in your own words; AI tags the idea and quotes the words that show it. |
-| **Your Thinkprint** | *"Right answers: 9/12. Real understanding: 7/12."* A gap map gives each misconception a status: Understands, Fragile, Misconception or Not yet known. Right answers reached through a wrong reason are highlighted. |
-| **Explore** | One simulation per misconception, an AI tutor limited to that idea, and a fresh re-check question with before/after status. |
-| **Teachers** | Students share a short result code (`TP1-…`, no personal data). Teachers paste codes and get a class heatmap computed in the browser. |
+| Live app | https://thinkprint-five.vercel.app |
+| Hosting | Vercel: static front end plus two serverless functions, `/api/explain` and `/api/tutor` |
+| AI model | Groq `openai/gpt-oss-20b` with a strict JSON schema, `openai/gpt-oss-120b` as backup |
+| Questions | 18 original items (12 in the check, 6 re-checks), 2 per misconception plus 1 re-check each |
+| Data stored | None on a server. Progress lives in the browser; student text sent to the AI is not stored |
+| Repository | [SannyDermawan/Thinkprint](https://github.com/SannyDermawan/Thinkprint) |
+| Built for | [ConstructEd 2026](https://constructed-2026.devpost.com/), App/Software track, theme Understand and Diagnose |
 
-The six misconceptions: gambler's fallacy, representativeness, equiprobability bias, law of small numbers, base-rate neglect, conjunction fallacy.
+## The story
 
-## How the diagnosis works
+A multiple-choice quiz only sees the letter a student picked. Three students can all answer "50%" to the same coin question: one knows each flip is independent, one is guessing, and one thinks heads is on a streak. The quiz gives all three full marks.
 
-Per question (`src/lib/classify.ts`):
+Thinkprint asks two more things after each answer: **why**, and **how sure**. That is the three-tier format from science-education research on diagnostic tests (Treagust 1988; Peşman & Eryılmaz 2010). With those three layers, the same "correct" answer splits into Understands, Fragile and Misconception.
+
+1. A student answers 12 short probability questions in about 4 minutes.
+2. Each answer comes with a reason and a confidence level, plus an optional sentence in their own words.
+3. Fixed rules turn every response into one of four statuses and build a gap map over six classic misconceptions.
+4. The student opens the simulation for their weakest idea, asks the AI tutor about it, and answers a fresh re-check question.
+5. A teacher pastes the students' result codes and sees the whole class on one map.
+
+---
+
+## The problem
+
+- **Right answers hide wrong ideas.** A student who believes a coin "remembers" can still pick the right option, and the quiz marks it correct.
+- **Guessing looks like knowing.** A lucky guess and real understanding get the same score.
+- **Teachers see scores, not beliefs.** A class average says how many answers were right, not which idea to teach next.
+
+## The solution
+
+| Problem | How Thinkprint handles it |
+|---|---|
+| Right answer, wrong idea | Every option for "why" maps to the correct idea or to one named misconception, so a right answer with a misconception reason is flagged, not rewarded |
+| Guessing looks like knowing | Confidence is the third layer: a right answer and reason given while guessing is marked Fragile |
+| "Not yet known" is not a misconception | A wrong answer while guessing, or a wrong answer with the right reason, is marked Not yet known, never Misconception |
+| Free text is hard to score | AI reads the optional explanation, names the idea and quotes the words that show it. The server checks the quote really appears in the student's text |
+| AI can be wrong | The AI never changes the diagnosis on its own. Its label counts only if the student confirms "Yes, that's what I really think" |
+| Knowing is not fixing | One simulation per misconception, a tutor limited to that idea, and a re-check question with a before and after status |
+| Class-level view | Students share a short `TP1-…` code with no personal data. The class map is computed in the teacher's browser |
+
+## How it works
+
+1. **Try one question.** The landing page has a live three-tier question. Answer it and see how a quiz and Thinkprint judge the same response.
+2. **Take the check.** 12 questions, 2 per misconception: answer, reason, then Guessing, Fairly sure or Very sure.
+3. **Read your Thinkprint.** "A normal quiz says 9/12. Thinkprint says 7/12." The gap map gives each misconception a status, and right answers reached through a wrong reason are listed separately.
+4. **Explore and re-check.** Open the recommended simulation, test the idea, ask the tutor, then answer a new question on the same idea.
+5. **Share with a teacher.** Copy the result code. The teacher pastes codes into Class view and gets KPIs, a per-family chart, a heatmap and a CSV export.
+
+```mermaid
+flowchart LR
+  Q[Answer] --> R[Reason]
+  R --> C[Confidence]
+  C --> K{Fixed rules}
+  T[Optional own words] -. AI label, student confirms .-> K
+  K --> S1[Understands]
+  K --> S2[Fragile]
+  K --> S3[Misconception]
+  K --> S4[Not yet known]
+  S3 --> E[Simulation + tutor]
+  E --> RC[Re-check question]
+```
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    UI[React app] --> CL[classify.ts rules]
+    UI --> LS[(localStorage)]
+    UI --> SIM[6 simulations]
+  end
+  UI -- POST text --> EX[/api/explain]
+  UI -- POST chat --> TU[/api/tutor]
+  EX --> G[(Groq free tier)]
+  TU --> G
+  TEA[Class view] -- TP1 codes --> UI
+```
+
+- **The diagnosis runs in the browser** with deterministic rules (`src/lib/classify.ts`). It needs no network and no AI.
+- **Two serverless functions** are the only server code. They call Groq and return `{ ok: false, reason: "resting" }` on any failure, so the app keeps working when the AI is down or out of quota.
+- **No accounts and no database.** Results stay in the browser. A result code packs 6 bits per question, so a teacher can rebuild the diagnosis without any personal data.
+- **3D renders were made in Blender** from procedural scenes (`blender/render.py`) and exported to WebP.
+
+## The diagnosis rules
+
+Per question (`src/lib/classify.ts`, PRD table 6.2):
 
 | Answer | Reason | Confidence | Status |
 |---|---|---|---|
-| right | right | fairly / very sure | Understands |
+| right | right | fairly or very sure | Understands |
 | right | right | guessing | Fragile |
-| right | misconception X | any | Misconception X (*right answer, wrong reason*) |
-| wrong | misconception X | fairly / very sure | Misconception X |
+| right | misconception X | any | Misconception X (right answer, wrong reason) |
+| wrong | misconception X | fairly or very sure | Misconception X |
 | wrong | any | guessing | Not yet known |
 | wrong | right | any | Not yet known |
 
-Per misconception, statuses combine with priority Misconception > Not yet known > Fragile > Understands. "Real understanding" counts questions with status Understands.
+Per misconception, the statuses of its questions combine with priority Misconception > Not yet known > Fragile > Understands. "Real understanding" counts the questions marked Understands.
 
-The AI reading of free text is shown as an extra signal. It changes the diagnosis only if the student confirms it ("Yes, that's what I really think").
+The six misconceptions: gambler's fallacy, representativeness, equiprobability bias, law of small numbers, base-rate neglect and conjunction fallacy.
+
+## AI reader and tutor
+
+| Guardrail | How it works |
+|---|---|
+| Structured output | `/api/explain` asks for a strict JSON schema: `label`, `evidence`, `confidence`, `feedback` |
+| Allowed labels only | The label must be one of the six misconceptions, `correct` or `other` |
+| Evidence must be real | The quoted evidence has to appear in the student's own text, otherwise the label becomes `other` |
+| Student has the last word | The label is shown as a suggestion and changes the diagnosis only after the student confirms it |
+| Tutor stays on topic | `/api/tutor` is limited to the open simulation's idea, about 120 words per answer, and at most 6 messages of history |
+| Limits | 8-second budget, 20 requests per 10 minutes per IP (in memory, per instance), 300 characters per explanation, 400 per tutor message |
+| Graceful failure | Any error or timeout shows "AI feedback is resting, your diagnosis still works" |
+| Nothing kept | Student text is not stored. The API key lives only in Vercel's environment variables |
 
 ## Evaluation
 
-- **Classifier tests:** every row of the table above, combination rules, item-bank integrity and result codes: `npm test` (67 tests).
-- **Virtual students:** 7 deterministic personas (expert, gambler's-fallacy believer, lucky guesser, right-answers-wrong-reasons, doubter, slipper, mixed) + a seeded random clicker. 7/7 deterministic personas get exactly the expected diagnosis (`tests/personas.test.ts`; the same table is computed live in the Method section).
-- **AI accuracy:** 36 labelled explanations (`src/content/ai-eval.json`, written by the team in student style, including typos and Indonesian). Results: [`docs/AI-EVAL.md`](docs/AI-EVAL.md).
-- **Limitations:** not tested with real students; 18 questions on one topic; AI test set written by the team; Groq's free tier allows about 100 requests per day per model.
+| What | Result | How |
+|---|---|---|
+| Diagnosis rules | 13 rule cases + 7 combination cases pass | `tests/classify.test.ts` |
+| Item bank | 19 integrity checks pass: every reason maps to a known idea, every family has its questions and re-check | `tests/classify.test.ts` |
+| Virtual students | 7/7 deterministic personas get exactly the expected diagnosis, plus a seeded random clicker | `tests/personas.test.ts`, also computed live in the FAQ |
+| API | 16 tests: validation, rate limit, fallbacks to "resting", server copy of the bank in sync | `tests/api.test.ts` |
+| AI labels | 29/35 scored correct (82.9%); 12/17 misconception cases named correctly; 1 case unscored because the AI was resting | Live run against the deployment, [docs/AI-EVAL.md](docs/AI-EVAL.md) |
 
-## AI and reliability
+The AI's misses are not random. All 3 conjunction cases came back as representativeness, which Tversky & Kahneman (1983) describe as the cause of the conjunction fallacy, and small-numbers cases were read as equiprobability. This is why the AI never decides a diagnosis by itself.
 
-- `api/explain.ts`: Groq `openai/gpt-oss-20b` with a strict JSON schema; `openai/gpt-oss-120b` as backup. The server checks the label is allowed and that the quoted evidence really appears in the student's text, otherwise the label becomes `other`.
-- `api/tutor.ts`: tutor limited to the open simulation's concept, max ~120 words, at most 6 messages of history.
-- Both: 8-second budget, 20 requests per 10 minutes per IP (best effort, per instance), 300/400-character input caps. Any failure returns `{ ok: false, reason: "resting" }` and the UI shows *"AI feedback is resting — your diagnosis still works."* Student text is not stored.
+**Honest limits.** Thinkprint has not been tested with real students. The 36 AI test explanations were written by the team in student style. It covers one topic with 18 questions, and Groq's free tier allows about 100 requests per day per model.
 
-## Run locally
+## Try it in two minutes
 
 ```bash
+git clone https://github.com/SannyDermawan/Thinkprint.git
+cd Thinkprint
 npm install
-npm test           # classifier, personas, API fallbacks
-npm run dev        # front end at http://localhost:5173
+npm test        # 67 tests
+npm run dev     # http://localhost:5173
 ```
 
-The AI routes are Vercel serverless functions. To run them locally use `vercel dev` with your own `GROQ_API_KEY` in `.env.local` (git-ignored). Without a key the app still works and the AI rests.
+The app works without a key: the diagnosis, simulations and class view need no AI, and the AI features show as resting. To run the AI routes locally, use `vercel dev` and put your own key in `.env.local` (git-ignored):
 
-AI accuracy against a deployment: `npx tsx scripts/eval-ai.ts https://<deployment>` (or open `/#/eval` on the deployment).
-
-If you edit `src/content/items.json`, run `npx tsx scripts/sync-api-bank.ts` (a test fails if the server copy is stale).
-
-## Structure
-
-```
-src/content/items.json     18 original questions, reasons mapped to misconceptions + sources
-src/content/ai-eval.json   36 labelled explanations for the AI evaluation
-src/lib/classify.ts        three-tier classification (table above)
-src/lib/resultCode.ts      TP1- result codes (6 bits per question)
-src/lib/personas.ts        virtual students
-src/pages/                 Landing, Check, Result, Explore (+ 6 simulations), Teacher
-api/                       Vercel functions: explain, tutor (+ _lib: Groq client, validation, rate limit)
-tests/                     Vitest suites
-docs/                      RESEARCH, DESIGN, STORY, AI-EVAL
+```bash
+GROQ_API_KEY=your-own-key-here
 ```
 
-## Research basis
+## Tests
 
-Three-tier diagnostic tests: Treagust (1988); Peşman & Eryılmaz (2010); Hasan, Bagayoko & Kelley (1999). Misconceptions: Tversky & Kahneman (1974, 1983, 1982 reprint of 1971); Kahneman & Tversky (1972); Lecoutre (1992); Fischbein & Schnarch (1997); Gauvrit & Morsanyi (2014); Bar-Hillel (1980); Gigerenzer & Hoffrage (1995). Full references with how each was verified: [`docs/RESEARCH.md`](docs/RESEARCH.md). All questions are original; classic studies only inspired their structure.
+| Suite | Command | Result |
+|---|---|---|
+| Diagnosis rules, item bank, result codes | `npx vitest run tests/classify.test.ts` | 42 passed |
+| Virtual students | `npx vitest run tests/personas.test.ts` | 9 passed |
+| API validation and fallbacks | `npx vitest run tests/api.test.ts` | 16 passed |
+| All | `npm test` | 67 passed |
+| AI accuracy on a deployment | `npx tsx scripts/eval-ai.ts https://<deployment>` or open `/#/eval` | 29/35 on the last run |
 
-## Credits
+## Environment
 
-- Inspiration for "don't stop at the answer": Chomp (Colosseum Renaissance, 3rd place Consumer Apps), which asks for a second layer after each answer. The answer/reason/confidence format itself comes from three-tier diagnostic test research.
-- Built with Claude Code (Anthropic) as a coding agent. The product uses Groq-hosted open models.
-- Fonts: Plus Jakarta Sans and JetBrains Mono (SIL Open Font License 1.1).
+| Variable | Purpose |
+|---|---|
+| `GROQ_API_KEY` | Groq key for `/api/explain` and `/api/tutor`. Set it in Vercel's Environment Variables, or in `.env.local` for `vercel dev`. Optional: without it the AI rests |
+
+## API
+
+```http
+POST /api/explain
+{ "itemId": "gf1", "text": "tails has to come up soon to even it out" }
+
+200 { "ok": true, "result": { "label": "gamblers", "evidence": "tails has to come up soon", "confidence": 0.9, "feedback": "..." } }
+200 { "ok": false, "reason": "resting" }
+```
+
+```http
+POST /api/tutor
+{ "family": "gamblers", "messages": [{ "role": "user", "content": "why isn't tails due?" }] }
+
+200 { "ok": true, "reply": "..." }
+200 { "ok": false, "reason": "resting" }
+```
+
+`400 invalid` for a bad body, `429 limit` when the rate limit is reached.
+
+## Under the hood
+
+| Path | What it holds |
+|---|---|
+| `src/content/items.json` | 18 original questions, each reason mapped to an idea, plus sources |
+| `src/content/ai-eval.json` | 36 labelled explanations for the AI evaluation |
+| `src/lib/classify.ts` | The three-tier rules and family combination |
+| `src/lib/resultCode.ts` | `TP1-` result codes, 6 bits per question |
+| `src/lib/personas.ts` | Virtual students |
+| `src/pages/` | Landing, Check, Result, Explore with 6 simulations, Teacher, Eval |
+| `api/` | Vercel functions `explain` and `tutor`, with `_lib` for the Groq client, validation and rate limit |
+| `blender/` | Procedural Blender scenes and the WebP export script for every 3D render |
+| `tests/` | Vitest suites |
+| `docs/` | Research notes, design notes, AI evaluation, story and video script |
+
+## Constraints and roadmap
+
+- **Free by design.** The only server is two Vercel functions on Groq's free tier. No database, accounts or paid services.
+- **One topic today.** Probability, 6 misconceptions, 18 questions. The same three-tier engine can take other topics.
+- **Next:** a pilot with real classes and pre/post re-checks, teacher-made question banks, Google Classroom export, then new topics such as forces, fractions and algebra.
+
+## Business model
+
+Planned, not active. Everything in the live app is free.
+
+- **Students:** free forever. The check, gap map and simulations.
+- **Teacher Pro (about $3 a month, a hypothesis to test):** many classes, reports, custom question banks and Classroom export. One class stays free.
+- **Schools and platforms:** a yearly school licence, or a per-student API for tutoring platforms.
+
+## Research and credits
+
+- **Three-tier tests:** Treagust (1988); Peşman & Eryılmaz (2010); Hasan, Bagayoko & Kelley (1999).
+- **Misconceptions:** Tversky & Kahneman (1971, 1974, 1983); Kahneman & Tversky (1972); Lecoutre (1992); Fischbein & Schnarch (1997); Gauvrit & Morsanyi (2014); Bar-Hillel (1980); Gigerenzer & Hoffrage (1995). Full references and how each was checked: [docs/RESEARCH.md](docs/RESEARCH.md).
+- **Questions are original.** Classic studies only inspired their structure.
+- **Inspiration** for "don't stop at the answer": Chomp, which asks for a second layer after each answer. The answer, reason and confidence format itself comes from three-tier test research.
+- **AI disclosure:** built with Claude Code (Anthropic) as a coding agent. The product uses open models hosted on Groq.
+- **Fonts:** Plus Jakarta Sans and JetBrains Mono (SIL Open Font License 1.1).
 
 ## License
 
