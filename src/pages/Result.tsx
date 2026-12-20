@@ -5,10 +5,31 @@ import { CountUp, Mascot, STATUS_HINT, STATUS_LABEL, StatusBadge } from '../comp
 import { CHECK_ITEMS, FAMILIES, itemById } from '../lib/bank'
 import { FAMILY_IDS } from '../lib/classify'
 import { checkSummary } from '../lib/effective'
-import { encodeResult } from '../lib/resultCode'
+import { decodeResult, encodeResult } from '../lib/resultCode'
 import { go } from '../lib/router'
 import { resetCheck, setState, useStore } from '../lib/store'
 import { effectiveResponses } from '../lib/effective'
+
+function LoadCode() {
+  const [code, setCode] = useState('')
+  const [error, setError] = useState('')
+  const load = () => {
+    try {
+      const responses = decodeResult(CHECK_ITEMS, code)
+      setState((s) => ({ ...s, responses, explanations: {}, confirmed: {}, finishedAt: new Date().toISOString() }))
+      setError('')
+    } catch (e) {
+      setError((e as Error).message)
+    }
+  }
+  return (
+    <form className="input-row" style={{ maxWidth: 460, margin: '18px auto 0' }} onSubmit={(e) => { e.preventDefault(); load() }}>
+      <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Have a result code? TP1-…" aria-label="Result code" />
+      <button className="btn btn-ghost btn-sm" disabled={!code.trim()}>Open</button>
+      {error && <p className="tiny" style={{ color: '#BE123C', width: '100%' }}>{error}</p>}
+    </form>
+  )
+}
 
 export default function Result() {
   const saved = useStore()
@@ -23,6 +44,7 @@ export default function Result() {
           <h1 className="h2">No Thinkprint yet</h1>
           <p className="lead" style={{ margin: '0 auto 24px' }}>Answer the 12-question check first. It takes about 4 minutes.</p>
           <button className="btn btn-primary" onClick={() => go('/check')}>Start the check</button>
+          <LoadCode />
         </div>
       </main>
     )

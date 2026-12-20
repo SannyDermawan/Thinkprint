@@ -57,7 +57,7 @@ a { color: inherit; }
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 14px 24px; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform 150ms var(--ease), box-shadow 150ms var(--ease), opacity 150ms; min-height: 48px; }
 .btn:hover { transform: translateY(-2px); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 .btn-primary { background: var(--btn-primary); color: #fff; box-shadow: 0 10px 24px -10px rgba(18, 62, 178, 0.7); }
 .btn-white { background: #fff; color: var(--royal); }
 .btn-glass { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
@@ -80,7 +80,7 @@ a { color: inherit; }
 
 /* Hero */
 .hero { position: relative; background: var(--hero-mesh); color: #fff; overflow: hidden; margin-top: -68px; padding-top: 68px; }
-.hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: 48px; align-items: center; padding: 36px 0 56px; min-height: min(700px, calc(100vh - 68px)); }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.02fr 1fr; gap: 48px; align-items: center; padding: 36px 0 56px; min-height: min(700px, calc(100vh - 68px)); }
 .hero h1 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.04; font-weight: 800; letter-spacing: -0.02em; margin: 14px 0 16px; }
 .hero .sub { font-size: 19px; line-height: 1.5; color: #dce8ff; max-width: 520px; }
 .ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
