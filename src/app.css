@@ -157,4 +157,7 @@
   .topbar .crumb { font-size: 10px; letter-spacing: 0.08em; }
   .topbar .crumb, .topbar-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ex-hero { padding: 22px; }
+  .only-wide { display: none; }
 }
+.only-narrow { display: none; }
+@media (max-width: 560px) { .only-narrow { display: inline; } }

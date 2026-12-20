@@ -66,7 +66,7 @@ export default function Check() {
       title="Probability check"
       actions={
         answered === CHECK_ITEMS.length ? (
-          <button className="btn btn-primary btn-sm" onClick={() => go('/result')}>See my Thinkprint →</button>
+          <button className="btn btn-primary btn-sm" onClick={() => go('/result')}><span className="only-wide">See my Thinkprint →</span><span className="only-narrow">My result →</span></button>
         ) : (
           <span className="q-pill">{answered}/{CHECK_ITEMS.length} answered</span>
         )
