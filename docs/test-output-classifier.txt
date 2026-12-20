@@ -1,0 +1,75 @@
+
+ RUN  v5.1.2 /home/user/thinkprint
+
+stdout | tests/personas.test.ts > virtual students (PRD section 7) > prints the expected-vs-actual table
+
+Family order: gamblers, representativeness, equiprobability, small_numbers, base_rate, conjunction
+| Persona | Expected (right/real · families) | Actual | Result |
+|---|---|---|---|
+| The expert | 12/12 · understands,understands,understands,understands,understands,understands | 12/12 · understands,understands,understands,understands,understands,understands | match |
+| Gambler's-fallacy believer | 10/10 · misconception,understands,understands,understands,understands,understands | 10/10 · misconception,understands,understands,understands,understands,understands | match |
+| Lucky guesser | 12/0 · fragile,fragile,fragile,fragile,fragile,fragile | 12/0 · fragile,fragile,fragile,fragile,fragile,fragile | match |
+| Right answers, wrong reasons | 12/0 · misconception,misconception,misconception,misconception,misconception,misconception | 12/0 · misconception,misconception,misconception,misconception,misconception,misconception | match |
+| The doubter | 0/0 · unknown,unknown,unknown,unknown,unknown,unknown | 0/0 · unknown,unknown,unknown,unknown,unknown,unknown | match |
+| Knows the idea, slips on the answer | 0/0 · unknown,unknown,unknown,unknown,unknown,unknown | 0/0 · unknown,unknown,unknown,unknown,unknown,unknown | match |
+| Mixed profile | 8/6 · understands,understands,fragile,understands,misconception,misconception | 8/6 · understands,understands,fragile,understands,misconception,misconception | match |
+| Random clicker | (not deterministic) | 6/2 · misconception,misconception,unknown,misconception,misconception,unknown | sanity only |
+Deterministic personas matched: 7/7
+
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > The expert 2ms
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > Gambler's-fallacy believer 0ms
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > Lucky guesser 0ms
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > Right answers, wrong reasons 0ms
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > The doubter 0ms
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > Knows the idea, slips on the answer 0ms
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > Mixed profile 0ms
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > Random clicker 0ms
+ ✓ tests/personas.test.ts > virtual students (PRD section 7) > prints the expected-vs-actual table 1ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > right + right + fairly sure → Understands 1ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > right + right + very sure → Understands 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > right + right + guessing → Fragile 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > right + misconception + guessing → Misconception (right answer, wrong reason) 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > right + misconception + fairly sure → Misconception (right answer, wrong reason) 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > right + misconception + very sure → Misconception (right answer, wrong reason) 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > wrong + misconception + fairly sure → Misconception 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > wrong + misconception + very sure → Misconception 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > wrong + misconception + guessing → Not yet known 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > wrong + right reason + guessing → Not yet known 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > wrong + right reason + fairly sure → Not yet known 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > wrong + right reason + very sure → Not yet known 0ms
+ ✓ tests/classify.test.ts > PRD table 6.2: every row > rejects ids that do not exist 0ms
+ ✓ tests/classify.test.ts > family status combines with priority Misconception > Not yet known > Fragile > Understands > ["understands","understands"] → understands 0ms
+ ✓ tests/classify.test.ts > family status combines with priority Misconception > Not yet known > Fragile > Understands > ["understands","fragile"] → fragile 0ms
+ ✓ tests/classify.test.ts > family status combines with priority Misconception > Not yet known > Fragile > Understands > ["fragile","unknown"] → unknown 0ms
+ ✓ tests/classify.test.ts > family status combines with priority Misconception > Not yet known > Fragile > Understands > ["unknown","misconception"] → misconception 0ms
+ ✓ tests/classify.test.ts > family status combines with priority Misconception > Not yet known > Fragile > Understands > ["misconception","understands"] → misconception 0ms
+ ✓ tests/classify.test.ts > family status combines with priority Misconception > Not yet known > Fragile > Understands > [] → null 0ms
+ ✓ tests/classify.test.ts > family status combines with priority Misconception > Not yet known > Fragile > Understands > counts right answers vs real understanding 1ms
+ ✓ tests/classify.test.ts > item bank integrity > has 12 Check items and 6 re-check items, 2 + 1 per family 2ms
+ ✓ tests/classify.test.ts > item bank integrity > gf1 is well formed 1ms
+ ✓ tests/classify.test.ts > item bank integrity > rep1 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > eq1 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > sn1 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > br1 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > cj1 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > gf2 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > rep2 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > eq2 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > sn2 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > br2 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > cj2 is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > gf_re is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > rep_re is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > eq_re is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > sn_re is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > br_re is well formed 0ms
+ ✓ tests/classify.test.ts > item bank integrity > cj_re is well formed 0ms
+ ✓ tests/classify.test.ts > result code > round-trips every possible response pattern 1ms
+ ✓ tests/classify.test.ts > result code > keeps unanswered items empty 0ms
+ ✓ tests/classify.test.ts > result code > rejects malformed codes 0ms
+
+ Test Files  2 passed (2)
+      Tests  51 passed (51)
+   Start at  15:21:51
+   Duration  130ms (import 37%, tests 33%, transform 20%, worker 9%)
+

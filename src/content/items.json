@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "gamblers",
+      "name": "Gambler's fallacy",
+      "short": "Chance has a memory",
+      "belief": "After a streak, the other outcome is \"due\" (or the streak will keep going).",
+      "idea": "Independent events have no memory. Each flip starts fresh at the same chance.",
+      "sources": ["R1", "R6"]
+    },
+    {
+      "id": "representativeness",
+      "name": "Representativeness",
+      "short": "Random must look random",
+      "belief": "Outcomes that look \"messy\" are more likely than ones with a pattern.",
+      "idea": "Every specific sequence or ticket has exactly the same chance. Patterns only stand out to us.",
+      "sources": ["R2", "R1"]
+    },
+    {
+      "id": "equiprobability",
+      "name": "Equiprobability bias",
+      "short": "Every outcome is 50/50",
+      "belief": "If something is random, all its outcomes must be equally likely.",
+      "idea": "Count the ways. An outcome that can happen in more ways is more likely.",
+      "sources": ["R5", "R7"]
+    },
+    {
+      "id": "small_numbers",
+      "name": "Law of small numbers",
+      "short": "Small samples are trustworthy",
+      "belief": "A small group should look just like the whole population.",
+      "idea": "Small samples swing much further from the true rate than large ones.",
+      "sources": ["R2", "R3", "R6"]
+    },
+    {
+      "id": "base_rate",
+      "name": "Base-rate neglect",
+      "short": "The test result is all that matters",
+      "belief": "A positive result from an accurate test means you almost surely have it.",
+      "idea": "How common something is (the base rate) matters as much as how accurate the test is.",
+      "sources": ["R8", "R1", "R9"]
+    },
+    {
+      "id": "conjunction",
+      "name": "Conjunction fallacy",
+      "short": "More detail, more likely",
+      "belief": "A detailed story that fits is more likely than a simpler one.",
+      "idea": "\"A and B\" can never be more likely than \"A\" alone. Every extra detail can only shrink the chance.",
+      "sources": ["R4", "R6"]
+    }
+  ],
+  "sources": {
+    "R1": "Tversky, A., & Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124–1131. doi:10.1126/science.185.4157.1124",
+    "R2": "Kahneman, D., & Tversky, A. (1972). Subjective probability: A judgment of representativeness. Cognitive Psychology, 3(3), 430–454. doi:10.1016/0010-0285(72)90016-3",
+    "R3": "Tversky, A., & Kahneman, D. (1982). Belief in the law of small numbers. In D. Kahneman, P. Slovic & A. Tversky (Eds.), Judgment under Uncertainty (pp. 23–31). Cambridge University Press. doi:10.1017/CBO9780511809477.003",
+    "R4": "Tversky, A., & Kahneman, D. (1983). Extensional versus intuitive reasoning: The conjunction fallacy in probability judgment. Psychological Review, 90(4), 293–315.",
+    "R5": "Lecoutre, M.-P. (1992). Cognitive models and problem spaces in \"purely random\" situations. Educational Studies in Mathematics, 23, 557–568.",
+    "R6": "Fischbein, E., & Schnarch, D. (1997). The evolution with age of probabilistic, intuitively based misconceptions. Journal for Research in Mathematics Education, 28(1), 96–105.",
+    "R7": "Gauvrit, N., & Morsanyi, K. (2014). The equiprobability bias from a mathematical and psychological perspective. Advances in Cognitive Psychology, 10(4), 119–130. doi:10.5709/acp-0163-9",
+    "R8": "Bar-Hillel, M. (1980). The base-rate fallacy in probability judgments. Acta Psychologica, 44, 211–233.",
+    "R9": "Gigerenzer, G., & Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: Frequency formats. Psychological Review, 102(4), 684–704.",
+    "D1": "Treagust, D. F. (1988). Development and use of diagnostic tests to evaluate students' misconceptions in science. International Journal of Science Education, 10(2), 159–169. doi:10.1080/0950069880100204",
+    "D2": "Peşman, H., & Eryılmaz, A. (2010). Development of a three-tier test to assess misconceptions about simple electric circuits. The Journal of Educational Research, 103(3), 208–222. doi:10.1080/00220670903383002",
+    "D4": "Hasan, S., Bagayoko, D., & Kelley, E. L. (1999). Misconceptions and the Certainty of Response Index (CRI). Physics Education, 34(5), 294. doi:10.1088/0031-9120/34/5/304"
+  },
+  "items": [
+    {
+      "id": "gf1",
+      "family": "gamblers",
+      "role": "check",
+      "prompt": "A fair coin lands heads 5 times in a row. What is the chance the next flip is tails?",
+      "options": [
+        { "id": "a", "text": "More than 50%", "correct": false },
+        { "id": "b", "text": "Exactly 50%", "correct": true },
+        { "id": "c", "text": "Less than 50%", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "Tails is \"due\" to even things out", "maps_to": "gamblers", "source": "R1" },
+        { "id": "r2", "text": "Each flip is independent; the coin has no memory", "maps_to": "correct", "source": "R1" },
+        { "id": "r3", "text": "Heads is on a streak, so it will probably continue", "maps_to": "gamblers", "source": "R6" }
+      ],
+      "explain": "The coin can't remember the last five flips. Every flip is still 50/50."
+    },
+    {
+      "id": "rep1",
+      "family": "representativeness",
+      "role": "check",
+      "prompt": "In a lottery that draws 6 numbers from 1 to 49, which ticket is more likely to win?\nTicket A: 1 · 2 · 3 · 4 · 5 · 6\nTicket B: 4 · 15 · 23 · 31 · 38 · 47",
+      "options": [
+        { "id": "a", "text": "Ticket A", "correct": false },
+        { "id": "b", "text": "Ticket B", "correct": false },
+        { "id": "c", "text": "Equally likely", "correct": true }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "Ticket B looks random, and real draws look random", "maps_to": "representativeness", "source": "R2" },
+        { "id": "r2", "text": "Every specific set of 6 numbers has the same chance", "maps_to": "correct", "source": "R2" },
+        { "id": "r3", "text": "A neat run like 1 to 6 almost never comes up", "maps_to": "representativeness", "source": "R1" }
+      ],
+      "explain": "Each ticket is one specific combination out of about 14 million. A neat pattern isn't any rarer than a messy one."
+    },
+    {
+      "id": "eq1",
+      "family": "equiprobability",
+      "role": "check",
+      "prompt": "You roll two fair dice and add them up. Which total is more likely: 7 or 12?",
+      "options": [
+        { "id": "a", "text": "7", "correct": true },
+        { "id": "b", "text": "12", "correct": false },
+        { "id": "c", "text": "Same chance", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "7 can be made in 6 ways out of 36; 12 only in 1 way", "maps_to": "correct", "source": "R5" },
+        { "id": "r2", "text": "Each total is just one result, so they're equally likely", "maps_to": "equiprobability", "source": "R5" },
+        { "id": "r3", "text": "It's all luck, so no total is more likely than another", "maps_to": "equiprobability", "source": "R7" }
+      ],
+      "explain": "Count the pairs: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1 all make 7. Only 6+6 makes 12."
+    },
+    {
+      "id": "sn1",
+      "family": "small_numbers",
+      "role": "check",
+      "prompt": "A village clinic delivers about 10 babies a day. A city hospital delivers about 100 a day. Over one year, which one records more days where over 70% of the babies born were girls?",
+      "options": [
+        { "id": "a", "text": "The village clinic", "correct": true },
+        { "id": "b", "text": "The city hospital", "correct": false },
+        { "id": "c", "text": "About the same", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "Small groups swing further away from 50%", "maps_to": "correct", "source": "R2" },
+        { "id": "r2", "text": "Every baby is 50/50 in both places, so the number of days is the same", "maps_to": "small_numbers", "source": "R2" },
+        { "id": "r3", "text": "The city has more babies, so more chances for an unusual day", "maps_to": "small_numbers", "source": "R3" }
+      ],
+      "explain": "With 10 babies, 7 girls happens often. With 100 babies, 70 girls is extremely rare. Small samples are noisy."
+    },
+    {
+      "id": "br1",
+      "family": "base_rate",
+      "role": "check",
+      "prompt": "A disease affects 1 in 100 people. A test catches 95% of people who have it, but also wrongly flags 5% of healthy people. Ana tests positive. Roughly how likely is it that she has the disease?",
+      "options": [
+        { "id": "a", "text": "About 95%", "correct": false },
+        { "id": "b", "text": "About 50%", "correct": false },
+        { "id": "c", "text": "About 16%", "correct": true },
+        { "id": "d", "text": "About 5%", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "The test is 95% accurate, so she's 95% likely to have it", "maps_to": "base_rate", "source": "R8" },
+        { "id": "r2", "text": "Of 1,000 people, about 10 are sick and ~50 healthy people also test positive, so most positives are healthy", "maps_to": "correct", "source": "R9" },
+        { "id": "r3", "text": "A positive is a positive; how rare the disease is doesn't change that", "maps_to": "base_rate", "source": "R1" }
+      ],
+      "explain": "Out of 1,000 people: about 9.5 sick people test positive, but so do about 49.5 healthy people. 9.5 out of 59 is about 16%."
+    },
+    {
+      "id": "cj1",
+      "family": "conjunction",
+      "role": "check",
+      "prompt": "Rafi is 24, studied computer science, and spends weekends building robots. Which is more likely?",
+      "options": [
+        { "id": "a", "text": "Rafi is a teacher", "correct": true },
+        { "id": "b", "text": "Rafi is a teacher who runs the school robotics club", "correct": false },
+        { "id": "c", "text": "Equally likely", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "The robotics club fits his description much better", "maps_to": "conjunction", "source": "R4" },
+        { "id": "r2", "text": "Every teacher who runs the club is also a teacher, so the second can't be more likely", "maps_to": "correct", "source": "R4" },
+        { "id": "r3", "text": "More details make the story more believable, so it's more likely", "maps_to": "conjunction", "source": "R6" }
+      ],
+      "explain": "\"Teacher who runs the club\" is a smaller group inside \"teacher\". A smaller group can't be more likely."
+    },
+    {
+      "id": "gf2",
+      "family": "gamblers",
+      "role": "check",
+      "prompt": "A spinner is half red, half black. Mia watches it land on black 7 times in a row, then bets on red because \"it has to come up soon\". Compared with the very first spin of the night, her chance of winning on red now is…",
+      "options": [
+        { "id": "a", "text": "Higher", "correct": false },
+        { "id": "b", "text": "The same", "correct": true },
+        { "id": "c", "text": "Lower", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "Long streaks have to balance out soon", "maps_to": "gamblers", "source": "R1" },
+        { "id": "r2", "text": "The spinner doesn't know what happened before", "maps_to": "correct", "source": "R1" },
+        { "id": "r3", "text": "Black is hot tonight, so red is less likely", "maps_to": "gamblers", "source": "R6" }
+      ],
+      "explain": "Over thousands of spins the colours even out, but not because the next spin corrects the past. Old streaks just get diluted."
+    },
+    {
+      "id": "rep2",
+      "family": "representativeness",
+      "role": "check",
+      "prompt": "A fair coin is flipped 6 times. Which exact sequence is more likely?\nA: H H H H H H\nB: H T T H T H",
+      "options": [
+        { "id": "a", "text": "Sequence A", "correct": false },
+        { "id": "b", "text": "Sequence B", "correct": false },
+        { "id": "c", "text": "Equally likely", "correct": true }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "B is mixed up, the way randomness should look", "maps_to": "representativeness", "source": "R1" },
+        { "id": "r2", "text": "Each exact sequence has chance (1/2)⁶ = 1/64", "maps_to": "correct", "source": "R1" },
+        { "id": "r3", "text": "Six heads in a row would be too big a coincidence", "maps_to": "representativeness", "source": "R2" }
+      ],
+      "explain": "Each exact order of six flips has probability 1/64. \"Some mix of heads and tails\" is common, but this exact mix is not."
+    },
+    {
+      "id": "eq2",
+      "family": "equiprobability",
+      "role": "check",
+      "prompt": "You flip two fair coins. Which is more likely: one head and one tail, or two heads?",
+      "options": [
+        { "id": "a", "text": "One head and one tail", "correct": true },
+        { "id": "b", "text": "Two heads", "correct": false },
+        { "id": "c", "text": "Same chance", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "There are 3 results (two heads, one of each, two tails), so each is 1/3", "maps_to": "equiprobability", "source": "R5" },
+        { "id": "r2", "text": "HT and TH are two different ways, so one-of-each is 2 out of 4", "maps_to": "correct", "source": "R5" },
+        { "id": "r3", "text": "Chance results are always equally likely", "maps_to": "equiprobability", "source": "R7" }
+      ],
+      "explain": "The four equally likely results are HH, HT, TH, TT. One-of-each happens 2 ways out of 4."
+    },
+    {
+      "id": "sn2",
+      "family": "small_numbers",
+      "role": "check",
+      "prompt": "Sari makes 70% of her free throws over her career. Which is more likely to show her hitting 90% or more: a single game with 10 shots, or a full season with 200 shots?",
+      "options": [
+        { "id": "a", "text": "A single 10-shot game", "correct": true },
+        { "id": "b", "text": "The 200-shot season", "correct": false },
+        { "id": "c", "text": "Equally likely", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "Her true rate is 70% either way, so both are equally likely", "maps_to": "small_numbers", "source": "R3" },
+        { "id": "r2", "text": "A long season gives her more chances to get hot", "maps_to": "small_numbers", "source": "R2" },
+        { "id": "r3", "text": "A small number of shots can swing far from 70% by luck", "maps_to": "correct", "source": "R2" }
+      ],
+      "explain": "Hitting 9 of 10 happens in roughly 15% of games for a 70% shooter. Hitting 180 of 200 over a season is almost impossible."
+    },
+    {
+      "id": "br2",
+      "family": "base_rate",
+      "role": "check",
+      "prompt": "At a school, 2% of students cheat on an exam. A cheating detector flags 90% of cheaters, but also flags 10% of honest students. Leo gets flagged. What is more likely?",
+      "options": [
+        { "id": "a", "text": "Leo cheated", "correct": false },
+        { "id": "b", "text": "Leo is honest", "correct": true },
+        { "id": "c", "text": "Equal chance", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "The detector is right 90% of the time, so he probably cheated", "maps_to": "base_rate", "source": "R8" },
+        { "id": "r2", "text": "Honest students far outnumber cheaters, so most flags land on honest students", "maps_to": "correct", "source": "R9" },
+        { "id": "r3", "text": "The flag is the only evidence that matters here", "maps_to": "base_rate", "source": "R8" }
+      ],
+      "explain": "Out of 1,000 students: 18 cheaters get flagged, but so do 98 honest students. A flagged student is honest about 84% of the time."
+    },
+    {
+      "id": "cj2",
+      "family": "conjunction",
+      "role": "check",
+      "prompt": "Which is more likely to happen tomorrow?",
+      "options": [
+        { "id": "a", "text": "It rains", "correct": true },
+        { "id": "b", "text": "It rains and there's a thunderstorm", "correct": false },
+        { "id": "c", "text": "Equally likely", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "Storms usually come with rain, so the storm version is at least as likely", "maps_to": "conjunction", "source": "R4" },
+        { "id": "r2", "text": "The second needs both things to happen; the first only needs rain", "maps_to": "correct", "source": "R4" },
+        { "id": "r3", "text": "The second is more specific, so it's a better prediction", "maps_to": "conjunction", "source": "R4" }
+      ],
+      "explain": "Every rainy thunderstorm day is also a rainy day, but not every rainy day has a thunderstorm."
+    },
+    {
+      "id": "gf_re",
+      "family": "gamblers",
+      "role": "recheck",
+      "prompt": "A family has 4 daughters. Assuming each birth is a 50/50 chance, what is the chance their next baby is a boy?",
+      "options": [
+        { "id": "a", "text": "Above 50%", "correct": false },
+        { "id": "b", "text": "About 50%", "correct": true },
+        { "id": "c", "text": "Below 50%", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "They're due for a boy after four girls", "maps_to": "gamblers", "source": "R1" },
+        { "id": "r2", "text": "Each birth is independent of the ones before", "maps_to": "correct", "source": "R1" },
+        { "id": "r3", "text": "Girls are on a streak, so another girl is more likely", "maps_to": "gamblers", "source": "R6" }
+      ],
+      "explain": "With a 50/50 chance per birth, earlier births don't change the next one."
+    },
+    {
+      "id": "rep_re",
+      "family": "representativeness",
+      "role": "recheck",
+      "prompt": "A fair die is rolled 4 times. Which exact result is more likely?\nA: 6 · 6 · 6 · 6\nB: 2 · 5 · 1 · 4",
+      "options": [
+        { "id": "a", "text": "Result A", "correct": false },
+        { "id": "b", "text": "Result B", "correct": false },
+        { "id": "c", "text": "Equally likely", "correct": true }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "Four sixes would be a suspicious coincidence", "maps_to": "representativeness", "source": "R2" },
+        { "id": "r2", "text": "Each exact sequence has chance (1/6)⁴", "maps_to": "correct", "source": "R1" },
+        { "id": "r3", "text": "B looks like a typical random result", "maps_to": "representativeness", "source": "R1" }
+      ],
+      "explain": "Both are one exact sequence out of 1,296."
+    },
+    {
+      "id": "eq_re",
+      "family": "equiprobability",
+      "role": "recheck",
+      "prompt": "A bag holds 3 red marbles and 1 blue marble. You pull one out without looking. Which colour is more likely?",
+      "options": [
+        { "id": "a", "text": "Red", "correct": true },
+        { "id": "b", "text": "Blue", "correct": false },
+        { "id": "c", "text": "Same chance", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "There are only two colours, so it's 50/50", "maps_to": "equiprobability", "source": "R5" },
+        { "id": "r2", "text": "3 of the 4 marbles are red", "maps_to": "correct", "source": "R5" },
+        { "id": "r3", "text": "It's random, so any colour has the same chance", "maps_to": "equiprobability", "source": "R7" }
+      ],
+      "explain": "Each marble is equally likely, not each colour. Red has 3 marbles."
+    },
+    {
+      "id": "sn_re",
+      "family": "small_numbers",
+      "role": "recheck",
+      "prompt": "A country ranks its schools by average test score. Which kind of school is more likely to appear in the top 10?",
+      "options": [
+        { "id": "a", "text": "A school with 20 students", "correct": true },
+        { "id": "b", "text": "A school with 500 students", "correct": false },
+        { "id": "c", "text": "Equally likely", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "A school's quality is what matters, not its size", "maps_to": "small_numbers", "source": "R3" },
+        { "id": "r2", "text": "Averages of small groups swing more, both up and down", "maps_to": "correct", "source": "R2" },
+        { "id": "r3", "text": "Bigger schools have more strong students to pull the average up", "maps_to": "small_numbers", "source": "R2" }
+      ],
+      "explain": "Small schools also crowd the bottom 10. Their averages are simply noisier."
+    },
+    {
+      "id": "br_re",
+      "family": "base_rate",
+      "role": "recheck",
+      "prompt": "1 in 50 emails is spam. A filter marks 98% of spam, and also wrongly marks 4% of normal emails. An email gets marked. Roughly how likely is it to be spam?",
+      "options": [
+        { "id": "a", "text": "About 98%", "correct": false },
+        { "id": "b", "text": "About 33%", "correct": true },
+        { "id": "c", "text": "About 4%", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "The filter catches 98% of spam, so a marked email is 98% likely spam", "maps_to": "base_rate", "source": "R8" },
+        { "id": "r2", "text": "Of 5,000 emails, 98 spam and 196 normal ones get marked, so about 1 in 3", "maps_to": "correct", "source": "R9" },
+        { "id": "r3", "text": "The filter rarely makes mistakes, so a mark means spam", "maps_to": "base_rate", "source": "R1" }
+      ],
+      "explain": "Normal emails are so common that their 4% mistakes outnumber the real spam that gets marked."
+    },
+    {
+      "id": "cj_re",
+      "family": "conjunction",
+      "role": "recheck",
+      "prompt": "Dina loves animals and volunteers at an animal shelter every weekend. Which is more likely?",
+      "options": [
+        { "id": "a", "text": "Dina is a nurse", "correct": true },
+        { "id": "b", "text": "Dina is a nurse who owns a cat", "correct": false },
+        { "id": "c", "text": "Equally likely", "correct": false }
+      ],
+      "reasons": [
+        { "id": "r1", "text": "Owning a cat fits an animal lover, so the second is more likely", "maps_to": "conjunction", "source": "R4" },
+        { "id": "r2", "text": "Nurses who own a cat are a subset of nurses", "maps_to": "correct", "source": "R4" },
+        { "id": "r3", "text": "The fuller description is a more convincing match", "maps_to": "conjunction", "source": "R4" }
+      ],
+      "explain": "Adding \"owns a cat\" can only remove people from the group, never add them."
+    }
+  ]
+}
