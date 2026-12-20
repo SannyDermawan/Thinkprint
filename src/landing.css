@@ -175,7 +175,7 @@
 .glyph { position: absolute; font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: rgba(220, 232, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(4px); padding: 6px 11px; border-radius: 10px; white-space: nowrap; animation: drift 9s ease-in-out infinite; }
 @keyframes float { 50% { transform: translate(30px, 24px) scale(1.06); } }
 @keyframes drift { 50% { transform: translateY(-12px); } }
-@media (max-width: 760px) { .glyph { display: none; } }
+@media (max-width: 1100px) { .glyph { display: none; } }
 @media (prefers-reduced-motion: reduce) { .orb, .glyph { animation: none; } .decor-curve { animation: none; stroke-dashoffset: 0; } }
 .hero-v2 > .wrap, .explore-sec > .wrap, .cta-v2 > .wrap { position: relative; z-index: 1; }
 .explore-sec, .cta-v2 { position: relative; overflow: hidden; }
