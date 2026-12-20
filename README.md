@@ -107,12 +107,12 @@ flowchart LR
 ```mermaid
 flowchart LR
   subgraph Browser
-    UI[React app] --> CL[classify.ts rules]
+    UI[React app] --> CL["classify.ts rules"]
     UI --> LS[(localStorage)]
     UI --> SIM[6 simulations]
   end
-  UI -- POST text --> EX[/api/explain]
-  UI -- POST chat --> TU[/api/tutor]
+  UI -- POST text --> EX["/api/explain"]
+  UI -- POST chat --> TU["/api/tutor"]
   EX --> G[(Groq free tier)]
   TU --> G
   TEA[Class view] -- TP1 codes --> UI
