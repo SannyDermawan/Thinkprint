@@ -28,7 +28,7 @@ export default function EvalRunner() {
       if (stop.current) break
       let got = ''
       let evidence = ''
-      for (let attempt = 0; attempt < 6 && !got && !stop.current; attempt++) {
+      for (let attempt = 0; attempt < 15 && !got && !stop.current; attempt++) {
         try {
           const res = await fetch('/api/explain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ itemId: c.itemId, text: c.text }) })
           if (res.status === 429) {
