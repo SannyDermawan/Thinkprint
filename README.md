@@ -20,7 +20,7 @@
     <img alt="React 19" src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
     <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
     <img alt="Vite 8" src="https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=white">
-    <img alt="Vitest 68 tests" src="https://img.shields.io/badge/Vitest_68_tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white">
+    <img alt="Vitest 74 tests" src="https://img.shields.io/badge/Vitest_74_tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white">
     <img alt="Virtual students 7 of 7" src="https://img.shields.io/badge/Virtual_students-7%2F7-123EB2?style=for-the-badge">
     <img alt="AI label accuracy 95.5%" src="https://img.shields.io/badge/AI_labels-63%2F66-0375A1?style=for-the-badge">
     <img alt="Groq" src="https://img.shields.io/badge/AI-Groq_free_tier-1E1E1E?style=for-the-badge">
@@ -36,7 +36,7 @@
 
 | Live on Vercel | Tested | Measured AI |
 |---|---|---|
-| [thinkprint-five.vercel.app](https://thinkprint-five.vercel.app): the check, the result dashboard, six simulations, the AI tutor and the class view. No login, no database | 68 Vitest tests: every row of the diagnosis table, item bank integrity, result codes, API fallbacks, and 7 virtual students who each get exactly the diagnosis they were designed for | After two prompt revisions the AI reader labelled 63 of 66 explanations correctly (95.5%) in a live run, up from 29/35 (82.9%). Every run and every miss is in [docs/AI-EVAL.md](docs/AI-EVAL.md) |
+| [thinkprint-five.vercel.app](https://thinkprint-five.vercel.app): the check, the result dashboard, six simulations, the AI tutor and the class view. No login, no database | 74 Vitest tests: every row of the diagnosis table, item bank integrity, result codes, API fallbacks, 7 virtual students who each get exactly the diagnosis they were designed for, and 2,800 noisy copies of them that misclick on purpose | After two prompt revisions the AI reader labelled 63 of 66 explanations correctly (95.5%) in a live run, up from 29/35 (82.9%). Every run and every miss is in [docs/AI-EVAL.md](docs/AI-EVAL.md) |
 
 | Deployment | |
 |---|---|
@@ -160,12 +160,13 @@ The six misconceptions: gambler's fallacy, representativeness, equiprobability b
 | Diagnosis rules | 13 rule cases + 7 combination cases pass | `tests/classify.test.ts` |
 | Item bank | 19 integrity checks pass: every reason maps to a known idea, every family has its questions and re-check | `tests/classify.test.ts` |
 | Virtual students | 7/7 deterministic personas get exactly the expected diagnosis, plus a seeded random clicker | `tests/personas.test.ts`, also computed live in the FAQ |
+| Noisy virtual students | 2,800 seeded copies of the personas that misclick. At 5% noise per click: 0% of real misconceptions missed, 9.3% false misconception flags, 0.5% left after the re-check question. At 20% noise: 1.7% missed, 36.0% false flags, 6.8% after the re-check | `tests/noisy.test.ts`, [docs/NOISY-STUDENTS.md](docs/NOISY-STUDENTS.md) |
 | API | 17 tests: validation, rate limit, fallbacks to "resting", server copy of the bank in sync | `tests/api.test.ts` |
 | AI labels | 63/66 correct (95.5%) after two prompt revisions; 33/33 misconception cases named; 12/12 on a held-out set written before the last revision. First run was 29/35 (82.9%). Remaining misses: 3 correct "small groups swing more" answers read as the misconception | Live run against the deployment, [docs/AI-EVAL.md](docs/AI-EVAL.md) |
 
-The AI's misses are not random. All 3 conjunction cases came back as representativeness, which Tversky & Kahneman (1983) describe as the cause of the conjunction fallacy, and small-numbers cases were read as equiprobability. This is why the AI never decides a diagnosis by itself.
+The AI's first misses were not random: all 3 conjunction cases came back as representativeness, which Tversky & Kahneman (1983) describe as the cause of the conjunction fallacy, and small-numbers cases were read as equiprobability. Two prompt revisions fixed those; the one weak spot left is correct small-samples reasoning. This is why the AI never decides a diagnosis by itself.
 
-**Honest limits.** Thinkprint has not been tested with real students. The 66 AI test explanations were written by the team in student style, and each accuracy number comes from one run. It covers one topic with 18 questions, and Groq's free tier allows about 100 requests per day per model.
+**Honest limits.** Thinkprint has not been tested with real students; the noisy virtual students are simulated too. The 66 AI test explanations were written by the team in student style, and each accuracy number comes from one run. It covers one topic with 18 questions, and Groq's free tier allows about 100 requests per day per model.
 
 ## Try it in two minutes
 
@@ -173,7 +174,7 @@ The AI's misses are not random. All 3 conjunction cases came back as representat
 git clone https://github.com/SannyDermawan/Thinkprint.git
 cd Thinkprint
 npm install
-npm test        # 68 tests
+npm test        # 74 tests
 npm run dev     # http://localhost:5173
 ```
 
@@ -189,8 +190,9 @@ GROQ_API_KEY=your-own-key-here
 |---|---|---|
 | Diagnosis rules, item bank, result codes | `npx vitest run tests/classify.test.ts` | 42 passed |
 | Virtual students | `npx vitest run tests/personas.test.ts` | 9 passed |
+| Noisy virtual students | `npx vitest run tests/noisy.test.ts` (table: `npx tsx scripts/noisy-students.ts`) | 6 passed |
 | API validation and fallbacks | `npx vitest run tests/api.test.ts` | 17 passed |
-| All | `npm test` | 68 passed |
+| All | `npm test` | 74 passed |
 | AI accuracy on a deployment | `npx tsx scripts/eval-ai.ts https://<deployment>` or open `/#/eval` | 63/66 on the last run |
 
 ## Environment

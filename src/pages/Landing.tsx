@@ -13,7 +13,7 @@ import { Decor } from '../components/Decor'
 
 const evalFiles = import.meta.glob('../content/ai-eval-result.json', { eager: true }) as Record<string, { default: { total: number; scored: number; correct: number; misconHit: number; misconTotal: number; runAt: string } }>
 const AI_EVAL = Object.values(evalFiles)[0]?.default ?? null
-const TEST_COUNT = 68
+const TEST_COUNT = 74
 
 const HERO_ITEM = itemById('gf1')
 const fadeUp = (d: number) => ({
@@ -568,6 +568,7 @@ export default function Landing() {
             <Accordion title={`How do you know the diagnosis is right? (${matched}/${deterministic} virtual students match)`}>
               <p className="small muted" style={{ marginBottom: 10 }}>{TEST_COUNT} automated tests cover every rule. The table below is computed live in your browser by the same classifier the check uses.</p>
               <PersonaTable rows={rows} />
+              <p className="small muted" style={{ marginTop: 10 }}>We also ran 2,800 noisy copies of these students that misclick on purpose. At 5% noise per click no real misconception was missed, 9.3% of other families got a false flag, and the re-check question in Explore cleared all but 0.5%. Still simulated, not real students.</p>
             </Accordion>
             <Accordion title={AI_EVAL ? `How accurate is the AI? (${AI_EVAL.correct}/${AI_EVAL.scored} labels right)` : 'How accurate is the AI?'}>
               {AI_EVAL ? (
