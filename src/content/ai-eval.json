@@ -1,5 +1,5 @@
 {
-  "note": "Written by the Thinkprint team (not real student writing). 6 explanations per misconception family: a mix of misconception, correct and ambiguous ('other'), with informal style, typos and some Indonesian. Cases h01-h18 (set \"holdout\") were written on 20 Dec 2026 before the prompt was revised, on the re-check questions, and were not used to tune the prompt.",
+  "note": "Written by the Thinkprint team (not real student writing). 6 explanations per misconception family: a mix of misconception, correct and ambiguous ('other'), with informal style, typos and some Indonesian. Cases h01-h18 (set \"holdout\") were written on 20 Dec 2026 before the prompt was revised, on the re-check questions, and were not used to tune the prompt. Cases n01-n12 (set \"holdout2\") were written on 21 Dec 2026 after revision 1 and before revision 2, and were not used to tune either.",
   "cases": [
     {
       "id": "e01",
@@ -378,6 +378,90 @@
       "label": "conjunction",
       "text": "the cat detail matches her personality so that option is more probable",
       "set": "holdout"
+    },
+    {
+      "id": "n01",
+      "itemId": "sn1",
+      "label": "correct",
+      "text": "fewer babies means one or two extra girls changes the % a lot, so the clinic has more extreme days",
+      "set": "holdout2"
+    },
+    {
+      "id": "n02",
+      "itemId": "sn1",
+      "label": "small_numbers",
+      "text": "its the same 50/50 chance for both so size makes no difference",
+      "set": "holdout2"
+    },
+    {
+      "id": "n03",
+      "itemId": "cj2",
+      "label": "correct",
+      "text": "storm with rain is only part of all rainy days so it cant be more likely than rain",
+      "set": "holdout2"
+    },
+    {
+      "id": "n04",
+      "itemId": "cj2",
+      "label": "conjunction",
+      "text": "a storm makes rain way more likely so rain and storm together is the better bet",
+      "set": "holdout2"
+    },
+    {
+      "id": "n05",
+      "itemId": "br1",
+      "label": "correct",
+      "text": "only 1 in 100 has it, so most positives come from the 5% false alarms among healthy people",
+      "set": "holdout2"
+    },
+    {
+      "id": "n06",
+      "itemId": "br1",
+      "label": "base_rate",
+      "text": "95 percent accurate means if you test positive you basically have it",
+      "set": "holdout2"
+    },
+    {
+      "id": "n07",
+      "itemId": "rep2",
+      "label": "correct",
+      "text": "each exact order of 6 flips has chance 1/64, the pattern doesnt change that",
+      "set": "holdout2"
+    },
+    {
+      "id": "n08",
+      "itemId": "rep2",
+      "label": "representativeness",
+      "text": "HHHHHH looks fake, real random flips are mixed up like B",
+      "set": "holdout2"
+    },
+    {
+      "id": "n09",
+      "itemId": "gf2",
+      "label": "correct",
+      "text": "the spinner has no memory so red is still 50%",
+      "set": "holdout2"
+    },
+    {
+      "id": "n10",
+      "itemId": "gf2",
+      "label": "gamblers",
+      "text": "after so many blacks red is overdue",
+      "set": "holdout2"
+    },
+    {
+      "id": "n11",
+      "itemId": "eq1",
+      "label": "correct",
+      "text": "more ways to make 7 than 12 so 7 wins",
+      "set": "holdout2"
+    },
+    {
+      "id": "n12",
+      "itemId": "eq1",
+      "label": "other",
+      "text": "i like the number 7",
+      "set": "holdout2"
     }
   ]
 }
