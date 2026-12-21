@@ -108,6 +108,21 @@ describe('/api/explain and /api/tutor fall back instead of failing', () => {
     expect(body.result.label).toBe('gamblers')
   })
 
+  it('sends the question\'s target family and the tie-break rules to the model', async () => {
+    process.env.GROQ_API_KEY = 'test-key'
+    let sent: { messages: { role: string; content: string }[] } | null = null
+    vi.stubGlobal('fetch', async (_url: string, init: RequestInit) => {
+      sent = JSON.parse(String(init.body))
+      return groqReply(JSON.stringify({ label: 'conjunction', evidence: 'the detail fits him', confidence: 0.8, feedback: 'Many people think this way. Let\'s test it.' }))
+    })
+    await handleExplain(post('/api/explain', { itemId: 'cj1', text: 'the detail fits him so its more likely' }))
+    const system = sent!.messages[0].content
+    const user = JSON.parse(sent!.messages[1].content)
+    expect(user.target_family).toBe('conjunction')
+    expect(system).toContain('is conjunction, not representativeness')
+    expect(system).toContain('is small_numbers, not equiprobability')
+  })
+
   it('both models fail → resting, never an error status', async () => {
     process.env.GROQ_API_KEY = 'test-key'
     vi.stubGlobal('fetch', async () => new Response('boom', { status: 500 }))

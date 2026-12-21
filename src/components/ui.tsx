@@ -96,31 +96,110 @@ export function CountUp({ to, duration = 0.9 }: { to: number; duration?: number 
 }
 
 /** Small friendly mascot (P1): a round "thought print" with eyes. */
-export function Mascot({ mood = 'happy', size = 64 }: { mood?: 'happy' | 'curious'; size?: number }) {
+export type MascotMood = 'happy' | 'curious' | 'thinking' | 'cheer'
+
+/**
+ * Pip, Thinkprint's guide: a small SVG character (no stock art) that shows up at
+ * the result moment and in Explore. Gently bobs and blinks; still under reduced motion.
+ */
+export function Mascot({ mood = 'happy', size = 64 }: { mood?: MascotMood; size?: number }) {
+  const reduce = useReducedMotion()
+  const uid = useId().replace(/:/g, '')
+  const still = !!reduce
+  const look = mood === 'curious' ? { x: 1.6, y: -1.6 } : mood === 'thinking' ? { x: -1.4, y: -1.8 } : { x: 0, y: 0.4 }
+  const loop = (d: number, delay = 0) => ({ duration: d, repeat: Infinity, ease: 'easeInOut' as const, delay })
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox="0 0 80 80"
+      aria-hidden
+      className="mascot"
+      style={{ overflow: 'visible' }}
+      animate={still ? undefined : { y: [0, -2.5, 0], rotate: mood === 'curious' ? [-4, -2, -4] : [0, 0, 0] }}
+      transition={still ? undefined : loop(3.2)}
+    >
       <defs>
-        <linearGradient id="mascot-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1F7BEA" />
-          <stop offset="1" stopColor="#123EB2" />
+        <linearGradient id={`pb-${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#38BDF8" />
+          <stop offset=".45" stopColor="#1F6FEB" />
+          <stop offset="1" stopColor="#1234A8" />
         </linearGradient>
+        <radialGradient id={`ph-${uid}`} cx=".32" cy=".25" r=".5">
+          <stop offset="0" stopColor="#fff" stopOpacity=".55" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <circle cx="32" cy="34" r="26" fill="url(#mascot-g)" />
-      <g fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="2" strokeLinecap="round">
-        <path d="M14 40c0-11 8-20 18-20s18 9 18 20" />
-      </g>
-      <circle cx="24" cy="34" r="5" fill="#fff" />
-      <circle cx="40" cy="34" r="5" fill="#fff" />
-      <circle cx={mood === 'curious' ? 26 : 25} cy={mood === 'curious' ? 32 : 35} r="2.4" fill="#0B1B3F" />
-      <circle cx={mood === 'curious' ? 42 : 41} cy={mood === 'curious' ? 32 : 35} r="2.4" fill="#0B1B3F" />
-      {mood === 'happy' ? (
-        <path d="M26 45c3 3 9 3 12 0" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <ellipse cx="40" cy="76" rx="18" ry="3" fill="#0B1B3F" opacity=".14" />
+      {/* antenna */}
+      <path d="M40 18 V9" stroke="#1F6FEB" strokeWidth="2.6" strokeLinecap="round" />
+      <motion.circle cx="40" cy="7" r="4.2" fill="#7DD3FC" stroke="#fff" strokeWidth="1.4" animate={still ? undefined : { opacity: [1, 0.55, 1] }} transition={still ? undefined : loop(2.4)} />
+      {/* arms */}
+      {mood === 'cheer' ? (
+        <g stroke="#1F6FEB" strokeWidth="5" strokeLinecap="round" fill="none">
+          <path d="M15 44 L7 30" />
+          <path d="M65 44 L73 30" />
+        </g>
+      ) : mood === 'thinking' ? (
+        <g stroke="#1F6FEB" strokeWidth="5" strokeLinecap="round" fill="none">
+          <path d="M14 50 L9 58" />
+          <path d="M64 52 Q60 62 50 60" />
+        </g>
       ) : (
-        <circle cx="32" cy="46" r="2.6" fill="#fff" />
+        <g stroke="#1F6FEB" strokeWidth="5" strokeLinecap="round" fill="none">
+          <path d="M14 48 L8 56" />
+          <path d="M66 48 L72 56" />
+        </g>
       )}
-      <circle cx="32" cy="6" r="3" fill="#7DD3FC" />
-      <path d="M32 9v6" stroke="#7DD3FC" strokeWidth="2" />
-    </svg>
+      {/* body */}
+      <rect x="12" y="17" width="56" height="54" rx="26" fill={`url(#pb-${uid})`} />
+      <rect x="12" y="17" width="56" height="54" rx="26" fill={`url(#ph-${uid})`} />
+      {/* fingerprint arcs, the Thinkprint mark */}
+      <g fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="1.6" strokeLinecap="round">
+        <path d="M24 64 c0-9 7-15 16-15 s16 6 16 15" />
+        <path d="M30 66 c0-6 4-10 10-10 s10 4 10 10" />
+      </g>
+      {/* eyes */}
+      <motion.g style={{ transformOrigin: '40px 38px', transformBox: 'view-box' }} animate={still ? undefined : { scaleY: [1, 1, 0.1, 1, 1] }} transition={still ? undefined : { duration: 4.2, repeat: Infinity, times: [0, 0.9, 0.93, 0.96, 1] }}>
+        <ellipse cx="30" cy="38" rx="6.4" ry="7" fill="#fff" />
+        <ellipse cx="50" cy="38" rx="6.4" ry="7" fill="#fff" />
+        <circle cx={30 + look.x} cy={38 + look.y} r="3" fill="#0B1B3F" />
+        <circle cx={50 + look.x} cy={38 + look.y} r="3" fill="#0B1B3F" />
+        <circle cx={31 + look.x} cy={36.6 + look.y} r="1" fill="#fff" />
+        <circle cx={51 + look.x} cy={36.6 + look.y} r="1" fill="#fff" />
+      </motion.g>
+      {mood === 'thinking' && <path d="M24 29 l11 2" stroke="#fff" strokeWidth="2" strokeLinecap="round" />}
+      {/* mouth */}
+      {mood === 'cheer' ? (
+        <path d="M31 50 q9 10 18 0 z" fill="#0B1B3F" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+      ) : mood === 'happy' ? (
+        <path d="M32 50 q8 6 16 0" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+      ) : mood === 'curious' ? (
+        <ellipse cx="40" cy="52" rx="3" ry="3.4" fill="#fff" />
+      ) : (
+        <path d="M34 52 q6 -3 12 1" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      )}
+      {mood === 'cheer' && !still && (
+        <g fill="#7DD3FC">
+          {[[6, 18], [74, 16], [70, 6]].map(([x, y], i) => (
+            <motion.path key={i} d={`M${x} ${y - 4} l1.2 2.8 2.8 1.2 -2.8 1.2 -1.2 2.8 -1.2 -2.8 -2.8 -1.2 2.8 -1.2z`} animate={{ scale: [0.6, 1.2, 0.6], opacity: [0.4, 1, 0.4] }} style={{ transformOrigin: `${x}px ${y}px`, transformBox: 'view-box' }} transition={loop(1.6, i * 0.3)} />
+          ))}
+        </g>
+      )}
+      {mood === 'thinking' && (
+        <motion.text x="70" y="20" fontSize="14" fontWeight="800" fill="#1F6FEB" animate={still ? undefined : { y: [20, 16, 20], opacity: [0.6, 1, 0.6] }} transition={still ? undefined : loop(2.2)}>?</motion.text>
+      )}
+    </motion.svg>
+  )
+}
+
+/** Pip with a speech bubble. */
+export function MascotSay({ mood = 'happy', size = 64, children }: { mood?: MascotMood; size?: number; children: ReactNode }) {
+  return (
+    <motion.div className="mascot-say" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}>
+      <Mascot mood={mood} size={size} />
+      <div className="mascot-bubble">{children}</div>
+    </motion.div>
   )
 }
 

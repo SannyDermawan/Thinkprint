@@ -2,7 +2,7 @@ import { useState, type ComponentType } from 'react'
 import { motion } from 'framer-motion'
 import { AppShell } from '../../components/AppShell'
 import { Decor } from '../../components/Decor'
-import { FamilyThumb, Mascot, StatusBadge } from '../../components/ui'
+import { FamilyThumb, Mascot, MascotSay, StatusBadge } from '../../components/ui'
 import { ThreeTier } from '../../components/ThreeTier'
 import { askTutor, RESTING_TEXT, type TutorMessage } from '../../lib/ai'
 import { FAMILIES, familyById, recheckFor } from '../../lib/bank'
@@ -223,9 +223,12 @@ export default function Explore({ family }: { family: FamilyId }) {
               <p className="small muted" style={{ marginBottom: 14 }}>{sim.how}</p>
               <sim.Sim />
             </div>
-            <div className="panel" style={{ marginTop: 18 }}>
-              <span className="eyebrow">The idea</span>
-              <p style={{ marginTop: 6, fontWeight: 600 }}>{f.idea}</p>
+            <div className="panel idea-panel" style={{ marginTop: 18 }}>
+              <Mascot mood="thinking" size={56} />
+              <div>
+                <span className="eyebrow">The idea</span>
+                <p style={{ marginTop: 6, fontWeight: 600 }}>{f.idea}</p>
+              </div>
             </div>
           </div>
           <div>
@@ -244,8 +247,18 @@ export default function Explore({ family }: { family: FamilyId }) {
                 onSubmit={(r) => setState((st) => ({ ...st, rechecks: { ...st.rechecks, [family]: r } }))}
               />
               {after && (
+                <div style={{ marginTop: 14 }}>
+                  <MascotSay mood={after.status === 'understands' ? 'cheer' : after.status === 'fragile' ? 'happy' : 'curious'} size={52}>
+                    {after.status === 'understands'
+                      ? before === 'misconception' ? <><b>Myth broken.</b> You moved from a misconception to real understanding.</> : <><b>Nice, that idea is yours now.</b></>
+                      : after.status === 'fragile' ? <>Right answer and reason, but you were <b>guessing</b>. One more run of the simulation may help.</>
+                      : <>Interesting, a lot of people still think this way. <b>Let's test it again.</b></>}
+                  </MascotSay>
+                </div>
+              )}
+              {after && (
                 <div className="ai-box" style={{ borderColor: after.status === 'understands' ? '#10B981' : '#1D4ED8' }}>
-                  <span className="tag">{after.status === 'understands' ? 'Nice, that idea is yours now' : after.status === 'fragile' ? 'Right, but you were guessing' : "Interesting — a lot of people still think this way. Let's test it again."}</span>
+                  <span className="tag">Why</span>
                   {recheck.explain}
                   <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
                     <button className="btn btn-ghost btn-sm" onClick={() => setState((st) => { const r = { ...st.rechecks }; delete r[family]; return { ...st, rechecks: r } })}>Try again</button>

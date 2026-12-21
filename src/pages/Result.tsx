@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { labelName } from '../components/AiFeedback'
 import { AppShell } from '../components/AppShell'
 import { CONFIDENCE_LABEL } from '../components/ThreeTier'
-import { CountUp, FamilyThumb, Mascot, STATUS_HINT, STATUS_LABEL, StatusBadge } from '../components/ui'
+import { CountUp, FamilyThumb, Mascot, MascotSay, STATUS_HINT, STATUS_LABEL, StatusBadge } from '../components/ui'
 import { CHECK_ITEMS, FAMILIES, itemById } from '../lib/bank'
 import { FAMILY_IDS } from '../lib/classify'
 import { checkSummary, effectiveResponses } from '../lib/effective'
@@ -97,6 +97,13 @@ export default function Result() {
       }
     >
       <div className="stack">
+        <MascotSay mood={miscFamilies.length === 0 ? 'cheer' : 'curious'} size={60}>
+          {miscFamilies.length === 0 ? (
+            <>Your Thinkprint is ready, and I found <b>no confident misconception</b>. Nice work. The cards below show where you were only guessing.</>
+          ) : (
+            <>Your Thinkprint is ready. A quiz would give you <b>{s.rightAnswers}/{total}</b>, but <b>{s.realUnderstanding}/{total}</b> show real understanding. Let's start with <b>{FAMILIES.find((f) => f.id === miscFamilies[0])?.name}</b>.</>
+          )}
+        </MascotSay>
         <div className="kpis">
           <div className="kpi">
             <div className="k">A normal quiz says</div>
