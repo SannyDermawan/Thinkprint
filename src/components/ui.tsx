@@ -168,7 +168,7 @@ export function Mascot({ mood = 'happy', size = 64 }: { mood?: MascotMood; size?
         <circle cx={31 + look.x} cy={36.6 + look.y} r="1" fill="#fff" />
         <circle cx={51 + look.x} cy={36.6 + look.y} r="1" fill="#fff" />
       </motion.g>
-      {mood === 'thinking' && <path d="M24 29 l11 2" stroke="#fff" strokeWidth="2" strokeLinecap="round" />}
+      {mood === 'thinking' && <path d="M44 27 q6 -3 11 0" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" />}
       {/* mouth */}
       {mood === 'cheer' ? (
         <path d="M31 50 q9 10 18 0 z" fill="#0B1B3F" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
@@ -177,7 +177,7 @@ export function Mascot({ mood = 'happy', size = 64 }: { mood?: MascotMood; size?
       ) : mood === 'curious' ? (
         <ellipse cx="40" cy="52" rx="3" ry="3.4" fill="#fff" />
       ) : (
-        <path d="M34 52 q6 -3 12 1" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        <path d="M35 51 q6 4 11 -1" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" />
       )}
       {mood === 'cheer' && !still && (
         <g fill="#7DD3FC">
