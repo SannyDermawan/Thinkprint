@@ -15,7 +15,7 @@ export default function EvalRunner() {
   const [running, setRunning] = useState(false)
   const stop = useRef(false)
   const all = evalSet.cases as { id: string; itemId: string; label: string; text: string; set?: string }[]
-  const [only, setOnly] = useState<'all' | 'tuning' | 'holdout'>('all')
+  const [only, setOnly] = useState<'all' | 'tuning' | 'holdout' | 'holdout2'>('all')
   const cases = only === 'all' ? all : all.filter((c) => c.set === only)
 
   const say = (s: string) => setLog((l) => [...l.slice(-30), `${new Date().toLocaleTimeString()} ${s}`])
@@ -68,6 +68,7 @@ export default function EvalRunner() {
             <option value="all">All cases</option>
             <option value="tuning">Original 36</option>
             <option value="holdout">Held-out 18</option>
+            <option value="holdout2">Held-out 2 (12)</option>
           </select>
           <button className="btn btn-primary btn-sm" disabled={running} onClick={run}>Run evaluation</button>
           <button className="btn btn-ghost btn-sm" disabled={!running} onClick={() => (stop.current = true)}>Stop</button>

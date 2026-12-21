@@ -48,7 +48,8 @@ function setLines(s: EvalSummary): string[] {
     const scored = s.rows.filter((r) => r.set === name && r.got !== 'RESTING')
     const ok = scored.filter((r) => r.got === r.expected).length
     const pct = scored.length ? ((100 * ok) / scored.length).toFixed(1) : '0'
-    return `- ${name === 'holdout' ? 'Held-out set (not used to tune the prompt)' : 'Original set'}: ${ok}/${scored.length} = ${pct}%`
+    const label = name === 'holdout' ? 'Held-out set 1 (written before revision 1)' : name === 'holdout2' ? 'Held-out set 2 (written before revision 2)' : 'Original set'
+    return `- ${label}: ${ok}/${scored.length} = ${pct}%`
   })
 }
 
@@ -75,7 +76,7 @@ export function evalMarkdown(s: EvalSummary, endpoint: string): string {
     '',
     '## Failures',
     '',
-    ...s.rows.filter((r) => r.got !== r.expected).map((r) => `- ${r.id}${r.set === 'holdout' ? ' (held-out)' : ''}: expected **${r.expected}**, got **${r.got}** — "${r.text}"`),
+    ...s.rows.filter((r) => r.got !== r.expected).map((r) => `- ${r.id}${r.set?.startsWith('holdout') ? ' (held-out)' : ''}: expected **${r.expected}**, got **${r.got}** — "${r.text}"`),
     '',
   ].join('\n')
 }
