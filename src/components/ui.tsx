@@ -154,11 +154,6 @@ export function Mascot({ mood = 'happy', size = 64 }: { mood?: MascotMood; size?
       {/* body */}
       <rect x="12" y="17" width="56" height="54" rx="26" fill={`url(#pb-${uid})`} />
       <rect x="12" y="17" width="56" height="54" rx="26" fill={`url(#ph-${uid})`} />
-      {/* fingerprint arcs, the Thinkprint mark */}
-      <g fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="1.6" strokeLinecap="round">
-        <path d="M24 64 c0-9 7-15 16-15 s16 6 16 15" />
-        <path d="M30 66 c0-6 4-10 10-10 s10 4 10 10" />
-      </g>
       {/* eyes */}
       <motion.g style={{ transformOrigin: '40px 38px', transformBox: 'view-box' }} animate={still ? undefined : { scaleY: [1, 1, 0.1, 1, 1] }} transition={still ? undefined : { duration: 4.2, repeat: Infinity, times: [0, 0.9, 0.93, 0.96, 1] }}>
         <ellipse cx="30" cy="38" rx="6.4" ry="7" fill="#fff" />
