@@ -13,7 +13,7 @@ import { Decor } from '../components/Decor'
 
 const evalFiles = import.meta.glob('../content/ai-eval-result.json', { eager: true }) as Record<string, { default: { total: number; scored: number; correct: number; misconHit: number; misconTotal: number; runAt: string } }>
 const AI_EVAL = Object.values(evalFiles)[0]?.default ?? null
-const TEST_COUNT = 67
+const TEST_COUNT = 68
 
 const HERO_ITEM = itemById('gf1')
 const fadeUp = (d: number) => ({
@@ -572,9 +572,9 @@ export default function Landing() {
             <Accordion title={AI_EVAL ? `How accurate is the AI? (${AI_EVAL.correct}/${AI_EVAL.scored} labels right)` : 'How accurate is the AI?'}>
               {AI_EVAL ? (
                 <ul className="small muted acc-list">
-                  <li>36 student-style explanations written by us (typos, some Indonesian), run against the live AI on {new Date(AI_EVAL.runAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}. One was unscored because the AI was resting.</li>
+                  <li>{AI_EVAL.total} student-style explanations written by us (typos, some Indonesian), {AI_EVAL.total - 36} of them held out while we revised the prompt, run against the live AI on {new Date(AI_EVAL.runAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}.{AI_EVAL.total > AI_EVAL.scored ? ` ${AI_EVAL.total - AI_EVAL.scored} unscored because the AI was resting.` : ''}</li>
                   <li>Right misconception named in {AI_EVAL.misconHit}/{AI_EVAL.misconTotal} misconception cases.</li>
-                  <li>Weak spot: all 3 conjunction cases were read as representativeness; small numbers was the hardest family.</li>
+                  <li>Two prompt revisions, all runs kept in docs/AI-EVAL.md: 82.9% on the first run, then the remaining weak spot is small numbers, where 3 correct “small groups swing more” answers were still read as the misconception.</li>
                   <li>So the AI only suggests. It changes nothing unless the student confirms it.</li>
                 </ul>
               ) : (

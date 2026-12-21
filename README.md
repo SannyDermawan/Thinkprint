@@ -20,9 +20,9 @@
     <img alt="React 19" src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB">
     <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white">
     <img alt="Vite 8" src="https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=white">
-    <img alt="Vitest 67 tests" src="https://img.shields.io/badge/Vitest_67_tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white">
+    <img alt="Vitest 68 tests" src="https://img.shields.io/badge/Vitest_68_tests-6E9F18?style=for-the-badge&logo=vitest&logoColor=white">
     <img alt="Virtual students 7 of 7" src="https://img.shields.io/badge/Virtual_students-7%2F7-123EB2?style=for-the-badge">
-    <img alt="AI label accuracy 82.9%" src="https://img.shields.io/badge/AI_labels-29%2F35-0375A1?style=for-the-badge">
+    <img alt="AI label accuracy 95.5%" src="https://img.shields.io/badge/AI_labels-63%2F66-0375A1?style=for-the-badge">
     <img alt="Groq" src="https://img.shields.io/badge/AI-Groq_free_tier-1E1E1E?style=for-the-badge">
     <img alt="Vercel" src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white">
     <img alt="Blender" src="https://img.shields.io/badge/3D-Blender-E87D0D?style=for-the-badge&logo=blender&logoColor=white">
@@ -36,7 +36,7 @@
 
 | Live on Vercel | Tested | Measured AI |
 |---|---|---|
-| [thinkprint-five.vercel.app](https://thinkprint-five.vercel.app): the check, the result dashboard, six simulations, the AI tutor and the class view. No login, no database | 67 Vitest tests: every row of the diagnosis table, item bank integrity, result codes, API fallbacks, and 7 virtual students who each get exactly the diagnosis they were designed for | The AI reader labelled 29 of 35 scored explanations correctly (82.9%) in a live run. Every miss is listed in [docs/AI-EVAL.md](docs/AI-EVAL.md) |
+| [thinkprint-five.vercel.app](https://thinkprint-five.vercel.app): the check, the result dashboard, six simulations, the AI tutor and the class view. No login, no database | 68 Vitest tests: every row of the diagnosis table, item bank integrity, result codes, API fallbacks, and 7 virtual students who each get exactly the diagnosis they were designed for | After two prompt revisions the AI reader labelled 63 of 66 explanations correctly (95.5%) in a live run, up from 29/35 (82.9%). Every run and every miss is in [docs/AI-EVAL.md](docs/AI-EVAL.md) |
 
 | Deployment | |
 |---|---|
@@ -160,12 +160,12 @@ The six misconceptions: gambler's fallacy, representativeness, equiprobability b
 | Diagnosis rules | 13 rule cases + 7 combination cases pass | `tests/classify.test.ts` |
 | Item bank | 19 integrity checks pass: every reason maps to a known idea, every family has its questions and re-check | `tests/classify.test.ts` |
 | Virtual students | 7/7 deterministic personas get exactly the expected diagnosis, plus a seeded random clicker | `tests/personas.test.ts`, also computed live in the FAQ |
-| API | 16 tests: validation, rate limit, fallbacks to "resting", server copy of the bank in sync | `tests/api.test.ts` |
-| AI labels | 29/35 scored correct (82.9%); 12/17 misconception cases named correctly; 1 case unscored because the AI was resting | Live run against the deployment, [docs/AI-EVAL.md](docs/AI-EVAL.md) |
+| API | 17 tests: validation, rate limit, fallbacks to "resting", server copy of the bank in sync | `tests/api.test.ts` |
+| AI labels | 63/66 correct (95.5%) after two prompt revisions; 33/33 misconception cases named; 12/12 on a held-out set written before the last revision. First run was 29/35 (82.9%). Remaining misses: 3 correct "small groups swing more" answers read as the misconception | Live run against the deployment, [docs/AI-EVAL.md](docs/AI-EVAL.md) |
 
 The AI's misses are not random. All 3 conjunction cases came back as representativeness, which Tversky & Kahneman (1983) describe as the cause of the conjunction fallacy, and small-numbers cases were read as equiprobability. This is why the AI never decides a diagnosis by itself.
 
-**Honest limits.** Thinkprint has not been tested with real students. The 36 AI test explanations were written by the team in student style. It covers one topic with 18 questions, and Groq's free tier allows about 100 requests per day per model.
+**Honest limits.** Thinkprint has not been tested with real students. The 66 AI test explanations were written by the team in student style, and each accuracy number comes from one run. It covers one topic with 18 questions, and Groq's free tier allows about 100 requests per day per model.
 
 ## Try it in two minutes
 
@@ -173,7 +173,7 @@ The AI's misses are not random. All 3 conjunction cases came back as representat
 git clone https://github.com/SannyDermawan/Thinkprint.git
 cd Thinkprint
 npm install
-npm test        # 67 tests
+npm test        # 68 tests
 npm run dev     # http://localhost:5173
 ```
 
@@ -189,9 +189,9 @@ GROQ_API_KEY=your-own-key-here
 |---|---|---|
 | Diagnosis rules, item bank, result codes | `npx vitest run tests/classify.test.ts` | 42 passed |
 | Virtual students | `npx vitest run tests/personas.test.ts` | 9 passed |
-| API validation and fallbacks | `npx vitest run tests/api.test.ts` | 16 passed |
-| All | `npm test` | 67 passed |
-| AI accuracy on a deployment | `npx tsx scripts/eval-ai.ts https://<deployment>` or open `/#/eval` | 29/35 on the last run |
+| API validation and fallbacks | `npx vitest run tests/api.test.ts` | 17 passed |
+| All | `npm test` | 68 passed |
+| AI accuracy on a deployment | `npx tsx scripts/eval-ai.ts https://<deployment>` or open `/#/eval` | 63/66 on the last run |
 
 ## Environment
 
@@ -224,7 +224,7 @@ POST /api/tutor
 | Path | What it holds |
 |---|---|
 | `src/content/items.json` | 18 original questions, each reason mapped to an idea, plus sources |
-| `src/content/ai-eval.json` | 36 labelled explanations for the AI evaluation |
+| `src/content/ai-eval.json` | 66 labelled explanations for the AI evaluation (36 original + 30 held out while revising the prompt) |
 | `src/lib/classify.ts` | The three-tier rules and family combination |
 | `src/lib/resultCode.ts` | `TP1-` result codes, 6 bits per question |
 | `src/lib/personas.ts` | Virtual students |

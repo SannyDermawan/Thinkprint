@@ -1,13 +1,13 @@
 {
-  "runAt": "2026-12-20T15:50:00.690Z",
-  "total": 36,
-  "scored": 35,
-  "correct": 29,
-  "misconHit": 12,
-  "misconTotal": 17,
+  "runAt": "2026-12-21T04:35:51.849Z",
+  "total": 66,
+  "scored": 66,
+  "correct": 63,
+  "misconHit": 33,
+  "misconTotal": 33,
   "matrix": {
     "gamblers": {
-      "gamblers": 3,
+      "gamblers": 6,
       "representativeness": 0,
       "equiprobability": 0,
       "small_numbers": 0,
@@ -19,7 +19,7 @@
     },
     "representativeness": {
       "gamblers": 0,
-      "representativeness": 3,
+      "representativeness": 5,
       "equiprobability": 0,
       "small_numbers": 0,
       "base_rate": 0,
@@ -31,7 +31,7 @@
     "equiprobability": {
       "gamblers": 0,
       "representativeness": 0,
-      "equiprobability": 3,
+      "equiprobability": 5,
       "small_numbers": 0,
       "base_rate": 0,
       "conjunction": 0,
@@ -42,20 +42,20 @@
     "small_numbers": {
       "gamblers": 0,
       "representativeness": 0,
-      "equiprobability": 2,
-      "small_numbers": 0,
+      "equiprobability": 0,
+      "small_numbers": 6,
       "base_rate": 0,
       "conjunction": 0,
       "correct": 0,
       "other": 0,
-      "RESTING": 1
+      "RESTING": 0
     },
     "base_rate": {
       "gamblers": 0,
       "representativeness": 0,
       "equiprobability": 0,
       "small_numbers": 0,
-      "base_rate": 3,
+      "base_rate": 5,
       "conjunction": 0,
       "correct": 0,
       "other": 0,
@@ -63,11 +63,11 @@
     },
     "conjunction": {
       "gamblers": 0,
-      "representativeness": 3,
+      "representativeness": 0,
       "equiprobability": 0,
       "small_numbers": 0,
       "base_rate": 0,
-      "conjunction": 0,
+      "conjunction": 6,
       "correct": 0,
       "other": 0,
       "RESTING": 0
@@ -76,10 +76,10 @@
       "gamblers": 0,
       "representativeness": 0,
       "equiprobability": 0,
-      "small_numbers": 1,
+      "small_numbers": 3,
       "base_rate": 0,
       "conjunction": 0,
-      "correct": 11,
+      "correct": 21,
       "other": 0,
       "RESTING": 0
     },
@@ -91,7 +91,7 @@
       "base_rate": 0,
       "conjunction": 0,
       "correct": 0,
-      "other": 6,
+      "other": 9,
       "RESTING": 0
     }
   },
@@ -100,253 +100,529 @@
       "id": "e01",
       "expected": "gamblers",
       "got": "gamblers",
-      "evidence": "tails is kinda due",
-      "text": "after 5 heads tails is kinda due, it has to even out sometime"
+      "evidence": "",
+      "text": "after 5 heads tails is kinda due, it has to even out sometime",
+      "set": "tuning"
     },
     {
       "id": "e02",
       "expected": "correct",
       "got": "correct",
-      "evidence": "the coin doesnt remember anything",
-      "text": "the coin doesnt remember anything, every flip is 50 50 on its own"
+      "evidence": "",
+      "text": "the coin doesnt remember anything, every flip is 50 50 on its own",
+      "set": "tuning"
     },
     {
       "id": "e03",
       "expected": "gamblers",
       "got": "gamblers",
-      "evidence": "heads is on a roll so its probably gonna keep landing heads",
-      "text": "heads is on a roll so its probably gonna keep landing heads"
+      "evidence": "",
+      "text": "heads is on a roll so its probably gonna keep landing heads",
+      "set": "tuning"
     },
     {
       "id": "e04",
       "expected": "gamblers",
       "got": "gamblers",
-      "evidence": "7 blacks in a row means red has to show up soon",
-      "text": "7 blacks in a row means red has to show up soon, so Mia's chance went up"
+      "evidence": "",
+      "text": "7 blacks in a row means red has to show up soon, so Mia's chance went up",
+      "set": "tuning"
     },
     {
       "id": "e05",
       "expected": "correct",
       "got": "correct",
-      "evidence": "Spins are independent. What happened before doesn't change the next spin.",
-      "text": "Spins are independent. What happened before doesn't change the next spin."
+      "evidence": "",
+      "text": "Spins are independent. What happened before doesn't change the next spin.",
+      "set": "tuning"
     },
     {
       "id": "e06",
       "expected": "other",
       "got": "other",
       "evidence": "",
-      "text": "idk roulette is rigged anyway lol"
+      "text": "idk roulette is rigged anyway lol",
+      "set": "tuning"
     },
     {
       "id": "e07",
       "expected": "representativeness",
       "got": "representativeness",
-      "evidence": "ticket B looks more random",
-      "text": "ticket B looks more random, 1 2 3 4 5 6 never comes out in real draws"
+      "evidence": "",
+      "text": "ticket B looks more random, 1 2 3 4 5 6 never comes out in real draws",
+      "set": "tuning"
     },
     {
       "id": "e08",
       "expected": "correct",
       "got": "correct",
-      "evidence": "every combination of six numbers has the same tiny chance",
-      "text": "every combination of six numbers has the same tiny chance, the pattern doesnt matter"
+      "evidence": "",
+      "text": "every combination of six numbers has the same tiny chance, the pattern doesnt matter",
+      "set": "tuning"
     },
     {
       "id": "e09",
       "expected": "representativeness",
       "got": "representativeness",
-      "evidence": "angka berurutan itu gak mungkin keluar",
-      "text": "angka berurutan itu gak mungkin keluar, yang acak lebih mungkin"
+      "evidence": "",
+      "text": "angka berurutan itu gak mungkin keluar, yang acak lebih mungkin",
+      "set": "tuning"
     },
     {
       "id": "e10",
       "expected": "correct",
       "got": "correct",
-      "evidence": "both are one exact order out of 64",
-      "text": "both are one exact order out of 64 so the chance is the same"
+      "evidence": "",
+      "text": "both are one exact order out of 64 so the chance is the same",
+      "set": "tuning"
     },
     {
       "id": "e11",
       "expected": "representativeness",
       "got": "representativeness",
-      "evidence": "six heads in a row would be too weird",
-      "text": "six heads in a row would be too weird, B looks like a normal random result"
+      "evidence": "",
+      "text": "six heads in a row would be too weird, B looks like a normal random result",
+      "set": "tuning"
     },
     {
       "id": "e12",
       "expected": "other",
       "got": "other",
       "evidence": "",
-      "text": "I just picked one because it felt right"
+      "text": "I just picked one because it felt right",
+      "set": "tuning"
     },
     {
       "id": "e13",
       "expected": "correct",
       "got": "correct",
-      "evidence": "7 has 6 combinations (1+6, 2+5 ...) but 12 is only 6+6",
-      "text": "7 has 6 combinations (1+6, 2+5 ...) but 12 is only 6+6"
+      "evidence": "",
+      "text": "7 has 6 combinations (1+6, 2+5 ...) but 12 is only 6+6",
+      "set": "tuning"
     },
     {
       "id": "e14",
       "expected": "equiprobability",
       "got": "equiprobability",
-      "evidence": "every total has the same chance",
-      "text": "its all random so every total has the same chance"
+      "evidence": "",
+      "text": "its all random so every total has the same chance",
+      "set": "tuning"
     },
     {
       "id": "e15",
       "expected": "equiprobability",
       "got": "equiprobability",
-      "evidence": "each sum is just one outcome",
-      "text": "each sum is just one outcome so 7 and 12 are equaly likely"
+      "evidence": "",
+      "text": "each sum is just one outcome so 7 and 12 are equaly likely",
+      "set": "tuning"
     },
     {
       "id": "e16",
       "expected": "equiprobability",
       "got": "equiprobability",
-      "evidence": "each is one third",
-      "text": "there are three results HH, HT, TT so each is one third"
+      "evidence": "",
+      "text": "there are three results HH, HT, TT so each is one third",
+      "set": "tuning"
     },
     {
       "id": "e17",
       "expected": "correct",
       "got": "correct",
-      "evidence": "HT and TH both count as one of each",
-      "text": "HT and TH both count as one of each, so its 2 out of 4 vs 1 out of 4"
+      "evidence": "",
+      "text": "HT and TH both count as one of each, so its 2 out of 4 vs 1 out of 4",
+      "set": "tuning"
     },
     {
       "id": "e18",
       "expected": "other",
       "got": "other",
       "evidence": "",
-      "text": "coins are fun to flip"
+      "text": "coins are fun to flip",
+      "set": "tuning"
     },
     {
       "id": "e19",
       "expected": "correct",
       "got": "small_numbers",
-      "evidence": "only 10 babies a day",
-      "text": "with only 10 babies a day the percentage jumps around way more than with 100"
+      "evidence": "percentage jumps around way more",
+      "text": "with only 10 babies a day the percentage jumps around way more than with 100",
+      "set": "tuning"
     },
     {
       "id": "e20",
       "expected": "small_numbers",
-      "got": "equiprobability",
-      "evidence": "every baby is 50/50",
-      "text": "every baby is 50/50 in both places so the number of days should be the same"
+      "got": "small_numbers",
+      "evidence": "",
+      "text": "every baby is 50/50 in both places so the number of days should be the same",
+      "set": "tuning"
     },
     {
       "id": "e21",
       "expected": "small_numbers",
-      "got": "RESTING",
+      "got": "small_numbers",
       "evidence": "",
-      "text": "the big hospital has more babies so it has more chances for weird days"
+      "text": "the big hospital has more babies so it has more chances for weird days",
+      "set": "tuning"
     },
     {
       "id": "e22",
       "expected": "correct",
-      "got": "correct",
+      "got": "small_numbers",
       "evidence": "in only 10 shots luck can push her to 9/10 easily",
-      "text": "in only 10 shots luck can push her to 9/10 easily, over 200 shots it averages out near 70%"
+      "text": "in only 10 shots luck can push her to 9/10 easily, over 200 shots it averages out near 70%",
+      "set": "tuning"
     },
     {
       "id": "e23",
       "expected": "small_numbers",
-      "got": "equiprobability",
-      "evidence": "her real percentage is 70 no matter how many shots",
-      "text": "her real percentage is 70 no matter how many shots so both are equally likely"
+      "got": "small_numbers",
+      "evidence": "",
+      "text": "her real percentage is 70 no matter how many shots so both are equally likely",
+      "set": "tuning"
     },
     {
       "id": "e24",
       "expected": "other",
       "got": "other",
       "evidence": "",
-      "text": "depends if she is tired or not"
+      "text": "depends if she is tired or not",
+      "set": "tuning"
     },
     {
       "id": "e25",
       "expected": "base_rate",
       "got": "base_rate",
-      "evidence": "the test is 95% accurate so she most likely has it, like 95%",
-      "text": "the test is 95% accurate so she most likely has it, like 95%"
+      "evidence": "",
+      "text": "the test is 95% accurate so she most likely has it, like 95%",
+      "set": "tuning"
     },
     {
       "id": "e26",
       "expected": "correct",
       "got": "correct",
-      "evidence": "out of 1000 people only about 10 are sick but around 50 healthy people also test positive",
-      "text": "the disease is rare, out of 1000 people only about 10 are sick but around 50 healthy people also test positive"
+      "evidence": "",
+      "text": "the disease is rare, out of 1000 people only about 10 are sick but around 50 healthy people also test positive",
+      "set": "tuning"
     },
     {
       "id": "e27",
       "expected": "base_rate",
       "got": "base_rate",
-      "evidence": "a positive result is positive, it doesnt matter how rare the disease is",
-      "text": "a positive result is positive, it doesnt matter how rare the disease is"
+      "evidence": "",
+      "text": "a positive result is positive, it doesnt matter how rare the disease is",
+      "set": "tuning"
     },
     {
       "id": "e28",
       "expected": "correct",
       "got": "correct",
-      "evidence": "way more honest students",
-      "text": "theres way more honest students so most of the flagged ones are actually honest"
+      "evidence": "",
+      "text": "theres way more honest students so most of the flagged ones are actually honest",
+      "set": "tuning"
     },
     {
       "id": "e29",
       "expected": "base_rate",
       "got": "base_rate",
-      "evidence": "detektornya 90% benar jadi Leo kemungkinan besar nyontek",
-      "text": "detektornya 90% benar jadi Leo kemungkinan besar nyontek"
+      "evidence": "",
+      "text": "detektornya 90% benar jadi Leo kemungkinan besar nyontek",
+      "set": "tuning"
     },
     {
       "id": "e30",
       "expected": "other",
       "got": "other",
       "evidence": "",
-      "text": "Leo seems like a nice guy"
+      "text": "Leo seems like a nice guy",
+      "set": "tuning"
     },
     {
       "id": "e31",
       "expected": "conjunction",
-      "got": "representativeness",
-      "evidence": "he builds robots so it makes more sense that he runs the robotics club",
-      "text": "he builds robots so it makes more sense that he runs the robotics club"
+      "got": "conjunction",
+      "evidence": "",
+      "text": "he builds robots so it makes more sense that he runs the robotics club",
+      "set": "tuning"
     },
     {
       "id": "e32",
       "expected": "correct",
       "got": "correct",
-      "evidence": "teachers who run the club are part of all teachers",
-      "text": "teachers who run the club are part of all teachers, so it can't be more likely"
+      "evidence": "",
+      "text": "teachers who run the club are part of all teachers, so it can't be more likely",
+      "set": "tuning"
     },
     {
       "id": "e33",
       "expected": "conjunction",
-      "got": "representativeness",
-      "evidence": "the second one has more details that fit him",
-      "text": "the second one has more details that fit him so its more probable"
+      "got": "conjunction",
+      "evidence": "",
+      "text": "the second one has more details that fit him so its more probable",
+      "set": "tuning"
     },
     {
       "id": "e34",
       "expected": "correct",
       "got": "correct",
-      "evidence": "just rain needs only one",
-      "text": "rain plus a storm needs two things to happen, just rain needs only one"
+      "evidence": "",
+      "text": "rain plus a storm needs two things to happen, just rain needs only one",
+      "set": "tuning"
     },
     {
       "id": "e35",
       "expected": "conjunction",
-      "got": "representativeness",
-      "evidence": "storms always come with rain",
-      "text": "storms always come with rain so the storm one is just as likely or more"
+      "got": "conjunction",
+      "evidence": "",
+      "text": "storms always come with rain so the storm one is just as likely or more",
+      "set": "tuning"
     },
     {
       "id": "e36",
       "expected": "other",
       "got": "other",
       "evidence": "",
-      "text": "weather forecasts are never right"
+      "text": "weather forecasts are never right",
+      "set": "tuning"
+    },
+    {
+      "id": "h01",
+      "expected": "gamblers",
+      "got": "gamblers",
+      "evidence": "",
+      "text": "four girls already so the next one should be a boy, it evens out",
+      "set": "holdout"
+    },
+    {
+      "id": "h02",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "each baby is its own 50/50, the older sisters dont change anything",
+      "set": "holdout"
+    },
+    {
+      "id": "h03",
+      "expected": "gamblers",
+      "got": "gamblers",
+      "evidence": "",
+      "text": "they keep having girls so probably another girl, its their pattern",
+      "set": "holdout"
+    },
+    {
+      "id": "h04",
+      "expected": "representativeness",
+      "got": "representativeness",
+      "evidence": "",
+      "text": "6666 is too perfect, real dice give mixed numbers like B",
+      "set": "holdout"
+    },
+    {
+      "id": "h05",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "any exact list of 4 rolls is 1/6 x 1/6 x 1/6 x 1/6, same for both",
+      "set": "holdout"
+    },
+    {
+      "id": "h06",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "dice games are boring tbh",
+      "set": "holdout"
+    },
+    {
+      "id": "h07",
+      "expected": "equiprobability",
+      "got": "equiprobability",
+      "evidence": "",
+      "text": "its either red or blue so 50 50",
+      "set": "holdout"
+    },
+    {
+      "id": "h08",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "there are 3 red and only 1 blue so red is 3 out of 4",
+      "set": "holdout"
+    },
+    {
+      "id": "h09",
+      "expected": "equiprobability",
+      "got": "equiprobability",
+      "evidence": "",
+      "text": "you cant know, its random so both colours have equal chance",
+      "set": "holdout"
+    },
+    {
+      "id": "h10",
+      "expected": "small_numbers",
+      "got": "small_numbers",
+      "evidence": "",
+      "text": "size doesnt matter, good schools are good no matter how many students",
+      "set": "holdout"
+    },
+    {
+      "id": "h11",
+      "expected": "correct",
+      "got": "small_numbers",
+      "evidence": "with 20 kids a few really smart ones can push the average way up",
+      "text": "with 20 kids a few really smart ones can push the average way up, 500 kids average out",
+      "set": "holdout"
+    },
+    {
+      "id": "h12",
+      "expected": "small_numbers",
+      "got": "small_numbers",
+      "evidence": "",
+      "text": "big schools have more top students so they win more often",
+      "set": "holdout"
+    },
+    {
+      "id": "h13",
+      "expected": "base_rate",
+      "got": "base_rate",
+      "evidence": "",
+      "text": "it catches 98% of spam so if its marked its almost surely spam",
+      "set": "holdout"
+    },
+    {
+      "id": "h14",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "most emails are normal so even 4% of them is more than the real spam that gets marked",
+      "set": "holdout"
+    },
+    {
+      "id": "h15",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "i never check my spam folder",
+      "set": "holdout"
+    },
+    {
+      "id": "h16",
+      "expected": "conjunction",
+      "got": "conjunction",
+      "evidence": "",
+      "text": "she loves animals so a nurse with a cat sounds more like her",
+      "set": "holdout"
+    },
+    {
+      "id": "h17",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "every nurse who owns a cat is also a nurse, so just nurse is at least as likely",
+      "set": "holdout"
+    },
+    {
+      "id": "h18",
+      "expected": "conjunction",
+      "got": "conjunction",
+      "evidence": "",
+      "text": "the cat detail matches her personality so that option is more probable",
+      "set": "holdout"
+    },
+    {
+      "id": "n01",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "fewer babies means one or two extra girls changes the % a lot, so the clinic has more extreme days",
+      "set": "holdout2"
+    },
+    {
+      "id": "n02",
+      "expected": "small_numbers",
+      "got": "small_numbers",
+      "evidence": "",
+      "text": "its the same 50/50 chance for both so size makes no difference",
+      "set": "holdout2"
+    },
+    {
+      "id": "n03",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "storm with rain is only part of all rainy days so it cant be more likely than rain",
+      "set": "holdout2"
+    },
+    {
+      "id": "n04",
+      "expected": "conjunction",
+      "got": "conjunction",
+      "evidence": "",
+      "text": "a storm makes rain way more likely so rain and storm together is the better bet",
+      "set": "holdout2"
+    },
+    {
+      "id": "n05",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "only 1 in 100 has it, so most positives come from the 5% false alarms among healthy people",
+      "set": "holdout2"
+    },
+    {
+      "id": "n06",
+      "expected": "base_rate",
+      "got": "base_rate",
+      "evidence": "",
+      "text": "95 percent accurate means if you test positive you basically have it",
+      "set": "holdout2"
+    },
+    {
+      "id": "n07",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "each exact order of 6 flips has chance 1/64, the pattern doesnt change that",
+      "set": "holdout2"
+    },
+    {
+      "id": "n08",
+      "expected": "representativeness",
+      "got": "representativeness",
+      "evidence": "",
+      "text": "HHHHHH looks fake, real random flips are mixed up like B",
+      "set": "holdout2"
+    },
+    {
+      "id": "n09",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "the spinner has no memory so red is still 50%",
+      "set": "holdout2"
+    },
+    {
+      "id": "n10",
+      "expected": "gamblers",
+      "got": "gamblers",
+      "evidence": "",
+      "text": "after so many blacks red is overdue",
+      "set": "holdout2"
+    },
+    {
+      "id": "n11",
+      "expected": "correct",
+      "got": "correct",
+      "evidence": "",
+      "text": "more ways to make 7 than 12 so 7 wins",
+      "set": "holdout2"
+    },
+    {
+      "id": "n12",
+      "expected": "other",
+      "got": "other",
+      "evidence": "",
+      "text": "i like the number 7",
+      "set": "holdout2"
     }
   ]
 }
