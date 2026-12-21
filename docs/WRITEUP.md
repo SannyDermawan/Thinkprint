@@ -31,7 +31,7 @@ Probability is a sharp example. The gambler's fallacy, representativeness, equip
 2. **Classifier.** A fixed rule table turns (answer correct?, reason correct?, confidence) into one of four statuses per question, and the worst status per family wins (misconception > not yet known > fragile > understands). It runs entirely in the browser.
 3. **AI reader (optional).** If a student explains in their own words, a Vercel serverless function sends it to Groq (`openai/gpt-oss-20b`, strict JSON schema, falls back to `gpt-oss-120b`, 8-second deadline). The answer must quote evidence that actually appears in the student's text, or it's discarded. If the AI is rate-limited or down, the app says "AI feedback is resting — your diagnosis still works" and nothing breaks.
 4. **Result dashboard.** Quiz score vs real understanding, a gap map of the six families, a filterable question-by-question table, the right-answers-with-wrong-reasons list, a recommended next simulation and attempt history.
-5. **Explore.** Six simulations, an AI tutor limited to the topic, and a re-check question per family.
+5. **Explore.** Six simulations, an AI tutor limited to the topic, and a re-check question per family. Pip, a small hand-drawn SVG guide, explains the result in one sentence and cheers when a re-check turns a misconception into understanding.
 6. **Class view for teachers.** Students share a short result code (`TP1-…`, answers only, no name or personal data). The teacher pastes codes and gets KPIs, a per-family chart, a heatmap, the most common misconception flagged, and a CSV export. Everything is computed in the teacher's browser; nothing is uploaded.
 
 **Stack:** React 19 + TypeScript + Vite, framer-motion, plain CSS design system; Vercel static hosting + two serverless functions; Groq free tier. No database, no accounts, no paid services. The 3D illustrations were modelled and rendered procedurally in Blender (Cycles) from a script in the repo.
@@ -46,7 +46,7 @@ We measured what we could before a classroom pilot, and we report it as it came 
 
 **Honest limits.** Not yet tested with real students. The AI test set was written by us. 18 questions on one topic; two items per misconception is enough to flag, not to grade. The free AI tier allows about 100 requests a day per model.
 
-**Next evaluation.** A classroom pilot with a pre/post re-check after Explore, teacher interviews ("did the class map change what you teach next?"), item analysis once real data exists, and a better AI prompt for conjunction vs representativeness, re-measured on the same set.
+**Next evaluation.** A classroom pilot with a pre/post re-check after Explore, teacher interviews ("did the class map change what you teach next?"), item analysis once real data exists, and a fix for the AI's remaining weak spot (correct small-samples explanations read as the misconception), re-measured on fresh held-out cases and on real student writing once we have it.
 
 ## Business model
 
