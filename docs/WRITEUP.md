@@ -69,9 +69,8 @@ Prices are hypotheses we will test, not a live offer. AI costs stay low because 
 - **Building:** Thinkprint was built with Claude Code (Anthropic) as a coding agent, working from our own product spec. Sanny Dermawan set the direction, reviewed the work and made the product decisions.
 - **In the product:** Groq's free tier (`openai/gpt-oss-20b`, fallback `openai/gpt-oss-120b`) reads optional free-text explanations and powers the topic-limited tutor. The core diagnosis uses no AI.
 
-## Credits and inspiration
+## Credits
 
-- **Chomp** (Colosseum Renaissance hackathon) inspired the pattern of not stopping at the answer and asking for a second layer.
 - **Three-tier diagnostic test research** is the method: Treagust (1988); Peşman & Eryılmaz (2010); Hasan, Bagayoko & Kelley (1999).
 - **Misconception research** behind the six families: Tversky & Kahneman (1972, 1974, 1982, 1983), Lecoutre (1992), Fischbein & Schnarch (1997), Gauvrit & Morsanyi (2014), Bar-Hillel (1980), Gigerenzer & Hoffrage (1995). Full references are on the site (Method → Research sources) and in the README.
 - Fonts: Plus Jakarta Sans and JetBrains Mono (SIL Open Font License).

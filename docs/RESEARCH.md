@@ -27,8 +27,6 @@ Sumber: [halaman utama](https://constructed-2026.devpost.com/), [rules](https://
 
 Forum: 8 topik, hampir semua soal kelayakan non-mahasiswa dan cara bayar hadiah. Tidak ada pertanyaan teknis atau soal video.
 
-**Chomp** ([halaman Colosseum](https://colosseum.com/projects/explore/chomp)): dikonfirmasi Juara 3 Consumer Apps di Colosseum Renaissance; mekanik dua lapis = jawaban sendiri + tebakan jawaban orang lain. **Angka $15K tidak tertulis di halaman itu**, jadi jangan sebut nominalnya di write-up; cukup "3rd place, Consumer Apps".
-
 ---
 
 ## 2. Rujukan miskonsepsi (terverifikasi)

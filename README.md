@@ -255,7 +255,6 @@ Planned, not active. Everything in the live app is free.
 - **Three-tier tests:** Treagust (1988); Peşman & Eryılmaz (2010); Hasan, Bagayoko & Kelley (1999).
 - **Misconceptions:** Tversky & Kahneman (1971, 1974, 1983); Kahneman & Tversky (1972); Lecoutre (1992); Fischbein & Schnarch (1997); Gauvrit & Morsanyi (2014); Bar-Hillel (1980); Gigerenzer & Hoffrage (1995). Full references and how each was checked: [docs/RESEARCH.md](docs/RESEARCH.md).
 - **Questions are original.** Classic studies only inspired their structure.
-- **Inspiration** for "don't stop at the answer": Chomp, which asks for a second layer after each answer. The answer, reason and confidence format itself comes from three-tier test research.
 - **AI disclosure:** built with Claude Code (Anthropic) as a coding agent. The product uses open models hosted on Groq.
 - **Fonts:** Plus Jakarta Sans and JetBrains Mono (SIL Open Font License 1.1).
 
